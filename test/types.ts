@@ -8,6 +8,22 @@ import { defineImgEnlarge } from '@aarongustafson/img-enlarge/define.js';
 const registered: boolean = defineImgEnlarge();
 const element: ImgEnlargeElement = document.createElement('img-enlarge');
 element.setAttribute('controls', registered ? 'auto' : 'buttons');
+element.controls = 'buttons';
+element.force = true;
+element.src = '/large.jpg';
+element.src = null;
+element.caption = '';
+element.name = 'photos';
+element.loadingMessage = 'Loading';
+element.positionMessage = '{current} / {total}';
+element.statusMessage = '{message} ({position})';
+element.imageLabel = 'photo';
+element.unnamedLabel = 'View photo';
+element.closeLabel = 'Close viewer';
+// @ts-expect-error Native boolean presence, not a string enum.
+element.force = 'false';
+// @ts-expect-error Unsupported control mode.
+element.controls = 'arrows';
 element.open();
 element.next();
 element.previous();

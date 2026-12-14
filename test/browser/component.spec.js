@@ -9,6 +9,117 @@ test.beforeEach(async ({ page }) => {
 	);
 });
 
+test('message properties preserve an open modal, selected image and native focus', async ({
+	page,
+}) => {
+	await serve(page, 'buttons');
+	await page.locator('#mountains .img-enlarge-trigger').click();
+	await page.locator('#mountains').evaluate((element) => element.next());
+	const close = page.locator('#mountains dialog [data-action="close"]');
+	await close.focus();
+	await page.locator('#mountains').evaluate((element) => {
+		window.retainedDialog = element.querySelector('dialog');
+		window.retainedImage = element.querySelector(
+			'.img-enlarge-slide[aria-hidden="false"] img',
+		);
+		window.retainedFocus = document.activeElement;
+		element.closeLabel = 'Fermer';
+		element.dialogLabel = 'Photographies';
+		element.positionMessage = '{current} sur {total}';
+		element.lang = 'fr';
+	});
+	await expect(close).toHaveAccessibleName('Fermer');
+	await expect(close).toBeFocused();
+	await expect(page.locator('#mountains dialog')).toHaveAccessibleName(
+		'Photographies',
+	);
+	await expect(page.locator('#mountains dialog')).toHaveAttribute(
+		'lang',
+		'fr',
+	);
+	await expect(page.locator('#mountains [role="status"]')).toContainText(
+		'2 sur 2',
+	);
+	expect(
+		await page.locator('#mountains').evaluate((element) => ({
+			dialog: window.retainedDialog === element.querySelector('dialog'),
+			image:
+				window.retainedImage ===
+				element.querySelector(
+					'.img-enlarge-slide[aria-hidden="false"] img',
+				),
+			focus: window.retainedFocus === document.activeElement,
+		})),
+	).toEqual({ dialog: true, image: true, focus: true });
+	await page.keyboard.press('Escape');
+	await expect(page.locator('#mountains .img-enlarge-trigger')).toBeFocused();
+});
+
+test('changing direction preserves the selected slide and its viewport alignment', async ({
+	page,
+}) => {
+	await serve(page, 'buttons');
+	await page.locator('#mountains .img-enlarge-trigger').click();
+	await page.locator('#mountains').evaluate((element) => element.next());
+	const close = page.locator('#mountains dialog [data-action="close"]');
+	await close.focus();
+	for (const direction of ['rtl', 'ltr']) {
+		await page.locator('#mountains').evaluate((element, value) => {
+			element.dir = value;
+		}, direction);
+		await expect
+			.poll(() =>
+				page.locator('#mountains').evaluate((element) => {
+					const track = element.querySelector('.img-enlarge-track');
+					const slide =
+						element.querySelectorAll('.img-enlarge-slide')[1];
+					const edge = element.dir === 'rtl' ? 'right' : 'left';
+					return Math.abs(
+						track.getBoundingClientRect()[edge] -
+							slide.getBoundingClientRect()[edge],
+					);
+				}),
+			)
+			.toBeLessThan(1);
+		await expect(page.locator('#mountains [role="status"]')).toContainText(
+			'2 of 2',
+		);
+		await expect(close).toBeFocused();
+	}
+});
+
+test('replays configuration assigned before definition, including a disconnected upgrade', async ({
+	page,
+}) => {
+	await serve(page);
+	const result = await page.evaluate(async () => {
+		const ImgEnlargeElement = customElements.get('img-enlarge');
+		const pending = document.createElement('pending-enlarge');
+		pending.closeLabel = 'Fermer';
+		pending.loadingMessage = 'Chargement';
+		pending.force = true;
+		class PendingEnlarge extends ImgEnlargeElement {}
+		customElements.define('pending-enlarge', PendingEnlarge);
+		customElements.upgrade(pending);
+		document.body.append(pending);
+		await Promise.resolve();
+		const result = {
+			close: pending.getAttribute('close-label'),
+			loading: pending.getAttribute('loading-message'),
+			force: pending.hasAttribute('force'),
+			shadowed: Object.hasOwn(pending, 'closeLabel'),
+		};
+		pending.remove();
+		return result;
+	});
+	expect(result).toEqual({
+		close: 'Fermer',
+		loading: 'Chargement',
+		force: true,
+		shadowed: false,
+	});
+});
+
 const files = new Map(
 	await Promise.all(
 		[
@@ -453,7 +564,9 @@ test('organizes styles, attributes, labels, and the final galleries without dupl
 		],
 	);
 	expect(
-		await page.locator('#styling-examples h3').allTextContents(),
+		await page
+			.locator('#styling-examples > section > h3')
+			.allTextContents(),
 	).toEqual([
 		'Basic styling',
 		'Gallery styling',
@@ -2060,6 +2173,48 @@ test('positions the opener precisely on fractional hosts with padding, borders, 
 				)
 				.toBeLessThan(0.05);
 		}
+	}
+});
+
+test('realigns opener anchors after a direction-only thumbnail position change', async ({
+	page,
+}) => {
+	await serve(page, 'buttons');
+	const host = page.locator('#bicycle');
+	await host.evaluate((element) => {
+		element.force = true;
+		Object.assign(element.style, {
+			width: '400px',
+			height: '200px',
+			textAlign: 'start',
+		});
+		Object.assign(element.querySelector('img').style, {
+			display: 'inline-block',
+			width: '120px',
+			height: '80px',
+		});
+		element.refresh();
+	});
+	for (const direction of ['ltr', 'rtl', 'ltr']) {
+		await host.evaluate((element, value) => {
+			element.dir = value;
+		}, direction);
+		await expect
+			.poll(() =>
+				host.evaluate((element) => {
+					const image = element
+						.querySelector('img')
+						.getBoundingClientRect();
+					const anchor = element
+						.querySelector('.img-enlarge-anchor')
+						.getBoundingClientRect();
+					return Math.max(
+						Math.abs(anchor.x - image.x),
+						Math.abs(anchor.y - image.y),
+					);
+				}),
+			)
+			.toBeLessThan(0.05);
 	}
 });
 

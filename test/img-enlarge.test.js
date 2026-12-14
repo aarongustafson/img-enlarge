@@ -24,6 +24,135 @@ function append(
 }
 
 describe('img-enlarge', () => {
+	it('reflects configuration properties without modifying authored images', async () => {
+		const element = append();
+		await settle();
+		const image = element.querySelector('img');
+		element.src = '/large.svg';
+		element.caption = '';
+		element.controls = 'buttons';
+		element.force = false;
+		expect(element.getAttribute('src')).toBe('/large.svg');
+		expect(element.getAttribute('caption')).toBe('');
+		expect(element.getAttribute('controls')).toBe('buttons');
+		expect(element.hasAttribute('force')).toBe(false);
+		element.src = null;
+		expect(element.src).toBeNull();
+		expect(image.getAttribute('src')).toBe('/small.svg');
+		element.setAttribute('force', 'false');
+		expect(element.force).toBe(true);
+	});
+
+	it('merges message aliases per scope and gives canonical keys precedence within a scope', async () => {
+		configureLabels({
+			'loading-message': 'Page',
+			'position-message': '{total}/{current}',
+		});
+		configureLabels({ 'loading-label': 'Named legacy' }, 'photos');
+		const element = append('name="photos" loading-label="Instance legacy"');
+		await settle();
+		element.loadingMessage = 'Instance message';
+		await settle();
+		element.open();
+		expect(element.querySelector('[role="status"]').textContent).toBe(
+			'1/1. Instance message',
+		);
+		element.loadingMessage = null;
+		await settle();
+		expect(element.querySelector('[role="status"]').textContent).toBe(
+			'1/1. Instance legacy',
+		);
+		element.removeAttribute('loading-label');
+		await settle();
+		expect(element.querySelector('[role="status"]').textContent).toBe(
+			'1/1. Named legacy',
+		);
+	});
+
+	it('relabels an open gallery without replacing nodes, changing selection or emitting navigation events', async () => {
+		const element = append(
+			'',
+			'<img src="/one.svg" alt="One"><img src="/two.svg" alt="Two">',
+		);
+		await settle();
+		element.open();
+		element.next();
+		const dialog = element.querySelector('dialog');
+		const image = dialog.querySelectorAll('img')[1];
+		const close = dialog.querySelector('[data-action="close"]');
+		close.focus();
+		const changes = vi.fn();
+		element.addEventListener('img-enlarge:change', changes);
+		element.addEventListener('img-enlarge:close', changes);
+		element.closeLabel = 'Fermer';
+		element.dialogLabel = 'Photos';
+		element.positionMessage = '{total} images, numéro {current}';
+		element.loadingMessage = 'Chargement';
+		element.statusMessage = '{message} — {position}';
+		element.lang = 'fr';
+		await settle();
+		expect(element.querySelector('dialog')).toBe(dialog);
+		expect(dialog.querySelectorAll('img')[1]).toBe(image);
+		expect(dialog.getAttribute('aria-label')).toBe('Photos');
+		expect(close.getAttribute('aria-label')).toBe('Fermer');
+		expect(document.activeElement).toBe(close);
+		expect(dialog.lang).toBe('fr');
+		expect(dialog.querySelector('[role="status"]').textContent).toBe(
+			'Chargement — 2 images, numéro 2',
+		);
+		expect(changes).not.toHaveBeenCalled();
+	});
+
+	it('translates unnamed-image fallbacks and substitutes token values only once as text', async () => {
+		const element = append(
+			'open-label="{name}"',
+			'<img src="/small.svg" alt="">',
+		);
+		element.imageLabel = '<b>{name} $&</b>';
+		await settle();
+		expect(element.querySelector('button').getAttribute('aria-label')).toBe(
+			'<b>{name} $&</b>',
+		);
+		expect(element.querySelector('button b')).toBeNull();
+		element.openLabel = null;
+		element.unnamedLabel = 'Agrandir';
+		await settle();
+		expect(element.querySelector('button').getAttribute('aria-label')).toBe(
+			'Agrandir',
+		);
+	});
+
+	it('reports invalid message templates and can recover through corrected configuration', async () => {
+		const element = append();
+		await settle();
+		const errors = vi.fn();
+		element.addEventListener('img-enlarge:error', errors);
+		element.positionMessage = '{current}';
+		await settle();
+		expect(element.state).toBe('error');
+		expect(errors.mock.lastCall[0].detail.phase).toBe('configuration');
+		element.positionMessage = '{current} sur {total}';
+		await settle();
+		expect(element.state).toBe('ready');
+	});
+
+	it('normalizes message aliases before regional fallback and keeps token-like text literal', async () => {
+		configureLabels({
+			fr: {
+				'loading-message': 'Canonical {position} $&',
+				'loading-label': 'Ignored legacy',
+				'status-message': '{message} / {position}',
+			},
+			'fr-CA': { 'position-label': '{total} photos : {current}' },
+		});
+		const element = append('lang="fr-CA"');
+		await settle();
+		element.open();
+		expect(element.querySelector('[role="status"]').textContent).toBe(
+			'Canonical {position} $& / 1 photos : 1',
+		);
+	});
+
 	it.each([
 		['alt="Mountains"', 'Enlarge image: Mountains'],
 		[
