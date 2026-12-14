@@ -2176,6 +2176,48 @@ test('positions the opener precisely on fractional hosts with padding, borders, 
 	}
 });
 
+test('realigns opener anchors after a direction-only thumbnail position change', async ({
+	page,
+}) => {
+	await serve(page, 'buttons');
+	const host = page.locator('#bicycle');
+	await host.evaluate((element) => {
+		element.force = true;
+		Object.assign(element.style, {
+			width: '400px',
+			height: '200px',
+			textAlign: 'start',
+		});
+		Object.assign(element.querySelector('img').style, {
+			display: 'inline-block',
+			width: '120px',
+			height: '80px',
+		});
+		element.refresh();
+	});
+	for (const direction of ['ltr', 'rtl', 'ltr']) {
+		await host.evaluate((element, value) => {
+			element.dir = value;
+		}, direction);
+		await expect
+			.poll(() =>
+				host.evaluate((element) => {
+					const image = element
+						.querySelector('img')
+						.getBoundingClientRect();
+					const anchor = element
+						.querySelector('.img-enlarge-anchor')
+						.getBoundingClientRect();
+					return Math.max(
+						Math.abs(anchor.x - image.x),
+						Math.abs(anchor.y - image.y),
+					);
+				}),
+			)
+			.toBeLessThan(0.05);
+	}
+});
+
 test('retains the focused opener through resizing and removes it after focus leaves', async ({
 	page,
 }) => {

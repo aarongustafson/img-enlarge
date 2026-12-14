@@ -76,6 +76,7 @@ export class ImgEnlargeElement extends BaseElement {
 
 	attributeChangedCallback(name, previous, value) {
 		if (previous === value || !this.isConnected) return;
+		if (name === 'lang' || name === 'dir') this._scheduleLayout();
 		if (
 			Object.hasOwn(defaultLabels, name) ||
 			Object.hasOwn(legacyLabels, name) ||
