@@ -29,6 +29,36 @@ export interface ImgEnlargeErrorDetail {
  */
 export class ImgEnlargeElement extends HTMLElement {
 	static readonly observedAttributes: string[];
+	/** Authored attribute values, not resolved defaults. Null removes an override. */
+	src: string | null;
+	srcset: string | null;
+	sizes: string | null;
+	caption: string | null;
+	name: string | null;
+	controls: 'auto' | 'buttons' | null;
+	/** Native boolean-attribute presence; false removes the attribute. */
+	force: boolean;
+	openLabel: string | null;
+	dialogLabel: string | null;
+	closeLabel: string | null;
+	previousLabel: string | null;
+	nextLabel: string | null;
+	retryLabel: string | null;
+	loadingMessage: string | null;
+	errorMessage: string | null;
+	positionMessage: string | null;
+	/** Complete status template containing {position} and {message}. */
+	statusMessage: string | null;
+	/** Fallback for {name} in a custom opener template. */
+	imageLabel: string | null;
+	/** Complete default opener label when the authored image has no name. */
+	unnamedLabel: string | null;
+	/** @deprecated Use loadingMessage. Removed in the next major release. */
+	loadingLabel: string | null;
+	/** @deprecated Use errorMessage. Removed in the next major release. */
+	errorLabel: string | null;
+	/** @deprecated Use positionMessage. Removed in the next major release. */
+	positionLabel: string | null;
 	readonly state: 'idle' | 'inactive' | 'ready' | 'open' | 'error';
 	connectedCallback(): void;
 	disconnectedCallback(): void;

@@ -7,24 +7,36 @@ const defaultLabels = {
 	'close-label': 'Close',
 	'previous-label': 'Previous image',
 	'next-label': 'Next image',
-	'loading-label': 'Loading image',
-	'error-label': 'The image could not be loaded.',
+	'loading-message': 'Loading image',
+	'error-message': 'The image could not be loaded.',
 	'retry-label': 'Try again',
-	'position-label': '{current} of {total}',
+	'position-message': '{current} of {total}',
+	'status-message': '{position}. {message}',
+	'image-label': 'image',
+	'unnamed-label': 'Enlarge image',
 };
+const legacyLabels = {
+	'loading-label': 'loading-message',
+	'error-label': 'error-message',
+	'position-label': 'position-message',
+};
+const configurationAttributes = [
+	'src',
+	'srcset',
+	'sizes',
+	'caption',
+	'name',
+	'controls',
+	'force',
+	...Object.keys(defaultLabels),
+	...Object.keys(legacyLabels),
+];
+const propertyName = (attribute) =>
+	attribute.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase());
 
 /** Enhance authored images without changing their links or responsive sources. */
 export class ImgEnlargeElement extends BaseElement {
-	static observedAttributes = [
-		'src',
-		'srcset',
-		'sizes',
-		'caption',
-		'name',
-		'controls',
-		'force',
-		...Object.keys(defaultLabels),
-	];
+	static observedAttributes = [...configurationAttributes, 'lang', 'dir'];
 
 	constructor() {
 		super();
@@ -43,6 +55,14 @@ export class ImgEnlargeElement extends BaseElement {
 	}
 
 	connectedCallback() {
+		for (const attribute of configurationAttributes) {
+			const property = propertyName(attribute);
+			if (Object.hasOwn(this, property)) {
+				const value = this[property];
+				delete this[property];
+				this[property] = value;
+			}
+		}
 		this._schedule();
 	}
 
@@ -55,7 +75,80 @@ export class ImgEnlargeElement extends BaseElement {
 	}
 
 	attributeChangedCallback(name, previous, value) {
-		if (previous !== value && this.isConnected) this._schedule();
+		if (previous === value || !this.isConnected) return;
+		if (name === 'lang' || name === 'dir') this._scheduleLayout();
+		if (
+			Object.hasOwn(defaultLabels, name) ||
+			Object.hasOwn(legacyLabels, name) ||
+			name === 'lang' ||
+			name === 'dir'
+		)
+			this._scheduleLabels();
+		else this._schedule();
+	}
+
+	_scheduleLabels() {
+		if (this._labelsPending) return;
+		this._labelsPending = true;
+		queueMicrotask(() => {
+			this._labelsPending = false;
+			if (!this.isConnected || this._pending) return;
+			if (!this._entries.length) this.refresh();
+			else {
+				try {
+					this._labels = this._resolveLabels();
+					this._updateLabels();
+				} catch (error) {
+					this._stopLayout();
+					this.close();
+					this._clearClosingDialogs();
+					this._clearEntries();
+					this._state = 'error';
+					this._error(error, 'configuration');
+				}
+			}
+		});
+	}
+
+	_openerLabel(image) {
+		const label = this._labels['open-label'];
+		const name = label.includes('{name}')
+			? ImgEnlargeElement._imageName(image)
+			: '';
+		return !name && label === defaultLabels['open-label']
+			? this._labels['unnamed-label']
+			: label.replaceAll(
+					'{name}',
+					() => name || this._labels['image-label'],
+				);
+	}
+
+	_updateLabels() {
+		for (const { image, trigger } of this._entries)
+			trigger.setAttribute('aria-label', this._openerLabel(image));
+		const viewer = this._viewer;
+		if (!viewer) return;
+		const previousDirection = viewer.dialog.dir;
+		viewer.dialog.setAttribute('aria-label', this._labels['dialog-label']);
+		viewer.dialog.lang = ImgEnlargeElement._language(this);
+		viewer.dialog.dir =
+			this.ownerDocument.defaultView.getComputedStyle(this).direction ||
+			'ltr';
+		for (const action of ['close', 'previous', 'next']) {
+			const button = viewer[action];
+			button.setAttribute('aria-label', this._labels[`${action}-label`]);
+			if (action !== 'close')
+				button.firstElementChild.textContent =
+					(action === 'next') !== (viewer.dialog.dir === 'rtl')
+						? '→'
+						: '←';
+		}
+		viewer.track.dataset.previousLabel = this._labels['previous-label'];
+		viewer.track.dataset.nextLabel = this._labels['next-label'];
+		viewer.retry.textContent = this._labels['retry-label'];
+		if (previousDirection !== viewer.dialog.dir)
+			this._select(viewer.index, true, 'instant');
+		else this._updateStatus();
 	}
 
 	_schedule() {
@@ -97,18 +190,39 @@ export class ImgEnlargeElement extends BaseElement {
 			throw new Error('img-enlarge label dictionaries must be objects.');
 		}
 		for (const [name, value] of Object.entries(labels)) {
-			if (!Object.hasOwn(defaultLabels, name))
+			if (
+				!Object.hasOwn(defaultLabels, name) &&
+				!Object.hasOwn(legacyLabels, name)
+			)
 				throw new Error(`Unknown img-enlarge label: ${name}.`);
 			if (typeof value !== 'string' || !value.trim())
 				throw new Error(`${name} must be a nonempty string.`);
 			if (
-				name === 'position-label' &&
+				['position-label', 'position-message'].includes(name) &&
 				(!value.includes('{current}') || !value.includes('{total}'))
 			)
+				throw new Error(`${name} must include {current} and {total}.`);
+			if (
+				name === 'status-message' &&
+				(!value.includes('{position}') || !value.includes('{message}'))
+			)
 				throw new Error(
-					'position-label must include {current} and {total}.',
+					'status-message must include {position} and {message}.',
 				);
 		}
+	}
+
+	static _normalizeLabels(labels) {
+		const normalized = { ...labels };
+		for (const [legacy, canonical] of Object.entries(legacyLabels)) {
+			if (
+				!Object.hasOwn(labels, canonical) &&
+				Object.hasOwn(labels, legacy)
+			)
+				normalized[canonical] = labels[legacy];
+			delete normalized[legacy];
+		}
+		return normalized;
 	}
 
 	static _labelConfiguration(script) {
@@ -136,7 +250,7 @@ export class ImgEnlargeElement extends BaseElement {
 			)
 		) {
 			ImgEnlargeElement._validateLabels(parsed);
-			value.flat = parsed;
+			value.flat = ImgEnlargeElement._normalizeLabels(parsed);
 		} else {
 			for (const [language, labels] of entries) {
 				const key = Intl.getCanonicalLocales(language)[0].toLowerCase();
@@ -145,7 +259,10 @@ export class ImgEnlargeElement extends BaseElement {
 						`Duplicate img-enlarge language: ${language}.`,
 					);
 				ImgEnlargeElement._validateLabels(labels);
-				value.locales.set(key, labels);
+				value.locales.set(
+					key,
+					ImgEnlargeElement._normalizeLabels(labels),
+				);
 			}
 		}
 		labelConfigurations.set(script, { text, value });
@@ -190,6 +307,10 @@ export class ImgEnlargeElement extends BaseElement {
 				}
 				Object.assign(labels, ...dictionaries);
 			}
+		}
+		for (const [legacy, canonical] of Object.entries(legacyLabels)) {
+			if (this.hasAttribute(legacy))
+				labels[canonical] = this.getAttribute(legacy);
 		}
 		for (const name of Object.keys(defaultLabels)) {
 			if (this.hasAttribute(name)) labels[name] = this.getAttribute(name);
@@ -328,16 +449,7 @@ export class ImgEnlargeElement extends BaseElement {
 				);
 			}
 			this._entries = images.map((image) => {
-				const label = this._labels['open-label'];
-				const name = label.includes('{name}')
-					? ImgEnlargeElement._imageName(image)
-					: '';
-				const trigger = this._button(
-					'open',
-					!name && label === defaultLabels['open-label']
-						? 'Enlarge image'
-						: label.replaceAll('{name}', () => name || 'image'),
-				);
+				const trigger = this._button('open', this._openerLabel(image));
 				trigger.className = 'img-enlarge-trigger';
 				trigger.setAttribute('aria-haspopup', 'dialog');
 				const anchor = this.ownerDocument.createElement('span');
@@ -539,7 +651,7 @@ export class ImgEnlargeElement extends BaseElement {
 		caption.textContent = ImgEnlargeElement._caption(this, image);
 		caption.hidden = !caption.textContent.trim();
 		frame.slides[0].append(preview, caption);
-		frame.status.textContent = this._labels['position-label']
+		frame.status.textContent = this._labels['position-message']
 			.replaceAll('{current}', '1')
 			.replaceAll('{total}', '1');
 		frame.close.autofocus = false;
@@ -1004,7 +1116,7 @@ export class ImgEnlargeElement extends BaseElement {
 		};
 	}
 
-	_select(index, scroll) {
+	_select(index, scroll, behavior) {
 		const viewer = this._viewer;
 		if (!viewer || index < 0 || index >= viewer.items.length) return;
 		const changed = viewer.index !== index || !viewer.loads.has(index);
@@ -1012,6 +1124,7 @@ export class ImgEnlargeElement extends BaseElement {
 		const edge = viewer.dialog.dir === 'rtl' ? 'right' : 'left';
 		const smooth =
 			scroll &&
+			behavior !== 'instant' &&
 			viewer.loads.size > 0 &&
 			'onscrollend' in viewer.track &&
 			!window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
@@ -1139,15 +1252,23 @@ export class ImgEnlargeElement extends BaseElement {
 	_updateStatus() {
 		const viewer = this._viewer;
 		const state = viewer.loads.get(viewer.index)?.state;
-		const position = this._labels['position-label']
+		const position = this._labels['position-message']
 			.replaceAll('{current}', String(viewer.index + 1))
 			.replaceAll('{total}', String(viewer.items.length));
-		viewer.status.textContent =
+		const message =
 			state === 'loading'
-				? `${position}. ${this._labels['loading-label']}`
+				? this._labels['loading-message']
 				: state === 'error'
-					? `${position}. ${this._labels['error-label']}`
-					: position;
+					? this._labels['error-message']
+					: null;
+		viewer.status.textContent =
+			message === null
+				? position
+				: this._labels['status-message'].replace(
+						/\{(position|message)\}/g,
+						(_, token) =>
+							token === 'position' ? position : message,
+					);
 		const hadRetryFocus = this.ownerDocument.activeElement === viewer.retry;
 		viewer.retry.hidden = state !== 'error';
 		if (hadRetryFocus && viewer.retry.hidden) viewer.close.focus();
@@ -1218,5 +1339,25 @@ export class ImgEnlargeElement extends BaseElement {
 	_error(error, phase, element = this) {
 		this._emit('error', { error, phase, element });
 	}
+}
+for (const attribute of configurationAttributes) {
+	Object.defineProperty(
+		ImgEnlargeElement.prototype,
+		propertyName(attribute),
+		{
+			configurable: true,
+			get() {
+				return attribute === 'force'
+					? this.hasAttribute(attribute)
+					: this.getAttribute(attribute);
+			},
+			set(value) {
+				if (attribute === 'force')
+					this.toggleAttribute(attribute, Boolean(value));
+				else if (value == null) this.removeAttribute(attribute);
+				else this.setAttribute(attribute, value);
+			},
+		},
+	);
 }
 import { styles } from './img-enlarge-styles.js';

@@ -9,10 +9,12 @@
 				{
 					"kind": "class",
 					"name": "ImgEnlargeElement",
-					"description": "Enhance one or more authored images with a modal enlarged view. Each unnamed wrapper is an isolated gallery; matching nonempty name attributes connect individual wrappers or groups in image document order. Each img, including the fallback img in picture, gets an independently eligible opener; nested wrappers own their images. Wrapper source and caption attributes apply to all its images. Preserve light-DOM image links and responsive sources. Shared labels come from inline script[type='application/json'][data-img-enlarge-config]: an empty marker sets page defaults; a value targets that gallery name. Each script accepts a flat label object or language dictionaries selected by inherited lang with regional-to-base fallback. Merge per key: individual label attributes, named configuration, page configuration, built-in English defaults. Valid unchanged JSON is cached per script. Refresh after editing membership, configuration or inherited language; preserve focus on the same image's replacement opener. Duplicate scripts for an applicable scope or invalid configuration emit a configuration error and preserve authored content. No availability probes or enlargement downloads run before opening. Known thumbnail dimensions reserve the enlarged image box while loading or failed. Failed images stay visible with native browser fallback rendering, error status, Retry, and Close. Successful images use their own proportions.",
+					"description": "Enhance one or more authored images with a modal enlarged view. Each unnamed wrapper is an isolated gallery; matching nonempty name attributes connect individual wrappers or groups in image document order. Each img, including the fallback img in picture, gets an independently eligible opener; nested wrappers own their images. Wrapper source and caption attributes apply to all its images. Preserve light-DOM image links and responsive sources. Shared labels come from inline script[type='application/json'][data-img-enlarge-config]: an empty marker sets page defaults; a value targets that gallery name. Each script accepts a flat label object or language dictionaries selected by inherited lang with regional-to-base fallback. Merge per key: individual label attributes, named configuration, page configuration, built-in English defaults. Valid unchanged JSON is cached per script. Refresh after editing membership, configuration or inherited language; preserve focus on the same image's replacement opener. Duplicate scripts for an applicable scope or invalid configuration emit a configuration error and preserve authored content. No availability probes or enlargement downloads run before opening. Known thumbnail dimensions reserve the enlarged image box while loading or failed. Failed images stay visible with native browser fallback rendering, error status, Retry, and Close. Successful images use their own proportions. All configuration attributes have reflected camelCase properties, replayed on connection after pre-definition assignment. Message/label and wrapper lang/dir changes update existing UI in a microtask without closing the viewer or replacing image nodes. Source and behavior changes and refresh() retain their close/rebuild behavior. Loading/error/position label names are deprecated until removal in the next major release; canonical message keys win within each scope, with per-key instance > named > page > defaults precedence. Invalid relabeling reports configuration error and removes generated UI; correcting configuration recovers.",
 					"tagName": "img-enlarge",
 					"customElement": true,
-					"superclass": { "name": "HTMLElement" },
+					"superclass": {
+						"name": "HTMLElement"
+					},
 					"members": [
 						{
 							"kind": "field",
@@ -24,128 +26,490 @@
 							"description": "Connection, responsive eligibility, configuration, and modal state; ready means at least one authored image offers enlargement, inactive means none do. Eligibility is evaluated independently for each image. Image loading errors do not close the modal."
 						},
 						{
+							"kind": "field",
+							"name": "src",
+							"attribute": "src",
+							"reflects": true,
+							"type": {
+								"text": "string | null"
+							},
+							"description": "Authored attribute value or null, not resolved defaults. Null removes the override; configuration validation and updates follow the attribute path."
+						},
+						{
+							"kind": "field",
+							"name": "srcset",
+							"attribute": "srcset",
+							"reflects": true,
+							"type": {
+								"text": "string | null"
+							},
+							"description": "Authored attribute value or null, not resolved defaults. Null removes the override; configuration validation and updates follow the attribute path."
+						},
+						{
+							"kind": "field",
+							"name": "sizes",
+							"attribute": "sizes",
+							"reflects": true,
+							"type": {
+								"text": "string | null"
+							},
+							"description": "Authored attribute value or null, not resolved defaults. Null removes the override; configuration validation and updates follow the attribute path."
+						},
+						{
+							"kind": "field",
+							"name": "caption",
+							"attribute": "caption",
+							"reflects": true,
+							"type": {
+								"text": "string | null"
+							},
+							"description": "Authored attribute value or null, not resolved defaults. Null removes the override; configuration validation and updates follow the attribute path."
+						},
+						{
+							"kind": "field",
+							"name": "name",
+							"attribute": "name",
+							"reflects": true,
+							"type": {
+								"text": "string | null"
+							},
+							"description": "Authored attribute value or null, not resolved defaults. Null removes the override; configuration validation and updates follow the attribute path."
+						},
+						{
+							"kind": "field",
+							"name": "controls",
+							"attribute": "controls",
+							"reflects": true,
+							"type": {
+								"text": "'auto' | 'buttons' | null"
+							},
+							"description": "Authored attribute value or null, not resolved defaults. Null removes the override; configuration validation and updates follow the attribute path."
+						},
+						{
+							"kind": "field",
+							"name": "force",
+							"attribute": "force",
+							"reflects": true,
+							"type": {
+								"text": "boolean"
+							},
+							"description": "Native boolean-attribute presence; false removes it."
+						},
+						{
+							"kind": "field",
+							"name": "openLabel",
+							"attribute": "open-label",
+							"reflects": true,
+							"type": {
+								"text": "string | null"
+							},
+							"description": "Authored attribute value or null, not resolved defaults. Null removes the override; configuration validation and updates follow the attribute path."
+						},
+						{
+							"kind": "field",
+							"name": "dialogLabel",
+							"attribute": "dialog-label",
+							"reflects": true,
+							"type": {
+								"text": "string | null"
+							},
+							"description": "Authored attribute value or null, not resolved defaults. Null removes the override; configuration validation and updates follow the attribute path."
+						},
+						{
+							"kind": "field",
+							"name": "closeLabel",
+							"attribute": "close-label",
+							"reflects": true,
+							"type": {
+								"text": "string | null"
+							},
+							"description": "Authored attribute value or null, not resolved defaults. Null removes the override; configuration validation and updates follow the attribute path."
+						},
+						{
+							"kind": "field",
+							"name": "previousLabel",
+							"attribute": "previous-label",
+							"reflects": true,
+							"type": {
+								"text": "string | null"
+							},
+							"description": "Authored attribute value or null, not resolved defaults. Null removes the override; configuration validation and updates follow the attribute path."
+						},
+						{
+							"kind": "field",
+							"name": "nextLabel",
+							"attribute": "next-label",
+							"reflects": true,
+							"type": {
+								"text": "string | null"
+							},
+							"description": "Authored attribute value or null, not resolved defaults. Null removes the override; configuration validation and updates follow the attribute path."
+						},
+						{
+							"kind": "field",
+							"name": "loadingLabel",
+							"attribute": "loading-label",
+							"reflects": true,
+							"type": {
+								"text": "string | null"
+							},
+							"description": "Authored attribute value or null, not resolved defaults. Null removes the override; configuration validation and updates follow the attribute path.",
+							"deprecated": "Use loading-message; removed in the next major release."
+						},
+						{
+							"kind": "field",
+							"name": "errorLabel",
+							"attribute": "error-label",
+							"reflects": true,
+							"type": {
+								"text": "string | null"
+							},
+							"description": "Authored attribute value or null, not resolved defaults. Null removes the override; configuration validation and updates follow the attribute path.",
+							"deprecated": "Use error-message; removed in the next major release."
+						},
+						{
+							"kind": "field",
+							"name": "retryLabel",
+							"attribute": "retry-label",
+							"reflects": true,
+							"type": {
+								"text": "string | null"
+							},
+							"description": "Authored attribute value or null, not resolved defaults. Null removes the override; configuration validation and updates follow the attribute path."
+						},
+						{
+							"kind": "field",
+							"name": "positionLabel",
+							"attribute": "position-label",
+							"reflects": true,
+							"type": {
+								"text": "string | null"
+							},
+							"description": "Authored attribute value or null, not resolved defaults. Null removes the override; configuration validation and updates follow the attribute path.",
+							"deprecated": "Use position-message; removed in the next major release."
+						},
+						{
+							"kind": "field",
+							"name": "loadingMessage",
+							"attribute": "loading-message",
+							"reflects": true,
+							"type": {
+								"text": "string | null"
+							},
+							"description": "Authored attribute value or null, not resolved defaults. Null removes the override; configuration validation and updates follow the attribute path."
+						},
+						{
+							"kind": "field",
+							"name": "errorMessage",
+							"attribute": "error-message",
+							"reflects": true,
+							"type": {
+								"text": "string | null"
+							},
+							"description": "Authored attribute value or null, not resolved defaults. Null removes the override; configuration validation and updates follow the attribute path."
+						},
+						{
+							"kind": "field",
+							"name": "positionMessage",
+							"attribute": "position-message",
+							"reflects": true,
+							"type": {
+								"text": "string | null"
+							},
+							"description": "Authored attribute value or null, not resolved defaults. Null removes the override; configuration validation and updates follow the attribute path."
+						},
+						{
+							"kind": "field",
+							"name": "statusMessage",
+							"attribute": "status-message",
+							"reflects": true,
+							"type": {
+								"text": "string | null"
+							},
+							"description": "Authored attribute value or null, not resolved defaults. Null removes the override; configuration validation and updates follow the attribute path."
+						},
+						{
+							"kind": "field",
+							"name": "imageLabel",
+							"attribute": "image-label",
+							"reflects": true,
+							"type": {
+								"text": "string | null"
+							},
+							"description": "Authored attribute value or null, not resolved defaults. Null removes the override; configuration validation and updates follow the attribute path."
+						},
+						{
+							"kind": "field",
+							"name": "unnamedLabel",
+							"attribute": "unnamed-label",
+							"reflects": true,
+							"type": {
+								"text": "string | null"
+							},
+							"description": "Authored attribute value or null, not resolved defaults. Null removes the override; configuration validation and updates follow the attribute path."
+						},
+						{
 							"kind": "method",
 							"name": "refresh",
 							"description": "Close the viewer and reread image markup, component configuration, page JSON labels, and inherited language. Preserve focus on a replacement opener until focus leaves.",
-							"return": { "type": { "text": "void" } }
+							"return": {
+								"type": {
+									"text": "void"
+								}
+							}
 						},
 						{
 							"kind": "method",
 							"name": "open",
 							"description": "Open at the first authored image when that image is eligible. Clicking an image's generated opener instead starts at that image. Initialize pending connected collection members and preserve each authored image's referrerpolicy and crossorigin before requesting enlarged sources. A viewer opened by the previous viewer's close listener takes precedence over the interrupted opening.",
-							"return": { "type": { "text": "void" } }
+							"return": {
+								"type": {
+									"text": "void"
+								}
+							}
 						},
 						{
 							"kind": "method",
 							"name": "close",
 							"description": "Close the modal and restore opener focus immediately when connected. Running CSS opacity, transform, display, or overlay exit transitions may retain an inert, aria-hidden visual until completion or cancellation; refreshing or disconnecting removes it immediately.",
-							"return": { "type": { "text": "void" } }
+							"return": {
+								"type": {
+									"text": "void"
+								}
+							}
 						},
 						{
 							"kind": "method",
 							"name": "next",
 							"description": "Navigate forward without wrapping. Honor authored track scroll-behavior: smooth when scrollend is supported and reduced motion is not requested; keep selection events stable during the scroll.",
-							"return": { "type": { "text": "void" } }
+							"return": {
+								"type": {
+									"text": "void"
+								}
+							}
 						},
 						{
 							"kind": "method",
 							"name": "previous",
 							"description": "Navigate backward without wrapping. Honor authored track scroll-behavior: smooth when scrollend is supported and reduced motion is not requested; keep selection events stable during the scroll.",
-							"return": { "type": { "text": "void" } }
+							"return": {
+								"type": {
+									"text": "void"
+								}
+							}
 						}
 					],
 					"attributes": [
 						{
 							"name": "src",
-							"type": { "text": "string" },
-							"description": "Explicit enlarged image URL; overrides image-link and original-candidate inference. Without component src or srcset, use the authored image's enclosing image link before responsive candidate inference. Recognize an image MIME type hint or, without a nonempty type hint, an apng, avif, bmp, gif, ico, jfif, jpg, jpeg, png, svg, or webp pathname extension, case-insensitively and ignoring query/fragment. The fallback is authored currentSrc, then src. HTTP(S), blob, and image data URLs only."
+							"type": {
+								"text": "string"
+							},
+							"description": "Explicit enlarged image URL; overrides image-link and original-candidate inference. Without component src or srcset, use the authored image's enclosing image link before responsive candidate inference. Recognize an image MIME type hint or, without a nonempty type hint, an apng, avif, bmp, gif, ico, jfif, jpg, jpeg, png, svg, or webp pathname extension, case-insensitively and ignoring query/fragment. The fallback is authored currentSrc, then src. HTTP(S), blob, and image data URLs only.",
+							"fieldName": "src"
 						},
 						{
 							"name": "srcset",
-							"type": { "text": "string" },
-							"description": "Explicit responsive enlargement candidates; override image-link and original-candidate inference. Without explicit sources or an identified image link, infer width candidates from the authored image or unambiguous selected picture branch; density descriptors use loaded natural dimensions. Original markup is preserved."
+							"type": {
+								"text": "string"
+							},
+							"description": "Explicit responsive enlargement candidates; override image-link and original-candidate inference. Without explicit sources or an identified image link, infer width candidates from the authored image or unambiguous selected picture branch; density descriptors use loaded natural dimensions. Original markup is preserved.",
+							"fieldName": "srcset"
 						},
 						{
 							"name": "sizes",
-							"type": { "text": "string" },
-							"description": "Optional enlarged-image sizes. Overrides the measured painted width for inferred candidates; browser defaults apply to explicit srcset when absent."
+							"type": {
+								"text": "string"
+							},
+							"description": "Optional enlarged-image sizes. Overrides the measured painted width for inferred candidates; browser defaults apply to explicit srcset when absent.",
+							"fieldName": "sizes"
 						},
 						{
 							"name": "caption",
-							"type": { "text": "string" },
-							"description": "Plain-text caption, overriding the image's enclosing figure figcaption. Empty suppresses the caption."
+							"type": {
+								"text": "string"
+							},
+							"description": "Plain-text caption, overriding the image's enclosing figure figcaption. Empty suppresses the caption.",
+							"fieldName": "caption"
 						},
 						{
 							"name": "name",
-							"type": { "text": "string" },
+							"type": {
+								"text": "string"
+							},
 							"description": "Case-sensitive gallery name. Matching nonempty names connect all images from individual wrappers or groups in image document order. Absent or empty keeps the wrapper's images in an isolated gallery. Nested images belong to their closest img-enlarge wrapper. Also selects a matching data-img-enlarge-config label script.",
-							"default": "\"\""
+							"default": "\"\"",
+							"fieldName": "name"
 						},
 						{
 							"name": "controls",
-							"type": { "text": "'auto' | 'buttons'" },
+							"type": {
+								"text": "'auto' | 'buttons'"
+							},
 							"description": "Use supported CSS scroll buttons or force JavaScript-generated buttons.",
-							"default": "\"auto\""
+							"default": "\"auto\"",
+							"fieldName": "controls"
 						},
 						{
 							"name": "force",
-							"type": { "text": "boolean" },
+							"type": {
+								"text": "boolean"
+							},
 							"default": "false",
-							"description": "Always offer enlargement for every authored image, even when it is as large as the styled viewer would show it or the largest inferred responsive candidate is already selected."
+							"description": "Always offer enlargement for every authored image, even when it is as large as the styled viewer would show it or the largest inferred responsive candidate is already selected.",
+							"fieldName": "force"
 						},
 						{
 							"name": "open-label",
-							"type": { "text": "string" },
+							"type": {
+								"text": "string"
+							},
 							"default": "\"Enlarge image: {name}\"",
-							"description": "Nonempty opener template for single images and galleries. Replace every {name} with the authored image name from aria-labelledby, nonempty aria-label, alt, or title when alt is absent. Insert plain text with normalized whitespace. Without a name, the default becomes Enlarge image and custom templates substitute image. Overrides without {name} are literal; no automatic alt suffix. Refresh after changing image names or referenced text."
+							"description": "Nonempty opener template for single images and galleries. Replace every {name} with the authored image name from aria-labelledby, nonempty aria-label, alt, or title when alt is absent. Insert plain text with normalized whitespace. Without a name, the default becomes Enlarge image and custom templates substitute image. Overrides without {name} are literal; no automatic alt suffix. Refresh after changing image names or referenced text.",
+							"fieldName": "openLabel"
 						},
 						{
 							"name": "dialog-label",
-							"type": { "text": "string" },
+							"type": {
+								"text": "string"
+							},
 							"default": "\"Enlarged images\"",
-							"description": "Nonempty modal accessible name."
+							"description": "Nonempty modal accessible name.",
+							"fieldName": "dialogLabel"
 						},
 						{
 							"name": "close-label",
-							"type": { "text": "string" },
+							"type": {
+								"text": "string"
+							},
 							"default": "\"Close\"",
-							"description": "Nonempty Close text."
+							"description": "Nonempty Close text.",
+							"fieldName": "closeLabel"
 						},
 						{
 							"name": "previous-label",
-							"type": { "text": "string" },
+							"type": {
+								"text": "string"
+							},
 							"default": "\"Previous image\"",
-							"description": "Nonempty previous control name for both control paths."
+							"description": "Nonempty previous control name for both control paths.",
+							"fieldName": "previousLabel"
 						},
 						{
 							"name": "next-label",
-							"type": { "text": "string" },
+							"type": {
+								"text": "string"
+							},
 							"default": "\"Next image\"",
-							"description": "Nonempty next control name for both control paths."
+							"description": "Nonempty next control name for both control paths.",
+							"fieldName": "nextLabel"
 						},
 						{
 							"name": "loading-label",
-							"type": { "text": "string" },
+							"type": {
+								"text": "string"
+							},
 							"default": "\"Loading image\"",
-							"description": "Nonempty loading status text."
+							"description": "Nonempty loading status text.",
+							"deprecated": "Use loading-message; removed in the next major release.",
+							"fieldName": "loadingLabel"
 						},
 						{
 							"name": "error-label",
-							"type": { "text": "string" },
+							"type": {
+								"text": "string"
+							},
 							"default": "\"The image could not be loaded.\"",
-							"description": "Nonempty load-failure status text."
+							"description": "Nonempty load-failure status text.",
+							"deprecated": "Use error-message; removed in the next major release.",
+							"fieldName": "errorLabel"
 						},
 						{
 							"name": "retry-label",
-							"type": { "text": "string" },
+							"type": {
+								"text": "string"
+							},
 							"default": "\"Try again\"",
-							"description": "Nonempty retry text."
+							"description": "Nonempty retry text.",
+							"fieldName": "retryLabel"
 						},
 						{
 							"name": "position-label",
-							"type": { "text": "string" },
+							"type": {
+								"text": "string"
+							},
 							"default": "\"{current} of {total}\"",
-							"description": "Nonempty position template containing both {current} and {total}."
+							"description": "Nonempty position template containing both {current} and {total}.",
+							"deprecated": "Use position-message; removed in the next major release.",
+							"fieldName": "positionLabel"
+						},
+						{
+							"name": "loading-message",
+							"type": {
+								"text": "string"
+							},
+							"default": "\"Loading image\"",
+							"description": "Nonempty loading status text.",
+							"fieldName": "loadingMessage"
+						},
+						{
+							"name": "error-message",
+							"type": {
+								"text": "string"
+							},
+							"default": "\"The image could not be loaded.\"",
+							"description": "Nonempty load-failure status text.",
+							"fieldName": "errorMessage"
+						},
+						{
+							"name": "position-message",
+							"type": {
+								"text": "string"
+							},
+							"default": "\"{current} of {total}\"",
+							"description": "Nonempty position template containing both {current} and {total}.",
+							"fieldName": "positionMessage"
+						},
+						{
+							"name": "status-message",
+							"type": {
+								"text": "string"
+							},
+							"default": "\"{position}. {message}\"",
+							"description": "Complete loading/error status template containing {position} and {message}; literal single-pass substitution.",
+							"fieldName": "statusMessage"
+						},
+						{
+							"name": "image-label",
+							"type": {
+								"text": "string"
+							},
+							"default": "\"image\"",
+							"description": "Fallback image name used by a custom open-label template.",
+							"fieldName": "imageLabel"
+						},
+						{
+							"name": "unnamed-label",
+							"type": {
+								"text": "string"
+							},
+							"default": "\"Enlarge image\"",
+							"description": "Complete default opener name when the authored image has no accessible name.",
+							"fieldName": "unnamedLabel"
+						},
+						{
+							"name": "lang",
+							"type": {
+								"text": "string"
+							},
+							"description": "Native inherited lang; wrapper attribute changes relabel the viewer without closing it."
+						},
+						{
+							"name": "dir",
+							"type": {
+								"text": "string"
+							},
+							"description": "Native inherited dir; wrapper attribute changes relabel the viewer without closing it."
 						}
 					],
 					"events": [
@@ -154,28 +518,28 @@
 							"type": {
 								"text": "CustomEvent<ImgEnlargeChangeDetail>"
 							},
-							"description": "Bubbles from the opener wrapper after opening; detail has zero-based index, total, element (the selected image's wrapper), and image (the original authored HTMLImageElement)."
+							"description": "Bubbles from the opener wrapper after opening; detail has zero-based index, total, element (the selected image's wrapper), and image (the original authored HTMLImageElement). Not composed or cancelable; existing flags are unchanged."
 						},
 						{
 							"name": "img-enlarge:change",
 							"type": {
 								"text": "CustomEvent<ImgEnlargeChangeDetail>"
 							},
-							"description": "Bubbles from the opener wrapper on the initial selection and each changed selection; detail has zero-based index, total, element (the selected image's wrapper), and image (the original authored HTMLImageElement)."
+							"description": "Bubbles from the opener wrapper on the initial selection and each changed selection; detail has zero-based index, total, element (the selected image's wrapper), and image (the original authored HTMLImageElement). Not composed or cancelable; existing flags are unchanged."
 						},
 						{
 							"name": "img-enlarge:close",
 							"type": {
 								"text": "CustomEvent<Record<string, never>>"
 							},
-							"description": "Bubbles from the opener after logical teardown and focus restoration, with empty detail. An inert CSS-animated exit visual may remain until its transitions finish."
+							"description": "Bubbles from the opener after logical teardown and focus restoration, with empty detail. An inert CSS-animated exit visual may remain until its transitions finish. Not composed or cancelable; existing flags are unchanged."
 						},
 						{
 							"name": "img-enlarge:error",
 							"type": {
 								"text": "CustomEvent<ImgEnlargeErrorDetail>"
 							},
-							"description": "Bubbles with error, phase (configuration, open, or load), and the affected component."
+							"description": "Bubbles with error, phase (configuration, open, or load), and the affected component. Not composed or cancelable; existing flags are unchanged."
 						}
 					],
 					"cssProperties": [
@@ -258,7 +622,11 @@
 					"kind": "function",
 					"name": "defineImgEnlarge",
 					"description": "Register img-enlarge when a browser registry exists; called automatically on import. Return false without a registry, true otherwise.",
-					"return": { "type": { "text": "boolean" } }
+					"return": {
+						"type": {
+							"text": "boolean"
+						}
+					}
 				}
 			],
 			"exports": [
