@@ -9,6 +9,84 @@ test.beforeEach(async ({ page }) => {
 	);
 });
 
+test('message properties preserve an open modal, selected image and native focus', async ({
+	page,
+}) => {
+	await serve(page, 'buttons');
+	await page.locator('#mountains .img-enlarge-trigger').click();
+	await page.locator('#mountains').evaluate((element) => element.next());
+	const close = page.locator('#mountains dialog [data-action="close"]');
+	await close.focus();
+	await page.locator('#mountains').evaluate((element) => {
+		window.retainedDialog = element.querySelector('dialog');
+		window.retainedImage = element.querySelector(
+			'.img-enlarge-slide[aria-hidden="false"] img',
+		);
+		window.retainedFocus = document.activeElement;
+		element.closeLabel = 'Fermer';
+		element.dialogLabel = 'Photographies';
+		element.positionMessage = '{current} sur {total}';
+		element.lang = 'fr';
+	});
+	await expect(close).toHaveAccessibleName('Fermer');
+	await expect(close).toBeFocused();
+	await expect(page.locator('#mountains dialog')).toHaveAccessibleName(
+		'Photographies',
+	);
+	await expect(page.locator('#mountains dialog')).toHaveAttribute(
+		'lang',
+		'fr',
+	);
+	await expect(page.locator('#mountains [role="status"]')).toContainText(
+		'2 sur 2',
+	);
+	expect(
+		await page.locator('#mountains').evaluate((element) => ({
+			dialog: window.retainedDialog === element.querySelector('dialog'),
+			image:
+				window.retainedImage ===
+				element.querySelector(
+					'.img-enlarge-slide[aria-hidden="false"] img',
+				),
+			focus: window.retainedFocus === document.activeElement,
+		})),
+	).toEqual({ dialog: true, image: true, focus: true });
+	await page.keyboard.press('Escape');
+	await expect(page.locator('#mountains .img-enlarge-trigger')).toBeFocused();
+});
+
+test('replays configuration assigned before definition, including a disconnected upgrade', async ({
+	page,
+}) => {
+	await serve(page);
+	const result = await page.evaluate(async () => {
+		const ImgEnlargeElement = customElements.get('img-enlarge');
+		const pending = document.createElement('pending-enlarge');
+		pending.closeLabel = 'Fermer';
+		pending.loadingMessage = 'Chargement';
+		pending.force = true;
+		class PendingEnlarge extends ImgEnlargeElement {}
+		customElements.define('pending-enlarge', PendingEnlarge);
+		customElements.upgrade(pending);
+		document.body.append(pending);
+		await Promise.resolve();
+		const result = {
+			close: pending.getAttribute('close-label'),
+			loading: pending.getAttribute('loading-message'),
+			force: pending.hasAttribute('force'),
+			shadowed: Object.hasOwn(pending, 'closeLabel'),
+		};
+		pending.remove();
+		return result;
+	});
+	expect(result).toEqual({
+		close: 'Fermer',
+		loading: 'Chargement',
+		force: true,
+		shadowed: false,
+	});
+});
+
 const files = new Map(
 	await Promise.all(
 		[

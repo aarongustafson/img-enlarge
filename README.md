@@ -212,8 +212,11 @@ apply to every image in a wrapper; use separate named wrappers for per-image ove
 | `controls` | `auto`                                                      | `auto` or `buttons`.                                                                                             |
 | `force`    | Absent (`false`)                                            | Boolean attribute that keeps enlargement available regardless of size or source hints.                           |
 
-Changes to these attributes or label attributes refresh the component in a
-microtask and close its open viewer.
+Changes to source, caption, gallery, controls, or force configuration refresh
+the component in a microtask and close its open viewer. Label/message changes
+and changes to the wrapper’s `lang` update text in place, keeping the open
+dialog, selected image, and focus. Inherited language and shared JSON edits
+still need `refresh()`.
 
 ## Labels and localization
 
@@ -231,20 +234,35 @@ The same attributes accept translated text. Set the appropriate `lang` on the
 wrapper or an ancestor; use shared JSON configuration when several wrappers
 need the same labels.
 
-| Attribute        | Default                          |
-| ---------------- | -------------------------------- |
-| `open-label`     | `Enlarge image: {name}`          |
-| `dialog-label`   | `Enlarged images`                |
-| `close-label`    | `Close`                          |
-| `previous-label` | `Previous image`                 |
-| `next-label`     | `Next image`                     |
-| `loading-label`  | `Loading image`                  |
-| `error-label`    | `The image could not be loaded.` |
-| `retry-label`    | `Try again`                      |
-| `position-label` | `{current} of {total}`           |
+| Attribute          | Default                          |
+| ------------------ | -------------------------------- |
+| `open-label`       | `Enlarge image: {name}`          |
+| `dialog-label`     | `Enlarged images`                |
+| `close-label`      | `Close`                          |
+| `previous-label`   | `Previous image`                 |
+| `next-label`       | `Next image`                     |
+| `loading-message`  | `Loading image`                  |
+| `error-message`    | `The image could not be loaded.` |
+| `retry-label`      | `Try again`                      |
+| `position-message` | `{current} of {total}`           |
+| `status-message`   | `{position}. {message}`          |
+| `image-label`      | `image`                          |
+| `unnamed-label`    | `Enlarge image`                  |
 
-Labels must contain non-whitespace text; `position-label` requires both
-placeholders. Displayed positions are one-based.
+Labels and messages must contain non-whitespace text. `position-message`
+requires `{current}` and `{total}`; displayed positions are one-based.
+`status-message` combines the resolved position with loading or error text and
+requires `{position}` and `{message}`. It lets translations change their order
+and punctuation. Loaded images show just the position. Substitution inserts
+literal text once, never HTML or executable expressions.
+
+**Deprecated:** `loading-label`, `error-label`, and `position-label` remain
+supported as attributes and JSON keys, with matching `loadingLabel`,
+`errorLabel`, and `positionLabel` property aliases. Use the `*-message` names
+and camelCase properties instead. The old names will be removed in the next
+major release. Within one scope, a canonical message key wins over its legacy
+alias regardless of ordering. Instance overrides still beat named and page
+configuration, even when the instance uses an old name.
 
 In `open-label`, every `{name}` is replaced with the original image’s accessible
 name, for both single images and galleries. Names come from `aria-labelledby`
@@ -262,9 +280,9 @@ are named; inline fragments remain joined.
 For example, `open-label="View photo: {name}"` uses the image’s name in your
 own wording. Templates work in attributes and shared JSON, including translations.
 Overrides without `{name}` stay literal; gallery openers no longer append `alt`
-automatically. If the name is empty, the default becomes `Enlarge image`;
-custom templates substitute `image`, so translate that fallback explicitly
-with a literal label when needed.
+automatically. If the name is empty, the default uses `unnamed-label` (`Enlarge image`);
+custom templates substitute `image-label` (`image`). Translate both fallbacks
+alongside your opener template.
 
 For shared labels, use an inline `script[type="application/json"]` with
 `data-img-enlarge-config`. An empty marker sets page defaults; a nonempty
@@ -284,6 +302,21 @@ dynamic JSON into a script, escape `<` as `\u003c`. See the
 for runnable configurations.
 
 ## Properties and methods
+
+Every configuration attribute has a reflected camelCase property:
+`src`, `srcset`, `sizes`, `caption`, `name`, `controls`, `force`, `openLabel`,
+`dialogLabel`, `closeLabel`, `previousLabel`, `nextLabel`, `retryLabel`,
+`loadingMessage`, `errorMessage`, `positionMessage`, `statusMessage`,
+`imageLabel`, and `unnamedLabel`.
+
+String getters return the authored attribute or `null`, not the effective
+shared/default value. Assign a string to set it or `null` to remove the override.
+An empty caption deliberately hides it; empty labels/messages are invalid.
+`force` reads attribute presence, including `force="false"`; assigning `false`
+removes it. Properties set before registration are replayed when connected.
+Invalid configuration emits `img-enlarge:error`, removes generated controls,
+and leaves authored images usable; correcting it initializes the component
+again. Several assignments coalesce into one microtask update.
 
 | Member                  | Behavior                                                                                                                                                                                    |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -318,7 +351,11 @@ Events bubble from the component that opened the viewer:
 selected or affected wrapper; `image` is the original `HTMLImageElement`, not
 the viewer copy. Error `phase` is `configuration`, `open`, or `load`.
 Initial selection emits `change` before `open`. Loading errors don’t change
-the viewer’s `open` state.
+the viewer’s `open` state. Events bubble, are not composed, and are not
+cancelable. Repeating navigation at a boundary doesn’t emit `change`.
+Relabeling doesn’t emit `change`, `open`, or `close`; commands can produce the
+same outcome events as their UI equivalents. Existing event flags and names
+are unchanged.
 
 ## Styling
 
@@ -378,6 +415,16 @@ and [bundled stylesheet](./img-enlarge-styles.js). Browser feature detection
 doesn’t establish assistive-technology compatibility; test your supported combinations.
 
 ## Development
+
+Browser CI uses the official Playwright image rather than downloading browser
+engines and system packages on each run. Keep its version in
+`.github/workflows/ci.yml` aligned with the locked Playwright packages;
+`test/browser-ci.test.js` checks that match and the suite/job timeout ordering.
+CI uses one worker with a 10-minute suite limit inside a 20-minute job.
+Failed tests retain traces in `test-results/`, uploaded as
+`browser-failure-evidence` for seven days. Inspect a downloaded trace with
+`npx playwright show-trace path/to/trace.zip`. Traces can include page and
+network data, so review their contents before sharing.
 
 ```sh
 npm ci
