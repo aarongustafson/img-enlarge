@@ -136,6 +136,23 @@ describe('img-enlarge', () => {
 		expect(element.state).toBe('ready');
 	});
 
+	it('normalizes message aliases before regional fallback and keeps token-like text literal', async () => {
+		configureLabels({
+			fr: {
+				'loading-message': 'Canonical {position} $&',
+				'loading-label': 'Ignored legacy',
+				'status-message': '{message} / {position}',
+			},
+			'fr-CA': { 'position-label': '{total} photos : {current}' },
+		});
+		const element = append('lang="fr-CA"');
+		await settle();
+		element.open();
+		expect(element.querySelector('[role="status"]').textContent).toBe(
+			'Canonical {position} $& / 1 photos : 1',
+		);
+	});
+
 	it.each([
 		['alt="Mountains"', 'Enlarge image: Mountains'],
 		[

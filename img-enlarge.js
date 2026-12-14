@@ -127,6 +127,7 @@ export class ImgEnlargeElement extends BaseElement {
 			trigger.setAttribute('aria-label', this._openerLabel(image));
 		const viewer = this._viewer;
 		if (!viewer) return;
+		const previousDirection = viewer.dialog.dir;
 		viewer.dialog.setAttribute('aria-label', this._labels['dialog-label']);
 		viewer.dialog.lang = ImgEnlargeElement._language(this);
 		viewer.dialog.dir =
@@ -144,7 +145,9 @@ export class ImgEnlargeElement extends BaseElement {
 		viewer.track.dataset.previousLabel = this._labels['previous-label'];
 		viewer.track.dataset.nextLabel = this._labels['next-label'];
 		viewer.retry.textContent = this._labels['retry-label'];
-		this._updateStatus();
+		if (previousDirection !== viewer.dialog.dir)
+			this._select(viewer.index, true, 'instant');
+		else this._updateStatus();
 	}
 
 	_schedule() {
@@ -1112,7 +1115,7 @@ export class ImgEnlargeElement extends BaseElement {
 		};
 	}
 
-	_select(index, scroll) {
+	_select(index, scroll, behavior) {
 		const viewer = this._viewer;
 		if (!viewer || index < 0 || index >= viewer.items.length) return;
 		const changed = viewer.index !== index || !viewer.loads.has(index);
@@ -1120,6 +1123,7 @@ export class ImgEnlargeElement extends BaseElement {
 		const edge = viewer.dialog.dir === 'rtl' ? 'right' : 'left';
 		const smooth =
 			scroll &&
+			behavior !== 'instant' &&
 			viewer.loads.size > 0 &&
 			'onscrollend' in viewer.track &&
 			!window.matchMedia('(prefers-reduced-motion: reduce)').matches &&

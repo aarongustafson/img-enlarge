@@ -24,6 +24,7 @@ export const styles = /* css */ `
 		border: 1px solid ButtonBorder;
 		border-radius: 0.25rem;
 		padding: 0.25rem;
+		margin: 0;
 		min-block-size: var(--img-enlarge-control-size, 2.75rem);
 		min-inline-size: var(--img-enlarge-control-size, 2.75rem);
 		cursor: pointer;

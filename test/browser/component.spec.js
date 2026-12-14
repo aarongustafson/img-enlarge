@@ -55,6 +55,39 @@ test('message properties preserve an open modal, selected image and native focus
 	await expect(page.locator('#mountains .img-enlarge-trigger')).toBeFocused();
 });
 
+test('changing direction preserves the selected slide and its viewport alignment', async ({
+	page,
+}) => {
+	await serve(page, 'buttons');
+	await page.locator('#mountains .img-enlarge-trigger').click();
+	await page.locator('#mountains').evaluate((element) => element.next());
+	const close = page.locator('#mountains dialog [data-action="close"]');
+	await close.focus();
+	for (const direction of ['rtl', 'ltr']) {
+		await page.locator('#mountains').evaluate((element, value) => {
+			element.dir = value;
+		}, direction);
+		await expect
+			.poll(() =>
+				page.locator('#mountains').evaluate((element) => {
+					const track = element.querySelector('.img-enlarge-track');
+					const slide =
+						element.querySelectorAll('.img-enlarge-slide')[1];
+					const edge = element.dir === 'rtl' ? 'right' : 'left';
+					return Math.abs(
+						track.getBoundingClientRect()[edge] -
+							slide.getBoundingClientRect()[edge],
+					);
+				}),
+			)
+			.toBeLessThan(1);
+		await expect(page.locator('#mountains [role="status"]')).toContainText(
+			'2 of 2',
+		);
+		await expect(close).toBeFocused();
+	}
+});
+
 test('replays configuration assigned before definition, including a disconnected upgrade', async ({
 	page,
 }) => {
@@ -531,7 +564,9 @@ test('organizes styles, attributes, labels, and the final galleries without dupl
 		],
 	);
 	expect(
-		await page.locator('#styling-examples h3').allTextContents(),
+		await page
+			.locator('#styling-examples > section > h3')
+			.allTextContents(),
 	).toEqual([
 		'Basic styling',
 		'Gallery styling',
