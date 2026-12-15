@@ -20,7 +20,17 @@ export interface ImgEnlargeErrorDetail {
  * An empty marker sets page defaults; a value targets that gallery name.
  * The JSON accepts a flat label object or language-keyed dictionaries;
  * individual attributes override named labels, page labels, and built-in defaults,
- * in that order. Authored images stay in light DOM.
+ * in that order, per label. Native lang selects authored language dictionaries,
+ * not automatic translation; flat label objects apply independently of lang.
+ * Lookup uses the closest [lang], including this wrapper, then the owner
+ * document's root language; an empty value stops lookup. Tags are canonicalized
+ * and matched case-insensitively, with more specific matches overriding parent
+ * language labels per key. Missing matches retain lower-precedence labels.
+ * Invalid nonempty tags during dictionary selection emit a configuration error.
+ * Valid wrapper lang changes relabel existing UI in a microtask without closing
+ * the viewer, replacing image nodes, changing selection, or moving focus.
+ * Ancestor language or shared JSON edits require refresh(), closing the viewer.
+ * Authored images stay in light DOM.
  * Open-label templates replace {name} with each authored image's accessible name.
  * Refresh after changing image names or referenced label text.
  * Explicit src/srcset override enclosing image links; otherwise image links

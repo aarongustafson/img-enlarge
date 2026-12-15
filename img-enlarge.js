@@ -34,7 +34,23 @@ const configurationAttributes = [
 const propertyName = (attribute) =>
 	attribute.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase());
 
-/** Enhance authored images without changing their links or responsive sources. */
+/**
+ * Enhance authored images without changing their links or responsive sources.
+ *
+ * @attr {string} lang - Native language used to select authored language-keyed
+ * label dictionaries, not to translate text automatically. Uses the closest
+ * [lang], including this wrapper, then the owner document's root language; an
+ * empty value stops lookup. Tags are canonicalized and matched
+ * case-insensitively; more specific matches override parent-language labels per
+ * key (fr-CA over fr). Missing matches leave lower-precedence labels intact.
+ * Flat label objects apply independently of lang. Per-key precedence: individual
+ * label attributes > named configuration > page configuration > built-in English
+ * defaults. Invalid nonempty language tags during dictionary selection emit a
+ * configuration error. Valid wrapper lang changes relabel existing UI in a
+ * microtask without closing the viewer, replacing image nodes, changing
+ * selection, or moving focus. Ancestor language or shared JSON edits require
+ * refresh(), which closes the viewer.
+ */
 export class ImgEnlargeElement extends BaseElement {
 	static observedAttributes = [...configurationAttributes, 'lang', 'dir'];
 
