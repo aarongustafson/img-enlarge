@@ -292,8 +292,15 @@ are supported; unsupported keys or invalid configuration emit an error.
 
 Precedence is **component attributes → named configuration → page configuration
 → built-in English labels**, merged per label. Language dictionaries use the
-nearest authored `lang`, with more specific tags falling back to their parent
-language (`fr-CA` to `fr`). The opener supplies labels, language, and direction
+closest `[lang]`, including the wrapper itself, then the owner document’s root
+language. An empty `lang` stops lookup. Tags are canonicalized and matched
+case-insensitively; more specific matches override parent-language labels per
+key (`fr-CA` over `fr`). Missing matches leave lower-precedence labels intact.
+Invalid nonempty tags during dictionary selection emit a configuration error.
+Flat label objects apply independently of `lang`; the component selects authored
+translations rather than translating text automatically.
+
+The opener supplies labels, language, and direction
 for the whole viewer; navigation doesn’t switch them.
 
 Call `refresh()` after editing shared JSON or inherited language. When serializing

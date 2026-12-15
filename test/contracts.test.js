@@ -87,6 +87,19 @@ it('keeps manifest configuration and published entry points aligned', async () =
 		expect(types).toContain(`'${event.name}'`);
 });
 
+it('identifies lang as a native string attribute in the manifest', async () => {
+	const manifest = JSON.parse(await readFile('custom-elements.json', 'utf8'));
+	const component = manifest.modules
+		.flatMap(({ declarations = [] }) => declarations)
+		.find(({ tagName }) => tagName === 'img-enlarge');
+	const language = component.attributes.filter(({ name }) => name === 'lang');
+	expect(language).toHaveLength(1);
+	expect(language[0]).toMatchObject({
+		type: { text: 'string' },
+		inheritedFrom: { name: 'HTMLElement', package: 'global:' },
+	});
+});
+
 it('retains the versioned demo updater and release staging/push hooks without running a release', async () => {
 	const pkg = JSON.parse(await readFile('package.json', 'utf8'));
 	expect(pkg.scripts.version).toBe(
