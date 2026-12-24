@@ -4,6 +4,24 @@ import { expect, it } from 'vitest';
 const readCatalog = () =>
 	JSON.parse(readFileSync('examples/catalog.json', 'utf8'));
 
+it('keeps the French-page navigation label in each English shell language', () => {
+	for (const file of ['index', 'esm', 'unpkg']) {
+		const page = new DOMParser().parseFromString(
+			readFileSync(`demo/${file}.html`, 'utf8').replace(
+				/<link\b[^>]*>/g,
+				'',
+			),
+			'text/html',
+		);
+		expect(page.documentElement.lang).toBe('en');
+		expect(
+			page
+				.querySelector('nav a[href="./labels-flat.html"]')
+				.textContent.trim(),
+		).toBe('Single-language labels');
+	}
+});
+
 it('preserves every enlargement configuration and declares its complete image asset closure', () => {
 	const catalog = readCatalog();
 	expect(catalog.examples.map(({ id }) => id)).toEqual([
