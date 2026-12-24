@@ -633,11 +633,11 @@ test.describe('authored demo without JavaScript', () => {
 		const assets = new Map(
 			await Promise.all(
 				[
-					'demo/mountains.svg',
-					'demo/mountains-large.svg',
-					'demo/bicycle.svg',
-					'demo/bicycle-basket.svg',
-					'demo/bicycle-wheel.svg',
+					'examples/assets/mountains.svg',
+					'examples/assets/mountains-large.svg',
+					'examples/assets/bicycle.svg',
+					'examples/assets/bicycle-basket.svg',
+					'examples/assets/bicycle-wheel.svg',
 				].map(async (path) => [
 					`/${path}`,
 					await readFile(

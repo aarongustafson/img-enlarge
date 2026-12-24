@@ -1,0 +1,23 @@
+{
+	"id": "hide-disabled-example",
+	"title": "Hide disabled navigation arrows",
+	"description": "hide-disabled-example/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Hide disabled navigation arrows code 12",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "hide-disabled-example/live.html",
+		"styles": ["hide-disabled-example/styles.css"]
+	},
+	"sources": [
+		{
+			"file": "hide-disabled-example/live.html",
+			"language": "html",
+			"include": ["L2-L21"]
+		},
+		{ "file": "hide-disabled-example/styles.css", "language": "css" }
+	]
+}

@@ -1,0 +1,15 @@
+{
+	"id": "rewrite-labels-example",
+	"title": "Rewrite a label",
+	"description": "rewrite-labels-example/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Rewrite the control labels code",
+		"live": "Live example"
+	},
+	"live": { "html": "rewrite-labels-example/live.html" },
+	"sources": [
+		{ "file": "rewrite-labels-example/live.html", "language": "html" }
+	]
+}

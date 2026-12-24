@@ -25,13 +25,17 @@
 				<a href="https://github.com/aarongustafson/img-enlarge"
 					>View on GitHub</a
 				>
+
 				<a href="./index.html">All examples</a>
 				<a href="./esm.html">esm.sh example</a>
+				<a href="./labels-flat.html"
+					>&lt;img-enlarge&gt; — une seule langue</a
+				>
 			</nav>
 			<div
 				id="demo-tabs-controls"
 				class="demo-tabs-controls"
-				hidden
+				hidden=""
 				data-code-label="Code"
 				data-live-label="Live example"
 				data-on-label="On"
@@ -43,7 +47,7 @@
 					aria-label="Use tabs for examples"
 				>
 					Use tabs for examples
-					<span data-tabs-state aria-hidden="true">Off</span>
+					<span data-tabs-state="" aria-hidden="true">Off</span>
 				</button>
 				<p>
 					Your choice is saved for other component demos on this site
@@ -54,7 +58,7 @@
 				id="demo-tabs-status"
 				class="enhancement-status"
 				role="status"
-				hidden
+				hidden=""
 				data-load-failure-message="Demo tabs could not load. Code and live examples remain available together."
 				data-preference-failure-message="Your browser could not save or read the tabs preference. Your choice still applies on this page."
 			></p>
@@ -67,7 +71,7 @@
 				data-theme-failure-message="Code highlighting and Copy controls are available, but the syntax theme could not load. The component loads independently."
 				class="enhancement-status"
 				role="status"
-				hidden
+				hidden=""
 			></p>
 
 			<section class="demo-section" id="automatic-registration">
@@ -78,6 +82,7 @@
 					separate <code>customElements.define()</code> call. If the
 					CDN can’t load, the image remains visible.
 				</p>
+
 				<div class="code-demo-pair">
 					<tabbed-interface data-demo-tabs presentation="linear">
 						<h3 data-demo-tab="code" hidden>Code</h3>
@@ -88,21 +93,27 @@
 							data-label="HTML"
 						>
 							<pre
-								aria-label="Import automatic registration code 1"
 								tabindex="0"
-							><code>&lt;script type="module"&gt;
-  <mark>import 'https://unpkg.com/@aarongustafson/img-enlarge/define.js?module';</mark>
-&lt;/script&gt;
+								aria-label="Import automatic registration code 1"
+								data-language="html"
+							><code><mark>&lt;script type=&quot;module&quot;&gt;
+  import 'https://unpkg.com/@aarongustafson/img-enlarge/define.js?module';
+&lt;/script&gt;</mark>
 
 <mark>&lt;img-enlarge&gt;</mark>
-  &lt;img src="./mountains.svg" alt="A trail through green mountains."&gt;
+  &lt;img
+    src=&quot;../examples/assets/mountains.svg&quot;
+    width=&quot;800&quot;
+    height=&quot;400&quot;
+    alt=&quot;A trail through green mountains.&quot;
+  /&gt;
 <mark>&lt;/img-enlarge&gt;</mark></code></pre>
 						</micro-lighter>
 						<h3 data-demo-tab="live" hidden>Live example</h3>
 						<div class="demo" data-demo-label="Live example">
 							<img-enlarge>
 								<img
-									src="./mountains.svg"
+									src="../examples/assets/mountains.svg"
 									width="800"
 									height="400"
 									alt="A trail through green mountains."
@@ -123,9 +134,11 @@
 				>.
 			</p>
 		</footer>
+
 		<script type="module">
 			import 'https://unpkg.com/@aarongustafson/img-enlarge/define.js?module';
 		</script>
+
 		<script type="module" src="./code-examples.js"></script>
 	</body>
 </html>

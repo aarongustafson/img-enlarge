@@ -34,7 +34,7 @@
 			<div
 				id="demo-tabs-controls"
 				class="demo-tabs-controls"
-				hidden
+				hidden=""
 				data-code-label="Code"
 				data-live-label="Exemple interactif"
 				data-on-label="Activés"
@@ -46,7 +46,9 @@
 					aria-label="Utiliser des onglets pour les exemples"
 				>
 					Utiliser des onglets pour les exemples
-					<span data-tabs-state aria-hidden="true">Désactivés</span>
+					<span data-tabs-state="" aria-hidden="true"
+						>Désactivés</span
+					>
 				</button>
 				<p>
 					Votre choix est conservé pour les autres démonstrations de
@@ -57,7 +59,7 @@
 				id="demo-tabs-status"
 				class="enhancement-status"
 				role="status"
-				hidden
+				hidden=""
 				data-load-failure-message="Les onglets n’ont pas pu se charger. Le code et les exemples restent disponibles ensemble."
 				data-preference-failure-message="Votre navigateur n’a pas pu lire ou enregistrer votre préférence. Votre choix reste appliqué sur cette page."
 			></p>
@@ -70,7 +72,7 @@
 				data-theme-failure-message="La coloration du code et les boutons de copie sont disponibles, mais le thème n’a pas pu se charger. Le composant se charge indépendamment."
 				class="enhancement-status"
 				role="status"
-				hidden
+				hidden=""
 			></p>
 
 			<section class="demo-section" id="shared-labels-example">
@@ -81,103 +83,110 @@
 					boutons en français. Sans JavaScript, les images et leurs
 					liens restent disponibles.
 				</p>
+				<p>
+					Échap ferme la fenêtre et rend le focus au bouton qui l’a
+					ouverte. Les boutons et les flèches du clavier permettent de
+					parcourir les images, sans retour automatique au début.
+				</p>
+
 				<div class="code-demo-pair">
 					<tabbed-interface data-demo-tabs presentation="linear">
 						<h3 data-demo-tab="code" hidden>Code</h3>
 						<micro-lighter
-							lang="en"
 							class="code-panel"
 							language="html"
 							controls="copy"
 							data-label="HTML"
 						>
 							<pre
-								lang="fr"
-								data-language="html"
-								aria-label="Définir les libellés une seule fois code 1"
 								tabindex="0"
-							><code><mark>&lt;script type="application/json" data-img-enlarge-config&gt;
-{
-  "open-label": "Agrandir l’image : {name}",
-  "dialog-label": "Images agrandies",
-  "close-label": "Fermer",
-  "previous-label": "Image précédente",
-  "next-label": "Image suivante",
-  "loading-message": "Chargement de l’image",
-  "error-message": "Impossible de charger l’image.",
-  "retry-label": "Réessayer",
-  "position-message": "{current} sur {total}",
-"status-message": "{position} — {message}",
-"image-label": "image",
-"unnamed-label": "Agrandir l’image"
-}
-&lt;/script&gt;</mark>
-
-<mark>&lt;img-enlarge name="velo"&gt;</mark>
-  &lt;a href="./bicycle.svg"&gt;
-    &lt;img src="./bicycle.svg" alt="Un vélo rouge avec un panier."&gt;
+								aria-label="Définir les libellés une seule fois code 1"
+								data-language="html"
+							><code>&lt;script type=&quot;application/json&quot; data-img-enlarge-config=&quot;&quot;&gt;
+  {
+    &quot;open-label&quot;: &quot;Agrandir l’image : {name}&quot;,
+    &quot;dialog-label&quot;: &quot;Images agrandies&quot;,
+    &quot;close-label&quot;: &quot;Fermer&quot;,
+    &quot;previous-label&quot;: &quot;Image précédente&quot;,
+    &quot;next-label&quot;: &quot;Image suivante&quot;,
+    &quot;loading-message&quot;: &quot;Chargement de l’image&quot;,
+    &quot;error-message&quot;: &quot;Impossible de charger l’image.&quot;,
+    &quot;retry-label&quot;: &quot;Réessayer&quot;,
+    &quot;position-message&quot;: &quot;{current} sur {total}&quot;,
+    &quot;status-message&quot;: &quot;{position} — {message}&quot;,
+    &quot;image-label&quot;: &quot;image&quot;,
+    &quot;unnamed-label&quot;: &quot;Agrandir l’image&quot;
+  }
+&lt;/script&gt;
+<mark>&lt;img-enlarge id=&quot;flat-first&quot; name=&quot;velo&quot;&gt;</mark>
+  &lt;a href=&quot;../examples/assets/bicycle.svg&quot;&gt;
+    &lt;img
+      src=&quot;../examples/assets/bicycle.svg&quot;
+      width=&quot;640&quot;
+      height=&quot;360&quot;
+      alt=&quot;Un vélo rouge avec un panier.&quot;
+    /&gt;
   &lt;/a&gt;
 <mark>&lt;/img-enlarge&gt;</mark>
-<mark>&lt;img-enlarge name="velo"&gt;</mark>
-  &lt;a href="./bicycle-basket.svg"&gt;
-    &lt;img src="./bicycle-basket.svg" alt="Un panier au-dessus de la roue avant."&gt;
+<mark>&lt;img-enlarge name=&quot;velo&quot;&gt;</mark>
+  &lt;a href=&quot;../examples/assets/bicycle-basket.svg&quot;&gt;
+    &lt;img
+      src=&quot;../examples/assets/bicycle-basket.svg&quot;
+      width=&quot;360&quot;
+      height=&quot;360&quot;
+      alt=&quot;Un panier au-dessus de la roue avant.&quot;
+    /&gt;
   &lt;/a&gt;
-<mark>&lt;/img-enlarge&gt;</mark>
-
-<mark>&lt;script type="module" src="../define.js"&gt;&lt;/script&gt;</mark></code></pre>
+<mark>&lt;/img-enlarge&gt;</mark></code></pre>
 						</micro-lighter>
-						<h3 data-demo-tab="live" hidden>Exemple interactif</h3>
-						<div
-							class="demo collection-thumbnails"
-							data-demo-label="Exemple interactif"
-						>
-							<script
-								type="application/json"
-								data-img-enlarge-config
-							>
-								{
-									"open-label": "Agrandir l’image : {name}",
-									"dialog-label": "Images agrandies",
-									"close-label": "Fermer",
-									"previous-label": "Image précédente",
-									"next-label": "Image suivante",
-									"loading-message": "Chargement de l’image",
-									"error-message": "Impossible de charger l’image.",
-									"retry-label": "Réessayer",
-									"position-message": "{current} sur {total}",
-									"status-message": "{position} — {message}",
-									"image-label": "image",
-									"unnamed-label": "Agrandir l’image"
-								}
-							</script>
-							<img-enlarge id="flat-first" name="velo">
-								<a href="./bicycle.svg">
-									<img
-										src="./bicycle.svg"
-										width="640"
-										height="360"
-										alt="Un vélo rouge avec un panier."
-									/>
-								</a>
-							</img-enlarge>
-							<img-enlarge name="velo">
-								<a href="./bicycle-basket.svg">
-									<img
-										src="./bicycle-basket.svg"
-										width="360"
-										height="360"
-										alt="Un panier au-dessus de la roue avant."
-									/>
-								</a>
-							</img-enlarge>
+						<h3 data-demo-tab="live" hidden>Live example</h3>
+						<div class="demo" data-demo-label="Exemple interactif">
+							<div class="collection-thumbnails">
+								<script
+									type="application/json"
+									data-img-enlarge-config=""
+								>
+									{
+										"open-label": "Agrandir l’image : {name}",
+										"dialog-label": "Images agrandies",
+										"close-label": "Fermer",
+										"previous-label": "Image précédente",
+										"next-label": "Image suivante",
+										"loading-message": "Chargement de l’image",
+										"error-message": "Impossible de charger l’image.",
+										"retry-label": "Réessayer",
+										"position-message": "{current} sur {total}",
+										"status-message": "{position} — {message}",
+										"image-label": "image",
+										"unnamed-label": "Agrandir l’image"
+									}
+								</script>
+								<img-enlarge id="flat-first" name="velo">
+									<a href="../examples/assets/bicycle.svg">
+										<img
+											src="../examples/assets/bicycle.svg"
+											width="640"
+											height="360"
+											alt="Un vélo rouge avec un panier."
+										/>
+									</a>
+								</img-enlarge>
+								<img-enlarge name="velo">
+									<a
+										href="../examples/assets/bicycle-basket.svg"
+									>
+										<img
+											src="../examples/assets/bicycle-basket.svg"
+											width="360"
+											height="360"
+											alt="Un panier au-dessus de la roue avant."
+										/>
+									</a>
+								</img-enlarge>
+							</div>
 						</div>
 					</tabbed-interface>
 				</div>
-				<p>
-					Échap ferme la fenêtre et rend le focus au bouton qui l’a
-					ouverte. Les boutons et les flèches du clavier permettent de
-					parcourir les images, sans retour automatique au début.
-				</p>
 			</section>
 		</main>
 		<footer>
@@ -190,7 +199,9 @@
 				>.
 			</p>
 		</footer>
+
 		<script type="module" src="../define.js"></script>
+
 		<script type="module" src="./code-examples.js"></script>
 	</body>
 </html>

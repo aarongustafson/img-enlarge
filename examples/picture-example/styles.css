@@ -1,0 +1,3 @@
+.responsive-thumbnail > picture > img {
+	inline-size: min(100%, 12rem);
+}

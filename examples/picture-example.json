@@ -1,0 +1,19 @@
+{
+	"id": "picture-example",
+	"title": "Use the <picture> element",
+	"description": "picture-example/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Choose the enlarged image code 6",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "picture-example/live.html",
+		"styles": ["picture-example/styles.css"]
+	},
+	"sources": [
+		{ "file": "picture-example/live.html", "language": "html" },
+		{ "file": "picture-example/styles.css", "language": "css" }
+	]
+}
