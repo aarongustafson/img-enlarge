@@ -1,0 +1,19 @@
+{
+	"id": "styling-example",
+	"title": "Basic styling",
+	"description": "styling-example/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Put the caption beside the image code 9",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "styling-example/live.html",
+		"styles": ["styling-example/styles.css"]
+	},
+	"sources": [
+		{ "file": "styling-example/live.html", "language": "html" },
+		{ "file": "styling-example/styles.css", "language": "css" }
+	]
+}

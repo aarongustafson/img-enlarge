@@ -1,0 +1,3 @@
+.hide-disabled {
+	--disabled-button-visibility: hidden;
+}

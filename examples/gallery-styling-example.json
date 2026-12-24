@@ -1,0 +1,16 @@
+{
+	"id": "gallery-styling-example",
+	"title": "Gallery styling",
+	"description": "gallery-styling-example/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": { "code": "Gallery styling code", "live": "Live example" },
+	"live": {
+		"html": "gallery-styling-example/live.html",
+		"styles": ["gallery-styling-example/styles.css"]
+	},
+	"sources": [
+		{ "file": "gallery-styling-example/live.html", "language": "html" },
+		{ "file": "gallery-styling-example/styles.css", "language": "css" }
+	]
+}

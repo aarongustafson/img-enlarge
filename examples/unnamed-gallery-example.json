@@ -1,0 +1,15 @@
+{
+	"id": "unnamed-gallery-example",
+	"title": "Simple gallery",
+	"description": "unnamed-gallery-example/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Photos from an afternoon ride code",
+		"live": "Live example"
+	},
+	"live": { "html": "unnamed-gallery-example/live.html" },
+	"sources": [
+		{ "file": "unnamed-gallery-example/live.html", "language": "html" }
+	]
+}

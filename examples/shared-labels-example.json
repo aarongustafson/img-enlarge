@@ -1,0 +1,20 @@
+{
+	"id": "shared-labels-example",
+	"title": "Définir les libellés une seule fois",
+	"description": "shared-labels-example/description.html",
+	"lang": "fr",
+	"dir": "ltr",
+	"labels": {
+		"code": "Définir les libellés une seule fois code 1",
+		"live": "Exemple interactif"
+	},
+	"live": { "html": "shared-labels-example/live.html" },
+	"storybook": false,
+	"sources": [
+		{
+			"file": "shared-labels-example/live.html",
+			"language": "html",
+			"include": ["L2-L37"]
+		}
+	]
+}

@@ -1,0 +1,15 @@
+{
+	"id": "linked-image-example",
+	"title": "Use an existing image link",
+	"description": "linked-image-example/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Choose the enlarged image code 4",
+		"live": "Live example"
+	},
+	"live": { "html": "linked-image-example/live.html" },
+	"sources": [
+		{ "file": "linked-image-example/live.html", "language": "html" }
+	]
+}

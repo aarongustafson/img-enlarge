@@ -12,6 +12,16 @@ export default [
 			'**/*.ts',
 			'test-results/**',
 			'playwright-report/**',
+			'_site/**',
 		],
+	},
+	{
+		files: ['scripts/**/*.js'],
+		rules: {
+			'import-x/no-extraneous-dependencies': [
+				'error',
+				{ devDependencies: true },
+			],
+		},
 	},
 ];

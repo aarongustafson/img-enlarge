@@ -423,6 +423,16 @@ doesn’t establish assistive-technology compatibility; test your supported comb
 
 ## Development
 
+Edit the examples in [`examples/`](examples/README.md), then run
+`npm run examples:build` to regenerate the four demo pages and the published
+`examples/catalog.json`. The catalog includes the 16 inline examples for
+Storybook; the two CDN examples and the page-wide French configuration keep
+their native pages.
+
+Run `npm run pages:build` to prepare the self-contained Pages site in `_site/`.
+The version hook updates the authored CDN registration and regenerates and
+stages its outputs before the existing postversion push.
+
 Browser CI uses the official Playwright image rather than downloading browser
 engines and system packages on each run. Keep its version in
 `.github/workflows/ci.yml` aligned with the locked Playwright packages;
