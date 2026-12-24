@@ -80,6 +80,8 @@ it('keeps the fully French page and prevents duplicated CDN source markup', () =
 		'text/html',
 	);
 	expect(french.documentElement.lang).toBe('fr');
+	expect(french.querySelector('micro-lighter').lang).toBe('en');
+	expect(french.querySelector('pre').lang).toBe('fr');
 	expect(french.querySelector('.skip-link').textContent).toBe(
 		'Aller aux exemples',
 	);
