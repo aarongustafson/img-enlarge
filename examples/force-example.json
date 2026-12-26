@@ -1,0 +1,10 @@
+{
+	"id": "force-example",
+	"title": "Force enlargement",
+	"description": "force-example/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": { "code": "Force enlargement code", "live": "Live example" },
+	"live": { "html": "force-example/live.html" },
+	"sources": [{ "file": "force-example/live.html", "language": "html" }]
+}

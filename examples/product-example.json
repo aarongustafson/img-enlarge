@@ -1,0 +1,19 @@
+{
+	"id": "product-example",
+	"title": "Named gallery",
+	"description": "product-example/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "A product image gallery code 10",
+		"live": "Live example"
+	},
+	"live": { "html": "product-example/live.html" },
+	"sources": [
+		{
+			"file": "product-example/live.html",
+			"language": "html",
+			"include": ["L7-L49"]
+		}
+	]
+}

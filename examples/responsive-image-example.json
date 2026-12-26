@@ -1,0 +1,19 @@
+{
+	"id": "responsive-image-example",
+	"title": "Let the browser choose the larger image",
+	"description": "responsive-image-example/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Choose the enlarged image code 5",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "responsive-image-example/live.html",
+		"styles": ["responsive-image-example/styles.css"]
+	},
+	"sources": [
+		{ "file": "responsive-image-example/live.html", "language": "html" },
+		{ "file": "responsive-image-example/styles.css", "language": "css" }
+	]
+}

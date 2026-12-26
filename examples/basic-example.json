@@ -1,0 +1,13 @@
+{
+	"id": "basic-example",
+	"title": "One-off image enlargement",
+	"description": "basic-example/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": { "code": "Start with one image code 1", "live": "Live example" },
+	"live": { "html": "basic-example/live.html" },
+	"sources": [
+		{ "file": "index/registration.html", "language": "html" },
+		{ "file": "basic-example/live.html", "language": "html" }
+	]
+}

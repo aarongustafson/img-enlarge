@@ -1,0 +1,19 @@
+{
+	"id": "javascript-controls-example",
+	"title": "HTML navigation buttons",
+	"description": "javascript-controls-example/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Use HTML navigation buttons code 11",
+		"live": "Live example"
+	},
+	"live": { "html": "javascript-controls-example/live.html" },
+	"sources": [
+		{
+			"file": "javascript-controls-example/live.html",
+			"language": "html",
+			"include": ["L2-L17"]
+		}
+	]
+}

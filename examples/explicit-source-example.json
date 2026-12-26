@@ -1,0 +1,15 @@
+{
+	"id": "explicit-source-example",
+	"title": "Enlarge a specific image",
+	"description": "explicit-source-example/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Choose the enlarged image code 7",
+		"live": "Live example"
+	},
+	"live": { "html": "explicit-source-example/live.html" },
+	"sources": [
+		{ "file": "explicit-source-example/live.html", "language": "html" }
+	]
+}

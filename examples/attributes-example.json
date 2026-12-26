@@ -1,0 +1,13 @@
+{
+	"id": "attributes-example",
+	"title": "Captions",
+	"description": "attributes-example/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Override the enlarged image caption code",
+		"live": "Live example"
+	},
+	"live": { "html": "attributes-example/live.html" },
+	"sources": [{ "file": "attributes-example/live.html", "language": "html" }]
+}

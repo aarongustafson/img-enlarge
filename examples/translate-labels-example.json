@@ -1,0 +1,19 @@
+{
+	"id": "translate-labels-example",
+	"title": "Translate the labels",
+	"description": "translate-labels-example/description.html",
+	"lang": "fr-CA",
+	"dir": "ltr",
+	"labels": {
+		"code": "Code : traduire les commandes",
+		"live": "Live example"
+	},
+	"live": { "html": "translate-labels-example/live.html" },
+	"sources": [
+		{
+			"file": "translate-labels-example/live.html",
+			"language": "html",
+			"include": ["L2-L47"]
+		}
+	]
+}

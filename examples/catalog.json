@@ -1,0 +1,573 @@
+{
+	"schemaVersion": 1,
+	"repository": "aarongustafson/img-enlarge",
+	"component": {
+		"package": "@aarongustafson/img-enlarge",
+		"tagName": "img-enlarge",
+		"registrationExport": "./define.js",
+		"version": "1.3.1"
+	},
+	"styles": ":is(.demo, .component-story) img:not(.img-enlarge-image) {\n\tdisplay: block;\n\tmax-inline-size: 100%;\n\tblock-size: auto;\n}\n\n:is(.demo, .component-story) figure:not(.img-enlarge-slide) {\n\tmargin: 0 0 0.75rem;\n}\n\n.collection-thumbnails {\n\tdisplay: grid;\n\tgrid-template-columns: repeat(2, minmax(0, 1fr));\n\tgap: 1rem;\n}\n\n.collection-thumbnails > img-enlarge {\n\tinline-size: 100%;\n\tmin-inline-size: 0;\n}\n\n.product-card > h4:first-child {\n\tmargin-block-start: 0;\n}\n\n.product-gallery {\n\tdisplay: grid;\n\tgrid-template-columns: repeat(2, minmax(0, 1fr));\n\tgap: 0.75rem;\n\tmargin-block: 1rem;\n}\n\n.product-primary {\n\tgrid-column: 1 / -1;\n}\n\n.product-gallery img:not(.img-enlarge-image) {\n\tinline-size: 100%;\n\taspect-ratio: 1;\n\tobject-fit: contain;\n\tborder: 1px solid ButtonBorder;\n\tbox-sizing: border-box;\n}\n",
+	"publicFiles": [
+		"index.js",
+		"define.js",
+		"img-enlarge.js",
+		"img-enlarge-styles.js",
+		"custom-elements.json"
+	],
+	"examples": [
+		{
+			"id": "basic-example",
+			"title": "One-off image enlargement",
+			"description": "<p>\n\tWrap an image in <code>&lt;img-enlarge&gt;</code>. An Enlarge button\n\tappears, but only when there’s room to show the image larger. Use the button\n\tto open it; press <kbd>Escape</kbd> or the Close button to return focus to\n\tthe Enlarge button. Without JavaScript the image still renders normally.\n</p>\n<p>\n\tImages inside <code>picture</code>, figures, and links work too. The\n\texamples below show how to choose a different enlargement, add captions, and\n\tconnect images in a gallery.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Start with one image code 1",
+				"live": "Live example"
+			},
+			"live": { "html": "basic-example/live.html" },
+			"sources": [
+				{
+					"file": "index/registration.html",
+					"language": "html",
+					"code": "<script type=\"module\" src=\"../define.js\"></script>",
+					"marked": "<mark>&lt;script type=&quot;module&quot; src=&quot;../define.js&quot;&gt;&lt;/script&gt;</mark>"
+				},
+				{
+					"file": "basic-example/live.html",
+					"language": "html",
+					"code": "<img-enlarge id=\"basic-image\">\n  <img\n    src=\"../examples/assets/mountains.svg\"\n    width=\"800\"\n    height=\"400\"\n    alt=\"A trail between two green mountains beneath a golden sun.\"\n  />\n</img-enlarge>",
+					"marked": "<mark>&lt;img-enlarge id=&quot;basic-image&quot;&gt;</mark>\n  &lt;img\n    src=&quot;../examples/assets/mountains.svg&quot;\n    width=&quot;800&quot;\n    height=&quot;400&quot;\n    alt=&quot;A trail between two green mountains beneath a golden sun.&quot;\n  /&gt;\n<mark>&lt;/img-enlarge&gt;</mark>"
+				}
+			],
+			"html": "<img-enlarge id=\"basic-image\">\n\t<img\n\t\tsrc=\"../examples/assets/mountains.svg\"\n\t\twidth=\"800\"\n\t\theight=\"400\"\n\t\talt=\"A trail between two green mountains beneath a golden sun.\"\n\t/>\n</img-enlarge>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "force-example",
+			"title": "Force enlargement",
+			"description": "<p>\n\tAdd <code>force</code> to show the Enlarge button even when the image can’t\n\tappear larger in the viewer.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Force enlargement code",
+				"live": "Live example"
+			},
+			"live": { "html": "force-example/live.html" },
+			"sources": [
+				{
+					"file": "force-example/live.html",
+					"language": "html",
+					"code": "<img-enlarge id=\"forced-image\" force=\"\">\n  <img\n    src=\"../examples/assets/mountains.svg\"\n    width=\"800\"\n    height=\"400\"\n    alt=\"A trail between two green mountains beneath a golden sun.\"\n  />\n</img-enlarge>",
+					"marked": "<mark>&lt;img-enlarge id=&quot;forced-image&quot; force=&quot;&quot;&gt;</mark>\n  &lt;img\n    src=&quot;../examples/assets/mountains.svg&quot;\n    width=&quot;800&quot;\n    height=&quot;400&quot;\n    alt=&quot;A trail between two green mountains beneath a golden sun.&quot;\n  /&gt;\n<mark>&lt;/img-enlarge&gt;</mark>"
+				}
+			],
+			"html": "<img-enlarge id=\"forced-image\" force=\"\">\n\t<img\n\t\tsrc=\"../examples/assets/mountains.svg\"\n\t\twidth=\"800\"\n\t\theight=\"400\"\n\t\talt=\"A trail between two green mountains beneath a golden sun.\"\n\t/>\n</img-enlarge>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "linked-image-example",
+			"title": "Use an existing image link",
+			"description": "<p>\n\tLink the image to a larger file. The Enlarge button uses that file, while\n\tclicking the thumbnail still follows the link.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Choose the enlarged image code 4",
+				"live": "Live example"
+			},
+			"live": { "html": "linked-image-example/live.html" },
+			"sources": [
+				{
+					"file": "linked-image-example/live.html",
+					"language": "html",
+					"code": "<img-enlarge id=\"linked-source\">\n  <a href=\"../examples/assets/mountains-large.svg\"\n    ><img\n      src=\"../examples/assets/mountains.svg\"\n      width=\"800\"\n      height=\"400\"\n      alt=\"A trail between green mountains.\"\n  /></a>\n</img-enlarge>",
+					"marked": "<mark>&lt;img-enlarge id=&quot;linked-source&quot;&gt;</mark>\n  &lt;a href=&quot;../examples/assets/mountains-large.svg&quot;\n    &gt;&lt;img\n      src=&quot;../examples/assets/mountains.svg&quot;\n      width=&quot;800&quot;\n      height=&quot;400&quot;\n      alt=&quot;A trail between green mountains.&quot;\n  /&gt;&lt;/a&gt;\n<mark>&lt;/img-enlarge&gt;</mark>"
+				}
+			],
+			"html": "<img-enlarge id=\"linked-source\">\n\t<a href=\"../examples/assets/mountains-large.svg\"\n\t\t><img\n\t\t\tsrc=\"../examples/assets/mountains.svg\"\n\t\t\twidth=\"800\"\n\t\t\theight=\"400\"\n\t\t\talt=\"A trail between green mountains.\"\n\t/></a>\n</img-enlarge>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "responsive-image-example",
+			"title": "Let the browser choose the larger image",
+			"description": "<p>\n\tKeep <code>srcset</code> and <code>sizes</code> on the image and let the\n\tbrowser choose a larger candidate for the viewer.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Choose the enlarged image code 5",
+				"live": "Live example"
+			},
+			"live": {
+				"html": "responsive-image-example/live.html",
+				"styles": ["responsive-image-example/styles.css"]
+			},
+			"sources": [
+				{
+					"file": "responsive-image-example/live.html",
+					"language": "html",
+					"code": "<img-enlarge id=\"responsive-source\" class=\"responsive-thumbnail\">\n  <img\n    src=\"../examples/assets/mountains.svg?responsive=small\"\n    srcset=\"\n      ../examples/assets/mountains.svg?responsive=small        800w,\n      ../examples/assets/mountains-large.svg?responsive=large 1200w\n    \"\n    sizes=\"192px\"\n    width=\"800\"\n    height=\"400\"\n    alt=\"A trail between green mountains.\"\n  />\n</img-enlarge>",
+					"marked": "<mark>&lt;img-enlarge id=&quot;responsive-source&quot; class=&quot;responsive-thumbnail&quot;&gt;</mark>\n  &lt;img\n    src=&quot;../examples/assets/mountains.svg?responsive=small&quot;\n    srcset=&quot;\n      ../examples/assets/mountains.svg?responsive=small        800w,\n      ../examples/assets/mountains-large.svg?responsive=large 1200w\n    &quot;\n    sizes=&quot;192px&quot;\n    width=&quot;800&quot;\n    height=&quot;400&quot;\n    alt=&quot;A trail between green mountains.&quot;\n  /&gt;\n<mark>&lt;/img-enlarge&gt;</mark>"
+				},
+				{
+					"file": "responsive-image-example/styles.css",
+					"language": "css",
+					"code": ".responsive-thumbnail > img {\n  inline-size: min(100%, 12rem);\n}",
+					"marked": "<mark>.responsive-thumbnail &gt; img {\n  inline-size: min(100%, 12rem);\n}</mark>"
+				}
+			],
+			"html": "<img-enlarge id=\"responsive-source\" class=\"responsive-thumbnail\">\n\t<img\n\t\tsrc=\"../examples/assets/mountains.svg?responsive=small\"\n\t\tsrcset=\"\n\t\t\t../examples/assets/mountains.svg?responsive=small        800w,\n\t\t\t../examples/assets/mountains-large.svg?responsive=large 1200w\n\t\t\"\n\t\tsizes=\"192px\"\n\t\twidth=\"800\"\n\t\theight=\"400\"\n\t\talt=\"A trail between green mountains.\"\n\t/>\n</img-enlarge>\n",
+			"styles": ".responsive-thumbnail > img {\n\tinline-size: min(100%, 12rem);\n}\n",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "picture-example",
+			"title": "Use the <picture> element",
+			"description": "<p>\n\tA <code>picture</code> can use different images at different window widths.\n\tResize the window to try this example. The enlargement uses the responsive\n\tsource chosen for that image.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Choose the enlarged image code 6",
+				"live": "Live example"
+			},
+			"live": {
+				"html": "picture-example/live.html",
+				"styles": ["picture-example/styles.css"]
+			},
+			"sources": [
+				{
+					"file": "picture-example/live.html",
+					"language": "html",
+					"code": "<img-enlarge id=\"picture-source\" class=\"responsive-thumbnail\">\n  <picture>\n    <source\n      media=\"(min-width: 40rem)\"\n      srcset=\"\n        ../examples/assets/mountains.svg?picture=small        800w,\n        ../examples/assets/mountains-large.svg?picture=large 1200w\n      \"\n      sizes=\"192px\"\n    />\n    <img\n      src=\"../examples/assets/mountains.svg\"\n      width=\"800\"\n      height=\"400\"\n      alt=\"A trail between green mountains.\"\n    />\n  </picture>\n</img-enlarge>",
+					"marked": "<mark>&lt;img-enlarge id=&quot;picture-source&quot; class=&quot;responsive-thumbnail&quot;&gt;</mark>\n  &lt;picture&gt;\n    &lt;source\n      media=&quot;(min-width: 40rem)&quot;\n      srcset=&quot;\n        ../examples/assets/mountains.svg?picture=small        800w,\n        ../examples/assets/mountains-large.svg?picture=large 1200w\n      &quot;\n      sizes=&quot;192px&quot;\n    /&gt;\n    &lt;img\n      src=&quot;../examples/assets/mountains.svg&quot;\n      width=&quot;800&quot;\n      height=&quot;400&quot;\n      alt=&quot;A trail between green mountains.&quot;\n    /&gt;\n  &lt;/picture&gt;\n<mark>&lt;/img-enlarge&gt;</mark>"
+				},
+				{
+					"file": "picture-example/styles.css",
+					"language": "css",
+					"code": ".responsive-thumbnail > picture > img {\n  inline-size: min(100%, 12rem);\n}",
+					"marked": "<mark>.responsive-thumbnail &gt; picture &gt; img {\n  inline-size: min(100%, 12rem);\n}</mark>"
+				}
+			],
+			"html": "<img-enlarge id=\"picture-source\" class=\"responsive-thumbnail\">\n\t<picture>\n\t\t<source\n\t\t\tmedia=\"(min-width: 40rem)\"\n\t\t\tsrcset=\"\n\t\t\t\t../examples/assets/mountains.svg?picture=small        800w,\n\t\t\t\t../examples/assets/mountains-large.svg?picture=large 1200w\n\t\t\t\"\n\t\t\tsizes=\"192px\"\n\t\t/>\n\t\t<img\n\t\t\tsrc=\"../examples/assets/mountains.svg\"\n\t\t\twidth=\"800\"\n\t\t\theight=\"400\"\n\t\t\talt=\"A trail between green mountains.\"\n\t\t/>\n\t</picture>\n</img-enlarge>\n",
+			"styles": ".responsive-thumbnail > picture > img {\n\tinline-size: min(100%, 12rem);\n}\n",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "explicit-source-example",
+			"title": "Enlarge a specific image",
+			"description": "<p>\n\tSet <code>src</code> on the component when you want a different enlarged\n\timage without adding a link. It takes priority over the image’s link and\n\tresponsive sources.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Choose the enlarged image code 7",
+				"live": "Live example"
+			},
+			"live": { "html": "explicit-source-example/live.html" },
+			"sources": [
+				{
+					"file": "explicit-source-example/live.html",
+					"language": "html",
+					"code": "<img-enlarge id=\"explicit-source\" src=\"../examples/assets/mountains-large.svg\">\n  <img\n    src=\"../examples/assets/mountains.svg\"\n    width=\"800\"\n    height=\"400\"\n    alt=\"A trail between green mountains.\"\n  />\n</img-enlarge>",
+					"marked": "<mark>&lt;img-enlarge id=&quot;explicit-source&quot; src=&quot;../examples/assets/mountains-large.svg&quot;&gt;</mark>\n  &lt;img\n    src=&quot;../examples/assets/mountains.svg&quot;\n    width=&quot;800&quot;\n    height=&quot;400&quot;\n    alt=&quot;A trail between green mountains.&quot;\n  /&gt;\n<mark>&lt;/img-enlarge&gt;</mark>"
+				}
+			],
+			"html": "<img-enlarge id=\"explicit-source\" src=\"../examples/assets/mountains-large.svg\">\n\t<img\n\t\tsrc=\"../examples/assets/mountains.svg\"\n\t\twidth=\"800\"\n\t\theight=\"400\"\n\t\talt=\"A trail between green mountains.\"\n\t/>\n</img-enlarge>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "viewer-srcset-example",
+			"title": "Declare several enlargement options",
+			"description": "<p>\n\tUse <code>srcset</code> on the component to give the viewer its own choice\n\tof image sizes. The thumbnail keeps its separate <code>srcset</code> and\n\t<code>sizes</code>.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Choose the enlarged image code 8",
+				"live": "Live example"
+			},
+			"live": {
+				"html": "viewer-srcset-example/live.html",
+				"styles": ["viewer-srcset-example/styles.css"]
+			},
+			"sources": [
+				{
+					"file": "viewer-srcset-example/live.html",
+					"language": "html",
+					"code": "<img-enlarge\n  id=\"explicit-responsive-source\"\n  class=\"responsive-thumbnail\"\n  src=\"../examples/assets/mountains-large.svg\"\n  srcset=\"../examples/assets/mountains.svg?viewer=small 800w, ../examples/assets/mountains-large.svg?viewer=large 1200w\"\n>\n  <img\n    src=\"../examples/assets/mountains.svg?thumbnail=small\"\n    srcset=\"../examples/assets/mountains.svg?thumbnail=small 800w\"\n    sizes=\"192px\"\n    width=\"800\"\n    height=\"400\"\n    alt=\"A trail between green mountains.\"\n  />\n</img-enlarge>",
+					"marked": "<mark>&lt;img-enlarge\n  id=&quot;explicit-responsive-source&quot;\n  class=&quot;responsive-thumbnail&quot;\n  src=&quot;../examples/assets/mountains-large.svg&quot;\n  srcset=&quot;../examples/assets/mountains.svg?viewer=small 800w, ../examples/assets/mountains-large.svg?viewer=large 1200w&quot;\n&gt;</mark>\n  &lt;img\n    src=&quot;../examples/assets/mountains.svg?thumbnail=small&quot;\n    srcset=&quot;../examples/assets/mountains.svg?thumbnail=small 800w&quot;\n    sizes=&quot;192px&quot;\n    width=&quot;800&quot;\n    height=&quot;400&quot;\n    alt=&quot;A trail between green mountains.&quot;\n  /&gt;\n<mark>&lt;/img-enlarge&gt;</mark>"
+				},
+				{
+					"file": "viewer-srcset-example/styles.css",
+					"language": "css",
+					"code": ".responsive-thumbnail > img {\n  inline-size: min(100%, 12rem);\n}",
+					"marked": "<mark>.responsive-thumbnail &gt; img {\n  inline-size: min(100%, 12rem);\n}</mark>"
+				}
+			],
+			"html": "<img-enlarge\n\tid=\"explicit-responsive-source\"\n\tclass=\"responsive-thumbnail\"\n\tsrc=\"../examples/assets/mountains-large.svg\"\n\tsrcset=\"../examples/assets/mountains.svg?viewer=small 800w, ../examples/assets/mountains-large.svg?viewer=large 1200w\"\n>\n\t<img\n\t\tsrc=\"../examples/assets/mountains.svg?thumbnail=small\"\n\t\tsrcset=\"../examples/assets/mountains.svg?thumbnail=small 800w\"\n\t\tsizes=\"192px\"\n\t\twidth=\"800\"\n\t\theight=\"400\"\n\t\talt=\"A trail between green mountains.\"\n\t/>\n</img-enlarge>\n",
+			"styles": ".responsive-thumbnail > img {\n\tinline-size: min(100%, 12rem);\n}\n",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "attributes-example",
+			"title": "Captions",
+			"description": "<p>\n\tPut the image in a <code>figure</code> with a <code>figcaption</code> and\n\tthe enlargement will use that caption. Set <code>caption</code> on the\n\tcomponent to use different text in the viewer. The original caption stays in\n\tplace; an empty <code>caption=\"\"</code> leaves the viewer caption out.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Override the enlarged image caption code",
+				"live": "Live example"
+			},
+			"live": { "html": "attributes-example/live.html" },
+			"sources": [
+				{
+					"file": "attributes-example/live.html",
+					"language": "html",
+					"code": "<img-enlarge\n  id=\"caption-override\"\n  caption=\"An afternoon on the mountain trail.\"\n>\n  <figure>\n    <img\n      src=\"../examples/assets/mountains.svg\"\n      width=\"800\"\n      height=\"400\"\n      alt=\"A trail between green mountains.\"\n    />\n    <figcaption>A view from the trail.</figcaption>\n  </figure>\n</img-enlarge>",
+					"marked": "<mark>&lt;img-enlarge\n  id=&quot;caption-override&quot;\n  caption=&quot;An afternoon on the mountain trail.&quot;\n&gt;</mark>\n  &lt;figure&gt;\n    &lt;img\n      src=&quot;../examples/assets/mountains.svg&quot;\n      width=&quot;800&quot;\n      height=&quot;400&quot;\n      alt=&quot;A trail between green mountains.&quot;\n    /&gt;\n    &lt;figcaption&gt;A view from the trail.&lt;/figcaption&gt;\n  &lt;/figure&gt;\n<mark>&lt;/img-enlarge&gt;</mark>"
+				}
+			],
+			"html": "<img-enlarge\n\tid=\"caption-override\"\n\tcaption=\"An afternoon on the mountain trail.\"\n>\n\t<figure>\n\t\t<img\n\t\t\tsrc=\"../examples/assets/mountains.svg\"\n\t\t\twidth=\"800\"\n\t\t\theight=\"400\"\n\t\t\talt=\"A trail between green mountains.\"\n\t\t/>\n\t\t<figcaption>A view from the trail.</figcaption>\n\t</figure>\n</img-enlarge>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "rewrite-labels-example",
+			"title": "Rewrite a label",
+			"description": "<p>\n\tSet <code>open-label</code> and <code>close-label</code>\n\tto use your application’s wording for the two buttons.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Rewrite the control labels code",
+				"live": "Live example"
+			},
+			"live": { "html": "rewrite-labels-example/live.html" },
+			"sources": [
+				{
+					"file": "rewrite-labels-example/live.html",
+					"language": "html",
+					"code": "<img-enlarge\n  id=\"rewritten-labels\"\n  open-label=\"View the trail photo\"\n  close-label=\"Back to the page\"\n>\n  <img\n    src=\"../examples/assets/mountains.svg\"\n    width=\"800\"\n    height=\"400\"\n    alt=\"A trail between green mountains.\"\n  />\n</img-enlarge>",
+					"marked": "<mark>&lt;img-enlarge\n  id=&quot;rewritten-labels&quot;\n  open-label=&quot;View the trail photo&quot;\n  close-label=&quot;Back to the page&quot;\n&gt;</mark>\n  &lt;img\n    src=&quot;../examples/assets/mountains.svg&quot;\n    width=&quot;800&quot;\n    height=&quot;400&quot;\n    alt=&quot;A trail between green mountains.&quot;\n  /&gt;\n<mark>&lt;/img-enlarge&gt;</mark>"
+				}
+			],
+			"html": "<img-enlarge\n\tid=\"rewritten-labels\"\n\topen-label=\"View the trail photo\"\n\tclose-label=\"Back to the page\"\n>\n\t<img\n\t\tsrc=\"../examples/assets/mountains.svg\"\n\t\twidth=\"800\"\n\t\theight=\"400\"\n\t\talt=\"A trail between green mountains.\"\n\t/>\n</img-enlarge>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "translate-labels-example",
+			"title": "Translate the labels",
+			"description": "<p>\n\tYou can also translate every control and status message using shared JSON.\n\tHere,\n\t<code>data-img-enlarge-config=\"french\"</code> applies the labels only to the\n\tgallery named <code>french</code>. The Canadian French\n\t<code>fr-CA</code> entry changes the Enlarge label; <code>fr</code> supplies\n\tthe other labels. The first image overrides that shared Enlarge label with\n\t<code>open-label=\"Agrandir le paysage\"</code>.\n</p>\n<!-- Keep the link label intact in Storybook's Markdown renderer. -->\n<!-- prettier-ignore -->\n<p>For a page in one language, review the <a href=\"https://aarongustafson.github.io/img-enlarge/demo/labels-flat.html\">single-language example</a>.</p>\n",
+			"lang": "fr-CA",
+			"dir": "ltr",
+			"labels": {
+				"code": "Code : traduire les commandes",
+				"live": "Live example"
+			},
+			"live": { "html": "translate-labels-example/live.html" },
+			"sources": [
+				{
+					"file": "translate-labels-example/live.html",
+					"language": "html",
+					"code": "<script type=\"application/json\" data-img-enlarge-config=\"french\">\n  {\n    \"fr\": {\n      \"open-label\": \"Agrandir l’image : {name}\",\n      \"dialog-label\": \"Images agrandies\",\n      \"close-label\": \"Fermer\",\n      \"previous-label\": \"Image précédente\",\n      \"next-label\": \"Image suivante\",\n      \"loading-message\": \"Chargement de l’image\",\n      \"error-message\": \"Impossible de charger l’image.\",\n      \"retry-label\": \"Réessayer\",\n      \"position-message\": \"{current} sur {total}\",\n      \"status-message\": \"{position} — {message}\",\n      \"image-label\": \"image\",\n      \"unnamed-label\": \"Agrandir l’image\"\n    },\n    \"fr-CA\": {\n      \"open-label\": \"Agrandir la photo : {name}\"\n    }\n  }\n</script>\n<img-enlarge\n  id=\"localized\"\n  name=\"french\"\n  open-label=\"Agrandir le paysage\"\n  caption=\"Un sentier entre les montagnes.\"\n>\n  <img\n    src=\"../examples/assets/mountains.svg\"\n    width=\"800\"\n    height=\"400\"\n    alt=\"Un sentier entre deux montagnes vertes.\"\n  />\n</img-enlarge>\n<img-enlarge\n  id=\"localized-detail\"\n  name=\"french\"\n  caption=\"Un vélo pour la promenade.\"\n>\n  <img\n    src=\"../examples/assets/bicycle.svg\"\n    width=\"640\"\n    height=\"360\"\n    alt=\"Un vélo rouge avec un panier.\"\n  />\n</img-enlarge>",
+					"marked": "&lt;script type=&quot;application/json&quot; data-img-enlarge-config=&quot;french&quot;&gt;\n  {\n    &quot;fr&quot;: {\n      &quot;open-label&quot;: &quot;Agrandir l’image : {name}&quot;,\n      &quot;dialog-label&quot;: &quot;Images agrandies&quot;,\n      &quot;close-label&quot;: &quot;Fermer&quot;,\n      &quot;previous-label&quot;: &quot;Image précédente&quot;,\n      &quot;next-label&quot;: &quot;Image suivante&quot;,\n      &quot;loading-message&quot;: &quot;Chargement de l’image&quot;,\n      &quot;error-message&quot;: &quot;Impossible de charger l’image.&quot;,\n      &quot;retry-label&quot;: &quot;Réessayer&quot;,\n      &quot;position-message&quot;: &quot;{current} sur {total}&quot;,\n      &quot;status-message&quot;: &quot;{position} — {message}&quot;,\n      &quot;image-label&quot;: &quot;image&quot;,\n      &quot;unnamed-label&quot;: &quot;Agrandir l’image&quot;\n    },\n    &quot;fr-CA&quot;: {\n      &quot;open-label&quot;: &quot;Agrandir la photo : {name}&quot;\n    }\n  }\n&lt;/script&gt;\n<mark>&lt;img-enlarge\n  id=&quot;localized&quot;\n  name=&quot;french&quot;\n  open-label=&quot;Agrandir le paysage&quot;\n  caption=&quot;Un sentier entre les montagnes.&quot;\n&gt;</mark>\n  &lt;img\n    src=&quot;../examples/assets/mountains.svg&quot;\n    width=&quot;800&quot;\n    height=&quot;400&quot;\n    alt=&quot;Un sentier entre deux montagnes vertes.&quot;\n  /&gt;\n<mark>&lt;/img-enlarge&gt;</mark>\n<mark>&lt;img-enlarge\n  id=&quot;localized-detail&quot;\n  name=&quot;french&quot;\n  caption=&quot;Un vélo pour la promenade.&quot;\n&gt;</mark>\n  &lt;img\n    src=&quot;../examples/assets/bicycle.svg&quot;\n    width=&quot;640&quot;\n    height=&quot;360&quot;\n    alt=&quot;Un vélo rouge avec un panier.&quot;\n  /&gt;\n<mark>&lt;/img-enlarge&gt;</mark>"
+				}
+			],
+			"html": "<div class=\"collection-thumbnails\">\n\t<script type=\"application/json\" data-img-enlarge-config=\"french\">\n\t\t{\n\t\t\t\"fr\": {\n\t\t\t\t\"open-label\": \"Agrandir l’image : {name}\",\n\t\t\t\t\"dialog-label\": \"Images agrandies\",\n\t\t\t\t\"close-label\": \"Fermer\",\n\t\t\t\t\"previous-label\": \"Image précédente\",\n\t\t\t\t\"next-label\": \"Image suivante\",\n\t\t\t\t\"loading-message\": \"Chargement de l’image\",\n\t\t\t\t\"error-message\": \"Impossible de charger l’image.\",\n\t\t\t\t\"retry-label\": \"Réessayer\",\n\t\t\t\t\"position-message\": \"{current} sur {total}\",\n\t\t\t\t\"status-message\": \"{position} — {message}\",\n\t\t\t\t\"image-label\": \"image\",\n\t\t\t\t\"unnamed-label\": \"Agrandir l’image\"\n\t\t\t},\n\t\t\t\"fr-CA\": {\n\t\t\t\t\"open-label\": \"Agrandir la photo : {name}\"\n\t\t\t}\n\t\t}\n\t</script>\n\t<img-enlarge\n\t\tid=\"localized\"\n\t\tname=\"french\"\n\t\topen-label=\"Agrandir le paysage\"\n\t\tcaption=\"Un sentier entre les montagnes.\"\n\t>\n\t\t<img\n\t\t\tsrc=\"../examples/assets/mountains.svg\"\n\t\t\twidth=\"800\"\n\t\t\theight=\"400\"\n\t\t\talt=\"Un sentier entre deux montagnes vertes.\"\n\t\t/>\n\t</img-enlarge>\n\t<img-enlarge\n\t\tid=\"localized-detail\"\n\t\tname=\"french\"\n\t\tcaption=\"Un vélo pour la promenade.\"\n\t>\n\t\t<img\n\t\t\tsrc=\"../examples/assets/bicycle.svg\"\n\t\t\twidth=\"640\"\n\t\t\theight=\"360\"\n\t\t\talt=\"Un vélo rouge avec un panier.\"\n\t\t/>\n\t</img-enlarge>\n</div>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "unnamed-gallery-example",
+			"title": "Simple gallery",
+			"description": "<p>\n\tPut several images inside one\n\t<code>&lt;img-enlarge&gt;</code> to create a distinct gallery.\n</p>\n<p>\n\tIn gallery mode, arrow buttons are added and the keyboard’s Left and Right\n\tarrow keys can be used to browse. Open either photo to start there; use\n\tClose or\n\t<kbd>Escape</kbd> to return to its Enlarge button.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Photos from an afternoon ride code",
+				"live": "Live example"
+			},
+			"live": { "html": "unnamed-gallery-example/live.html" },
+			"sources": [
+				{
+					"file": "unnamed-gallery-example/live.html",
+					"language": "html",
+					"code": "<img-enlarge force=\"\" open-label=\"Enlarge ride photo: {name}\">\n  <figure>\n    <img\n      src=\"../examples/assets/bicycle.svg\"\n      width=\"192\"\n      height=\"108\"\n      alt=\"A red bicycle with a basket beside a pale stone path.\"\n    />\n    <figcaption>The bicycle, ready for the ride.</figcaption>\n  </figure>\n  <figure>\n    <picture>\n      <source\n        media=\"(min-width: 40rem)\"\n        srcset=\"../examples/assets/mountains-large.svg\"\n      />\n      <img\n        src=\"../examples/assets/mountains.svg\"\n        width=\"192\"\n        height=\"96\"\n        alt=\"A trail between two green mountains beneath a golden sun.\"\n      />\n    </picture>\n    <figcaption>The trail at the end of the afternoon.</figcaption>\n  </figure>\n</img-enlarge>",
+					"marked": "<mark>&lt;img-enlarge force=&quot;&quot; open-label=&quot;Enlarge ride photo: {name}&quot;&gt;</mark>\n  &lt;figure&gt;\n    &lt;img\n      src=&quot;../examples/assets/bicycle.svg&quot;\n      width=&quot;192&quot;\n      height=&quot;108&quot;\n      alt=&quot;A red bicycle with a basket beside a pale stone path.&quot;\n    /&gt;\n    &lt;figcaption&gt;The bicycle, ready for the ride.&lt;/figcaption&gt;\n  &lt;/figure&gt;\n  &lt;figure&gt;\n    &lt;picture&gt;\n      &lt;source\n        media=&quot;(min-width: 40rem)&quot;\n        srcset=&quot;../examples/assets/mountains-large.svg&quot;\n      /&gt;\n      &lt;img\n        src=&quot;../examples/assets/mountains.svg&quot;\n        width=&quot;192&quot;\n        height=&quot;96&quot;\n        alt=&quot;A trail between two green mountains beneath a golden sun.&quot;\n      /&gt;\n    &lt;/picture&gt;\n    &lt;figcaption&gt;The trail at the end of the afternoon.&lt;/figcaption&gt;\n  &lt;/figure&gt;\n<mark>&lt;/img-enlarge&gt;</mark>"
+				}
+			],
+			"html": "<img-enlarge force=\"\" open-label=\"Enlarge ride photo: {name}\">\n\t<figure>\n\t\t<img\n\t\t\tsrc=\"../examples/assets/bicycle.svg\"\n\t\t\twidth=\"192\"\n\t\t\theight=\"108\"\n\t\t\talt=\"A red bicycle with a basket beside a pale stone path.\"\n\t\t/>\n\t\t<figcaption>The bicycle, ready for the ride.</figcaption>\n\t</figure>\n\t<figure>\n\t\t<picture>\n\t\t\t<source\n\t\t\t\tmedia=\"(min-width: 40rem)\"\n\t\t\t\tsrcset=\"../examples/assets/mountains-large.svg\"\n\t\t\t/>\n\t\t\t<img\n\t\t\t\tsrc=\"../examples/assets/mountains.svg\"\n\t\t\t\twidth=\"192\"\n\t\t\t\theight=\"96\"\n\t\t\t\talt=\"A trail between two green mountains beneath a golden sun.\"\n\t\t\t/>\n\t\t</picture>\n\t\t<figcaption>The trail at the end of the afternoon.</figcaption>\n\t</figure>\n</img-enlarge>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "product-example",
+			"title": "Named gallery",
+			"description": "<p>\n\tGive separate <code>&lt;img-enlarge&gt;</code> elements the same\n\t<code>name</code> to connect their images. These bicycle photos share\n\t<code>name=\"city-bike\"</code>. Open a detail photo to browse all three, even\n\tif the larger bicycle image has no Enlarge button. A wrapper without a\n\t<code>name</code> stays in its own gallery.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "A product image gallery code 10",
+				"live": "Live example"
+			},
+			"live": { "html": "product-example/live.html" },
+			"sources": [
+				{
+					"file": "product-example/live.html",
+					"language": "html",
+					"code": "<div class=\"product-gallery\">\n  <img-enlarge\n    id=\"product-main\"\n    class=\"product-primary\"\n    name=\"city-bike\"\n    caption=\"The city bicycle, ready for an afternoon ride.\"\n    open-label=\"Enlarge the city bicycle\"\n  >\n    <a href=\"../examples/assets/bicycle.svg\"\n      ><img\n        src=\"../examples/assets/bicycle.svg\"\n        width=\"640\"\n        height=\"360\"\n        alt=\"A red city bicycle with a basket.\"\n    /></a>\n  </img-enlarge>\n  <img-enlarge\n    name=\"city-bike\"\n    caption=\"The front basket has room for a small bag.\"\n    open-label=\"Enlarge the front basket\"\n  >\n    <a href=\"../examples/assets/bicycle-basket.svg\"\n      ><img\n        src=\"../examples/assets/bicycle-basket.svg\"\n        width=\"360\"\n        height=\"360\"\n        alt=\"A woven basket above the front wheel.\"\n    /></a>\n  </img-enlarge>\n  <img-enlarge\n    name=\"city-bike\"\n    caption=\"The rear wheel and red frame.\"\n    open-label=\"Enlarge the rear wheel\"\n  >\n    <a href=\"../examples/assets/bicycle-wheel.svg\"\n      ><img\n        src=\"../examples/assets/bicycle-wheel.svg\"\n        width=\"360\"\n        height=\"360\"\n        alt=\"The bicycle’s rear wheel and frame.\"\n    /></a>\n  </img-enlarge>\n</div>",
+					"marked": "&lt;div class=&quot;product-gallery&quot;&gt;\n  <mark>&lt;img-enlarge\n    id=&quot;product-main&quot;\n    class=&quot;product-primary&quot;\n    name=&quot;city-bike&quot;\n    caption=&quot;The city bicycle, ready for an afternoon ride.&quot;\n    open-label=&quot;Enlarge the city bicycle&quot;\n  &gt;</mark>\n    &lt;a href=&quot;../examples/assets/bicycle.svg&quot;\n      &gt;&lt;img\n        src=&quot;../examples/assets/bicycle.svg&quot;\n        width=&quot;640&quot;\n        height=&quot;360&quot;\n        alt=&quot;A red city bicycle with a basket.&quot;\n    /&gt;&lt;/a&gt;\n  <mark>&lt;/img-enlarge&gt;</mark>\n  <mark>&lt;img-enlarge\n    name=&quot;city-bike&quot;\n    caption=&quot;The front basket has room for a small bag.&quot;\n    open-label=&quot;Enlarge the front basket&quot;\n  &gt;</mark>\n    &lt;a href=&quot;../examples/assets/bicycle-basket.svg&quot;\n      &gt;&lt;img\n        src=&quot;../examples/assets/bicycle-basket.svg&quot;\n        width=&quot;360&quot;\n        height=&quot;360&quot;\n        alt=&quot;A woven basket above the front wheel.&quot;\n    /&gt;&lt;/a&gt;\n  <mark>&lt;/img-enlarge&gt;</mark>\n  <mark>&lt;img-enlarge\n    name=&quot;city-bike&quot;\n    caption=&quot;The rear wheel and red frame.&quot;\n    open-label=&quot;Enlarge the rear wheel&quot;\n  &gt;</mark>\n    &lt;a href=&quot;../examples/assets/bicycle-wheel.svg&quot;\n      &gt;&lt;img\n        src=&quot;../examples/assets/bicycle-wheel.svg&quot;\n        width=&quot;360&quot;\n        height=&quot;360&quot;\n        alt=&quot;The bicycle’s rear wheel and frame.&quot;\n    /&gt;&lt;/a&gt;\n  <mark>&lt;/img-enlarge&gt;</mark>\n&lt;/div&gt;"
+				}
+			],
+			"html": "<article class=\"product-card\">\n\t<h4>Everyday city bicycle</h4>\n\t<p>\n\t\tA step-through frame, a front basket, and room for an afternoon’s\n\t\terrands.\n\t</p>\n\t<div class=\"product-gallery\">\n\t\t<img-enlarge\n\t\t\tid=\"product-main\"\n\t\t\tclass=\"product-primary\"\n\t\t\tname=\"city-bike\"\n\t\t\tcaption=\"The city bicycle, ready for an afternoon ride.\"\n\t\t\topen-label=\"Enlarge the city bicycle\"\n\t\t>\n\t\t\t<a href=\"../examples/assets/bicycle.svg\"\n\t\t\t\t><img\n\t\t\t\t\tsrc=\"../examples/assets/bicycle.svg\"\n\t\t\t\t\twidth=\"640\"\n\t\t\t\t\theight=\"360\"\n\t\t\t\t\talt=\"A red city bicycle with a basket.\"\n\t\t\t/></a>\n\t\t</img-enlarge>\n\t\t<img-enlarge\n\t\t\tname=\"city-bike\"\n\t\t\tcaption=\"The front basket has room for a small bag.\"\n\t\t\topen-label=\"Enlarge the front basket\"\n\t\t>\n\t\t\t<a href=\"../examples/assets/bicycle-basket.svg\"\n\t\t\t\t><img\n\t\t\t\t\tsrc=\"../examples/assets/bicycle-basket.svg\"\n\t\t\t\t\twidth=\"360\"\n\t\t\t\t\theight=\"360\"\n\t\t\t\t\talt=\"A woven basket above the front wheel.\"\n\t\t\t/></a>\n\t\t</img-enlarge>\n\t\t<img-enlarge\n\t\t\tname=\"city-bike\"\n\t\t\tcaption=\"The rear wheel and red frame.\"\n\t\t\topen-label=\"Enlarge the rear wheel\"\n\t\t>\n\t\t\t<a href=\"../examples/assets/bicycle-wheel.svg\"\n\t\t\t\t><img\n\t\t\t\t\tsrc=\"../examples/assets/bicycle-wheel.svg\"\n\t\t\t\t\twidth=\"360\"\n\t\t\t\t\theight=\"360\"\n\t\t\t\t\talt=\"The bicycle’s rear wheel and frame.\"\n\t\t\t/></a>\n\t\t</img-enlarge>\n\t</div>\n</article>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "javascript-controls-example",
+			"title": "HTML navigation buttons",
+			"description": "<p>\n\tSet <code>controls=\"buttons\"</code> to use HTML navigation buttons in every\n\tbrowser. Otherwise, the component uses native CSS scroll buttons where\n\tsupported and HTML buttons elsewhere.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Use HTML navigation buttons code 11",
+				"live": "Live example"
+			},
+			"live": { "html": "javascript-controls-example/live.html" },
+			"sources": [
+				{
+					"file": "javascript-controls-example/live.html",
+					"language": "html",
+					"code": "<img-enlarge id=\"grouped\" name=\"details\" controls=\"buttons\">\n  <img\n    src=\"../examples/assets/bicycle.svg\"\n    width=\"640\"\n    height=\"360\"\n    alt=\"A red bicycle with a basket.\"\n  />\n</img-enlarge>\n<img-enlarge name=\"details\" controls=\"buttons\">\n  <img\n    src=\"../examples/assets/bicycle-basket.svg\"\n    width=\"360\"\n    height=\"360\"\n    alt=\"A woven basket above the front wheel.\"\n  />\n</img-enlarge>",
+					"marked": "<mark>&lt;img-enlarge id=&quot;grouped&quot; name=&quot;details&quot; controls=&quot;buttons&quot;&gt;</mark>\n  &lt;img\n    src=&quot;../examples/assets/bicycle.svg&quot;\n    width=&quot;640&quot;\n    height=&quot;360&quot;\n    alt=&quot;A red bicycle with a basket.&quot;\n  /&gt;\n<mark>&lt;/img-enlarge&gt;</mark>\n<mark>&lt;img-enlarge name=&quot;details&quot; controls=&quot;buttons&quot;&gt;</mark>\n  &lt;img\n    src=&quot;../examples/assets/bicycle-basket.svg&quot;\n    width=&quot;360&quot;\n    height=&quot;360&quot;\n    alt=&quot;A woven basket above the front wheel.&quot;\n  /&gt;\n<mark>&lt;/img-enlarge&gt;</mark>"
+				}
+			],
+			"html": "<div class=\"collection-thumbnails\">\n\t<img-enlarge id=\"grouped\" name=\"details\" controls=\"buttons\">\n\t\t<img\n\t\t\tsrc=\"../examples/assets/bicycle.svg\"\n\t\t\twidth=\"640\"\n\t\t\theight=\"360\"\n\t\t\talt=\"A red bicycle with a basket.\"\n\t\t/>\n\t</img-enlarge>\n\t<img-enlarge name=\"details\" controls=\"buttons\">\n\t\t<img\n\t\t\tsrc=\"../examples/assets/bicycle-basket.svg\"\n\t\t\twidth=\"360\"\n\t\t\theight=\"360\"\n\t\t\talt=\"A woven basket above the front wheel.\"\n\t\t/>\n\t</img-enlarge>\n</div>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "styling-example",
+			"title": "Basic styling",
+			"description": "<p>\n\tUse a <code>class</code> on the component to style one viewer. Here, the\n\tcaption sits beside the image on wide screens and below it on narrow\n\tscreens.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Put the caption beside the image code 9",
+				"live": "Live example"
+			},
+			"live": {
+				"html": "styling-example/live.html",
+				"styles": ["styling-example/styles.css"]
+			},
+			"sources": [
+				{
+					"file": "styling-example/live.html",
+					"language": "html",
+					"code": "<img-enlarge\n  id=\"styled\"\n  class=\"editorial\"\n  force=\"\"\n  caption=\"An afternoon on the mountain trail.\"\n>\n  <img\n    src=\"../examples/assets/mountains.svg\"\n    width=\"800\"\n    height=\"400\"\n    alt=\"A trail through green mountains.\"\n  />\n</img-enlarge>",
+					"marked": "<mark>&lt;img-enlarge\n  id=&quot;styled&quot;\n  class=&quot;editorial&quot;\n  force=&quot;&quot;\n  caption=&quot;An afternoon on the mountain trail.&quot;\n&gt;</mark>\n  &lt;img\n    src=&quot;../examples/assets/mountains.svg&quot;\n    width=&quot;800&quot;\n    height=&quot;400&quot;\n    alt=&quot;A trail through green mountains.&quot;\n  /&gt;\n<mark>&lt;/img-enlarge&gt;</mark>"
+				},
+				{
+					"file": "styling-example/styles.css",
+					"language": "css",
+					"code": ".editorial {\n  --img-enlarge-dialog-padding: 4rem;\n  --img-enlarge-caption-gap: 1.5rem;\n}\n.editorial .img-enlarge-slide {\n  display: grid;\n  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);\n  gap: 1.5rem;\n  align-items: center;\n  text-align: start;\n}\n@media (max-width: 40rem) {\n  .editorial {\n    --img-enlarge-dialog-padding: 3.5rem;\n  }\n  .editorial .img-enlarge-slide {\n    grid-template-columns: minmax(0, 1fr);\n  }\n}",
+					"marked": "<mark>.editorial {\n  --img-enlarge-dialog-padding: 4rem;\n  --img-enlarge-caption-gap: 1.5rem;\n}\n.editorial .img-enlarge-slide {\n  display: grid;\n  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);\n  gap: 1.5rem;\n  align-items: center;\n  text-align: start;\n}\n@media (max-width: 40rem) {\n  .editorial {\n    --img-enlarge-dialog-padding: 3.5rem;\n  }\n  .editorial .img-enlarge-slide {\n    grid-template-columns: minmax(0, 1fr);\n  }\n}</mark>"
+				}
+			],
+			"html": "<img-enlarge\n\tid=\"styled\"\n\tclass=\"editorial\"\n\tforce=\"\"\n\tcaption=\"An afternoon on the mountain trail.\"\n>\n\t<img\n\t\tsrc=\"../examples/assets/mountains.svg\"\n\t\twidth=\"800\"\n\t\theight=\"400\"\n\t\talt=\"A trail through green mountains.\"\n\t/>\n</img-enlarge>\n",
+			"styles": ".editorial {\n\t--img-enlarge-dialog-padding: 4rem;\n\t--img-enlarge-caption-gap: 1.5rem;\n}\n.editorial .img-enlarge-slide {\n\tdisplay: grid;\n\tgrid-template-columns: minmax(0, 3fr) minmax(0, 2fr);\n\tgap: 1.5rem;\n\talign-items: center;\n\ttext-align: start;\n}\n@media (max-width: 40rem) {\n\t.editorial {\n\t\t--img-enlarge-dialog-padding: 3.5rem;\n\t}\n\t.editorial .img-enlarge-slide {\n\t\tgrid-template-columns: minmax(0, 1fr);\n\t}\n}\n",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "gallery-styling-example",
+			"title": "Gallery styling",
+			"description": "<p>\n\tThis gallery fades the overlay in and out and animates the change between\n\timages. The controls sit plainly against the canvas, with native keyboard\n\tfocus indicators. Motion is disabled when you prefer reduced motion.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Gallery styling code",
+				"live": "Live example"
+			},
+			"live": {
+				"html": "gallery-styling-example/live.html",
+				"styles": ["gallery-styling-example/styles.css"]
+			},
+			"sources": [
+				{
+					"file": "gallery-styling-example/live.html",
+					"language": "html",
+					"code": "<img-enlarge\n  id=\"styled-gallery\"\n  class=\"animated-gallery gallery-thumbnails\"\n  force=\"\"\n>\n  <figure>\n    <img\n      src=\"../examples/assets/bicycle.svg\"\n      width=\"640\"\n      height=\"360\"\n      alt=\"A red bicycle with a basket.\"\n    />\n    <figcaption>The bicycle, ready for a ride.</figcaption>\n  </figure>\n  <figure>\n    <img\n      src=\"../examples/assets/bicycle-basket.svg\"\n      width=\"360\"\n      height=\"360\"\n      alt=\"A woven basket above the front wheel.\"\n    />\n    <figcaption>The basket has room for a small bag.</figcaption>\n  </figure>\n</img-enlarge>",
+					"marked": "<mark>&lt;img-enlarge\n  id=&quot;styled-gallery&quot;\n  class=&quot;animated-gallery gallery-thumbnails&quot;\n  force=&quot;&quot;\n&gt;</mark>\n  &lt;figure&gt;\n    &lt;img\n      src=&quot;../examples/assets/bicycle.svg&quot;\n      width=&quot;640&quot;\n      height=&quot;360&quot;\n      alt=&quot;A red bicycle with a basket.&quot;\n    /&gt;\n    &lt;figcaption&gt;The bicycle, ready for a ride.&lt;/figcaption&gt;\n  &lt;/figure&gt;\n  &lt;figure&gt;\n    &lt;img\n      src=&quot;../examples/assets/bicycle-basket.svg&quot;\n      width=&quot;360&quot;\n      height=&quot;360&quot;\n      alt=&quot;A woven basket above the front wheel.&quot;\n    /&gt;\n    &lt;figcaption&gt;The basket has room for a small bag.&lt;/figcaption&gt;\n  &lt;/figure&gt;\n<mark>&lt;/img-enlarge&gt;</mark>"
+				},
+				{
+					"file": "gallery-styling-example/styles.css",
+					"language": "css",
+					"code": ".gallery-thumbnails {\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 1rem;\n}\n.animated-gallery .img-enlarge-dialog {\n  border: 0;\n  opacity: 0;\n  transform: translateY(0.75rem);\n  transition:\n    opacity 220ms ease,\n    transform 220ms ease,\n    display 220ms allow-discrete,\n    overlay 220ms allow-discrete;\n}\n.animated-gallery .img-enlarge-dialog[open] {\n  opacity: 1;\n  transform: translateY(0);\n}\n.animated-gallery .img-enlarge-dialog::backdrop {\n  opacity: 0;\n  transition:\n    opacity 220ms ease,\n    display 220ms allow-discrete,\n    overlay 220ms allow-discrete;\n}\n.animated-gallery .img-enlarge-dialog[open]::backdrop {\n  opacity: 1;\n}\n@supports not (overlay: auto) {\n  .animated-gallery .img-enlarge-dialog {\n    display: grid;\n    z-index: 1;\n    box-shadow: 0 0 0 100vmax rgb(0 0 0 / 75%);\n  }\n  .animated-gallery .img-enlarge-dialog::backdrop {\n    background: transparent;\n  }\n}\n@starting-style {\n  .animated-gallery .img-enlarge-dialog[open] {\n    opacity: 0;\n    transform: translateY(0.75rem);\n  }\n  .animated-gallery .img-enlarge-dialog[open]::backdrop {\n    opacity: 0;\n  }\n}\n.animated-gallery .img-enlarge-track {\n  scroll-behavior: smooth;\n}\n.animated-gallery .img-enlarge-dialog button {\n  color: CanvasText;\n  background: transparent;\n  border: 0;\n}\n.animated-gallery .img-enlarge-dialog button[aria-disabled='true'] {\n  color: GrayText;\n}\n@supports selector(::scroll-button(inline-start)) {\n  .animated-gallery .img-enlarge-track::scroll-button(*) {\n    color: CanvasText;\n    background: transparent;\n    border: 0;\n  }\n  .animated-gallery .img-enlarge-track::scroll-button(*):disabled {\n    color: GrayText;\n  }\n}\n.animated-gallery .img-enlarge-slide[aria-hidden='false'] .img-enlarge-image {\n  animation: gallery-image-in 220ms ease both;\n}\n@keyframes gallery-image-in {\n  from {\n    opacity: 0;\n  }\n  to {\n    opacity: 1;\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n  .animated-gallery .img-enlarge-dialog,\n  .animated-gallery .img-enlarge-dialog::backdrop {\n    transition: none;\n  }\n  .animated-gallery .img-enlarge-track {\n    scroll-behavior: auto;\n  }\n  .animated-gallery\n    .img-enlarge-slide[aria-hidden='false']\n    .img-enlarge-image {\n    animation: none;\n  }\n}",
+					"marked": "<mark>.gallery-thumbnails {\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 1rem;\n}\n.animated-gallery .img-enlarge-dialog {\n  border: 0;\n  opacity: 0;\n  transform: translateY(0.75rem);\n  transition:\n    opacity 220ms ease,\n    transform 220ms ease,\n    display 220ms allow-discrete,\n    overlay 220ms allow-discrete;\n}\n.animated-gallery .img-enlarge-dialog[open] {\n  opacity: 1;\n  transform: translateY(0);\n}\n.animated-gallery .img-enlarge-dialog::backdrop {\n  opacity: 0;\n  transition:\n    opacity 220ms ease,\n    display 220ms allow-discrete,\n    overlay 220ms allow-discrete;\n}\n.animated-gallery .img-enlarge-dialog[open]::backdrop {\n  opacity: 1;\n}\n@supports not (overlay: auto) {\n  .animated-gallery .img-enlarge-dialog {\n    display: grid;\n    z-index: 1;\n    box-shadow: 0 0 0 100vmax rgb(0 0 0 / 75%);\n  }\n  .animated-gallery .img-enlarge-dialog::backdrop {\n    background: transparent;\n  }\n}\n@starting-style {\n  .animated-gallery .img-enlarge-dialog[open] {\n    opacity: 0;\n    transform: translateY(0.75rem);\n  }\n  .animated-gallery .img-enlarge-dialog[open]::backdrop {\n    opacity: 0;\n  }\n}\n.animated-gallery .img-enlarge-track {\n  scroll-behavior: smooth;\n}\n.animated-gallery .img-enlarge-dialog button {\n  color: CanvasText;\n  background: transparent;\n  border: 0;\n}\n.animated-gallery .img-enlarge-dialog button[aria-disabled='true'] {\n  color: GrayText;\n}\n@supports selector(::scroll-button(inline-start)) {\n  .animated-gallery .img-enlarge-track::scroll-button(*) {\n    color: CanvasText;\n    background: transparent;\n    border: 0;\n  }\n  .animated-gallery .img-enlarge-track::scroll-button(*):disabled {\n    color: GrayText;\n  }\n}\n.animated-gallery .img-enlarge-slide[aria-hidden='false'] .img-enlarge-image {\n  animation: gallery-image-in 220ms ease both;\n}\n@keyframes gallery-image-in {\n  from {\n    opacity: 0;\n  }\n  to {\n    opacity: 1;\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n  .animated-gallery .img-enlarge-dialog,\n  .animated-gallery .img-enlarge-dialog::backdrop {\n    transition: none;\n  }\n  .animated-gallery .img-enlarge-track {\n    scroll-behavior: auto;\n  }\n  .animated-gallery\n    .img-enlarge-slide[aria-hidden='false']\n    .img-enlarge-image {\n    animation: none;\n  }\n}</mark>"
+				}
+			],
+			"html": "<img-enlarge\n\tid=\"styled-gallery\"\n\tclass=\"animated-gallery gallery-thumbnails\"\n\tforce=\"\"\n>\n\t<figure>\n\t\t<img\n\t\t\tsrc=\"../examples/assets/bicycle.svg\"\n\t\t\twidth=\"640\"\n\t\t\theight=\"360\"\n\t\t\talt=\"A red bicycle with a basket.\"\n\t\t/>\n\t\t<figcaption>The bicycle, ready for a ride.</figcaption>\n\t</figure>\n\t<figure>\n\t\t<img\n\t\t\tsrc=\"../examples/assets/bicycle-basket.svg\"\n\t\t\twidth=\"360\"\n\t\t\theight=\"360\"\n\t\t\talt=\"A woven basket above the front wheel.\"\n\t\t/>\n\t\t<figcaption>The basket has room for a small bag.</figcaption>\n\t</figure>\n</img-enlarge>\n",
+			"styles": ".gallery-thumbnails {\n\tdisplay: grid;\n\tgrid-template-columns: repeat(2, minmax(0, 1fr));\n\tgap: 1rem;\n}\n.animated-gallery .img-enlarge-dialog {\n\tborder: 0;\n\topacity: 0;\n\ttransform: translateY(0.75rem);\n\ttransition:\n\t\topacity 220ms ease,\n\t\ttransform 220ms ease,\n\t\tdisplay 220ms allow-discrete,\n\t\toverlay 220ms allow-discrete;\n}\n.animated-gallery .img-enlarge-dialog[open] {\n\topacity: 1;\n\ttransform: translateY(0);\n}\n.animated-gallery .img-enlarge-dialog::backdrop {\n\topacity: 0;\n\ttransition:\n\t\topacity 220ms ease,\n\t\tdisplay 220ms allow-discrete,\n\t\toverlay 220ms allow-discrete;\n}\n.animated-gallery .img-enlarge-dialog[open]::backdrop {\n\topacity: 1;\n}\n@supports not (overlay: auto) {\n\t.animated-gallery .img-enlarge-dialog {\n\t\tdisplay: grid;\n\t\tz-index: 1;\n\t\tbox-shadow: 0 0 0 100vmax rgb(0 0 0 / 75%);\n\t}\n\t.animated-gallery .img-enlarge-dialog::backdrop {\n\t\tbackground: transparent;\n\t}\n}\n@starting-style {\n\t.animated-gallery .img-enlarge-dialog[open] {\n\t\topacity: 0;\n\t\ttransform: translateY(0.75rem);\n\t}\n\t.animated-gallery .img-enlarge-dialog[open]::backdrop {\n\t\topacity: 0;\n\t}\n}\n.animated-gallery .img-enlarge-track {\n\tscroll-behavior: smooth;\n}\n.animated-gallery .img-enlarge-dialog button {\n\tcolor: CanvasText;\n\tbackground: transparent;\n\tborder: 0;\n}\n.animated-gallery .img-enlarge-dialog button[aria-disabled='true'] {\n\tcolor: GrayText;\n}\n@supports selector(::scroll-button(inline-start)) {\n\t.animated-gallery .img-enlarge-track::scroll-button(*) {\n\t\tcolor: CanvasText;\n\t\tbackground: transparent;\n\t\tborder: 0;\n\t}\n\t.animated-gallery .img-enlarge-track::scroll-button(*):disabled {\n\t\tcolor: GrayText;\n\t}\n}\n.animated-gallery .img-enlarge-slide[aria-hidden='false'] .img-enlarge-image {\n\tanimation: gallery-image-in 220ms ease both;\n}\n@keyframes gallery-image-in {\n\tfrom {\n\t\topacity: 0;\n\t}\n\tto {\n\t\topacity: 1;\n\t}\n}\n@media (prefers-reduced-motion: reduce) {\n\t.animated-gallery .img-enlarge-dialog,\n\t.animated-gallery .img-enlarge-dialog::backdrop {\n\t\ttransition: none;\n\t}\n\t.animated-gallery .img-enlarge-track {\n\t\tscroll-behavior: auto;\n\t}\n\t.animated-gallery\n\t\t.img-enlarge-slide[aria-hidden='false']\n\t\t.img-enlarge-image {\n\t\tanimation: none;\n\t}\n}\n",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "hide-disabled-example",
+			"title": "Hide disabled navigation arrows",
+			"description": "<p>\n\tSet <code>--disabled-button-visibility: hidden</code> to hide the\n\tunavailable arrow at either end of the collection.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Hide disabled navigation arrows code 12",
+				"live": "Live example"
+			},
+			"live": {
+				"html": "hide-disabled-example/live.html",
+				"styles": ["hide-disabled-example/styles.css"]
+			},
+			"sources": [
+				{
+					"file": "hide-disabled-example/live.html",
+					"language": "html",
+					"code": "<img-enlarge\n  id=\"hide-disabled-first\"\n  class=\"hide-disabled\"\n  name=\"quiet-arrows\"\n>\n  <img\n    src=\"../examples/assets/mountains.svg\"\n    width=\"800\"\n    height=\"400\"\n    alt=\"A trail between green mountains.\"\n  />\n</img-enlarge>\n<img-enlarge class=\"hide-disabled\" name=\"quiet-arrows\">\n  <img\n    src=\"../examples/assets/bicycle.svg\"\n    width=\"640\"\n    height=\"360\"\n    alt=\"A red bicycle with a basket.\"\n  />\n</img-enlarge>",
+					"marked": "<mark>&lt;img-enlarge\n  id=&quot;hide-disabled-first&quot;\n  class=&quot;hide-disabled&quot;\n  name=&quot;quiet-arrows&quot;\n&gt;</mark>\n  &lt;img\n    src=&quot;../examples/assets/mountains.svg&quot;\n    width=&quot;800&quot;\n    height=&quot;400&quot;\n    alt=&quot;A trail between green mountains.&quot;\n  /&gt;\n<mark>&lt;/img-enlarge&gt;</mark>\n<mark>&lt;img-enlarge class=&quot;hide-disabled&quot; name=&quot;quiet-arrows&quot;&gt;</mark>\n  &lt;img\n    src=&quot;../examples/assets/bicycle.svg&quot;\n    width=&quot;640&quot;\n    height=&quot;360&quot;\n    alt=&quot;A red bicycle with a basket.&quot;\n  /&gt;\n<mark>&lt;/img-enlarge&gt;</mark>"
+				},
+				{
+					"file": "hide-disabled-example/styles.css",
+					"language": "css",
+					"code": ".hide-disabled {\n  --disabled-button-visibility: hidden;\n}",
+					"marked": "<mark>.hide-disabled {\n  --disabled-button-visibility: hidden;\n}</mark>"
+				}
+			],
+			"html": "<div class=\"collection-thumbnails\">\n\t<img-enlarge\n\t\tid=\"hide-disabled-first\"\n\t\tclass=\"hide-disabled\"\n\t\tname=\"quiet-arrows\"\n\t>\n\t\t<img\n\t\t\tsrc=\"../examples/assets/mountains.svg\"\n\t\t\twidth=\"800\"\n\t\t\theight=\"400\"\n\t\t\talt=\"A trail between green mountains.\"\n\t\t/>\n\t</img-enlarge>\n\t<img-enlarge class=\"hide-disabled\" name=\"quiet-arrows\">\n\t\t<img\n\t\t\tsrc=\"../examples/assets/bicycle.svg\"\n\t\t\twidth=\"640\"\n\t\t\theight=\"360\"\n\t\t\talt=\"A red bicycle with a basket.\"\n\t\t/>\n\t</img-enlarge>\n</div>\n",
+			"styles": ".hide-disabled {\n\t--disabled-button-visibility: hidden;\n}\n",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "manual-registration",
+			"title": "Import and register the class",
+			"description": "<p>\n\tThis import gives you the class without registering it. Use\n\t<code>customElements.define()</code> to make\n\t<code>img-enlarge</code> available on the page. If the CDN can’t load, the\n\timage remains visible.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Import and register the class code 1",
+				"live": "Live example"
+			},
+			"live": { "html": "manual-registration/live.html" },
+			"storybook": false,
+			"sources": [
+				{
+					"file": "esm/registration.html",
+					"language": "html",
+					"code": "<script type=\"module\">\n  import { ImgEnlargeElement } from 'https://esm.sh/@aarongustafson/img-enlarge@1.3.1/img-enlarge.js?bundle&target=es2022';\n\n  if (!customElements.get('img-enlarge')) {\n    customElements.define('img-enlarge', ImgEnlargeElement);\n  }\n</script>",
+					"marked": "<mark>&lt;script type=&quot;module&quot;&gt;\n  import { ImgEnlargeElement } from 'https://esm.sh/@aarongustafson/img-enlarge@1.3.1/img-enlarge.js?bundle&amp;target=es2022';\n\n  if (!customElements.get('img-enlarge')) {\n    customElements.define('img-enlarge', ImgEnlargeElement);\n  }\n&lt;/script&gt;</mark>"
+				},
+				{
+					"file": "manual-registration/live.html",
+					"language": "html",
+					"code": "<img-enlarge>\n  <img\n    src=\"../examples/assets/bicycle.svg\"\n    width=\"640\"\n    height=\"360\"\n    alt=\"A red bicycle with a basket.\"\n  />\n</img-enlarge>",
+					"marked": "<mark>&lt;img-enlarge&gt;</mark>\n  &lt;img\n    src=&quot;../examples/assets/bicycle.svg&quot;\n    width=&quot;640&quot;\n    height=&quot;360&quot;\n    alt=&quot;A red bicycle with a basket.&quot;\n  /&gt;\n<mark>&lt;/img-enlarge&gt;</mark>"
+				}
+			],
+			"html": "<img-enlarge>\n\t<img\n\t\tsrc=\"../examples/assets/bicycle.svg\"\n\t\twidth=\"640\"\n\t\theight=\"360\"\n\t\talt=\"A red bicycle with a basket.\"\n\t/>\n</img-enlarge>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "automatic-registration",
+			"title": "Import automatic registration",
+			"description": "<p>\n\tImport <code>define.js</code> to register\n\t<code>img-enlarge</code> automatically. You don’t need a separate\n\t<code>customElements.define()</code> call. If the CDN can’t load, the image\n\tremains visible.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Import automatic registration code 1",
+				"live": "Live example"
+			},
+			"live": { "html": "automatic-registration/live.html" },
+			"storybook": false,
+			"sources": [
+				{
+					"file": "unpkg/registration.html",
+					"language": "html",
+					"code": "<script type=\"module\">\n  import 'https://unpkg.com/@aarongustafson/img-enlarge/define.js?module';\n</script>",
+					"marked": "<mark>&lt;script type=&quot;module&quot;&gt;\n  import 'https://unpkg.com/@aarongustafson/img-enlarge/define.js?module';\n&lt;/script&gt;</mark>"
+				},
+				{
+					"file": "automatic-registration/live.html",
+					"language": "html",
+					"code": "<img-enlarge>\n  <img\n    src=\"../examples/assets/mountains.svg\"\n    width=\"800\"\n    height=\"400\"\n    alt=\"A trail through green mountains.\"\n  />\n</img-enlarge>",
+					"marked": "<mark>&lt;img-enlarge&gt;</mark>\n  &lt;img\n    src=&quot;../examples/assets/mountains.svg&quot;\n    width=&quot;800&quot;\n    height=&quot;400&quot;\n    alt=&quot;A trail through green mountains.&quot;\n  /&gt;\n<mark>&lt;/img-enlarge&gt;</mark>"
+				}
+			],
+			"html": "<img-enlarge>\n\t<img\n\t\tsrc=\"../examples/assets/mountains.svg\"\n\t\twidth=\"800\"\n\t\theight=\"400\"\n\t\talt=\"A trail through green mountains.\"\n\t/>\n</img-enlarge>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "shared-labels-example",
+			"title": "Définir les libellés une seule fois",
+			"description": "<p>\n\tPlacez les libellés dans un bloc JSON pour les partager sur toute la page.\n\tOuvrez l’une des images pour essayer les boutons en français. Sans\n\tJavaScript, les images et leurs liens restent disponibles.\n</p>\n<p>\n\tÉchap ferme la fenêtre et rend le focus au bouton qui l’a ouverte. Les\n\tboutons et les flèches du clavier permettent de parcourir les images, sans\n\tretour automatique au début.\n</p>\n",
+			"lang": "fr",
+			"dir": "ltr",
+			"labels": {
+				"code": "Définir les libellés une seule fois code 1",
+				"live": "Exemple interactif"
+			},
+			"live": { "html": "shared-labels-example/live.html" },
+			"storybook": false,
+			"sources": [
+				{
+					"file": "shared-labels-example/live.html",
+					"language": "html",
+					"code": "<script type=\"application/json\" data-img-enlarge-config=\"\">\n  {\n    \"open-label\": \"Agrandir l’image : {name}\",\n    \"dialog-label\": \"Images agrandies\",\n    \"close-label\": \"Fermer\",\n    \"previous-label\": \"Image précédente\",\n    \"next-label\": \"Image suivante\",\n    \"loading-message\": \"Chargement de l’image\",\n    \"error-message\": \"Impossible de charger l’image.\",\n    \"retry-label\": \"Réessayer\",\n    \"position-message\": \"{current} sur {total}\",\n    \"status-message\": \"{position} — {message}\",\n    \"image-label\": \"image\",\n    \"unnamed-label\": \"Agrandir l’image\"\n  }\n</script>\n<img-enlarge id=\"flat-first\" name=\"velo\">\n  <a href=\"../examples/assets/bicycle.svg\">\n    <img\n      src=\"../examples/assets/bicycle.svg\"\n      width=\"640\"\n      height=\"360\"\n      alt=\"Un vélo rouge avec un panier.\"\n    />\n  </a>\n</img-enlarge>\n<img-enlarge name=\"velo\">\n  <a href=\"../examples/assets/bicycle-basket.svg\">\n    <img\n      src=\"../examples/assets/bicycle-basket.svg\"\n      width=\"360\"\n      height=\"360\"\n      alt=\"Un panier au-dessus de la roue avant.\"\n    />\n  </a>\n</img-enlarge>",
+					"marked": "&lt;script type=&quot;application/json&quot; data-img-enlarge-config=&quot;&quot;&gt;\n  {\n    &quot;open-label&quot;: &quot;Agrandir l’image : {name}&quot;,\n    &quot;dialog-label&quot;: &quot;Images agrandies&quot;,\n    &quot;close-label&quot;: &quot;Fermer&quot;,\n    &quot;previous-label&quot;: &quot;Image précédente&quot;,\n    &quot;next-label&quot;: &quot;Image suivante&quot;,\n    &quot;loading-message&quot;: &quot;Chargement de l’image&quot;,\n    &quot;error-message&quot;: &quot;Impossible de charger l’image.&quot;,\n    &quot;retry-label&quot;: &quot;Réessayer&quot;,\n    &quot;position-message&quot;: &quot;{current} sur {total}&quot;,\n    &quot;status-message&quot;: &quot;{position} — {message}&quot;,\n    &quot;image-label&quot;: &quot;image&quot;,\n    &quot;unnamed-label&quot;: &quot;Agrandir l’image&quot;\n  }\n&lt;/script&gt;\n<mark>&lt;img-enlarge id=&quot;flat-first&quot; name=&quot;velo&quot;&gt;</mark>\n  &lt;a href=&quot;../examples/assets/bicycle.svg&quot;&gt;\n    &lt;img\n      src=&quot;../examples/assets/bicycle.svg&quot;\n      width=&quot;640&quot;\n      height=&quot;360&quot;\n      alt=&quot;Un vélo rouge avec un panier.&quot;\n    /&gt;\n  &lt;/a&gt;\n<mark>&lt;/img-enlarge&gt;</mark>\n<mark>&lt;img-enlarge name=&quot;velo&quot;&gt;</mark>\n  &lt;a href=&quot;../examples/assets/bicycle-basket.svg&quot;&gt;\n    &lt;img\n      src=&quot;../examples/assets/bicycle-basket.svg&quot;\n      width=&quot;360&quot;\n      height=&quot;360&quot;\n      alt=&quot;Un panier au-dessus de la roue avant.&quot;\n    /&gt;\n  &lt;/a&gt;\n<mark>&lt;/img-enlarge&gt;</mark>"
+				}
+			],
+			"html": "<div class=\"collection-thumbnails\">\n\t<script type=\"application/json\" data-img-enlarge-config=\"\">\n\t\t{\n\t\t\t\"open-label\": \"Agrandir l’image : {name}\",\n\t\t\t\"dialog-label\": \"Images agrandies\",\n\t\t\t\"close-label\": \"Fermer\",\n\t\t\t\"previous-label\": \"Image précédente\",\n\t\t\t\"next-label\": \"Image suivante\",\n\t\t\t\"loading-message\": \"Chargement de l’image\",\n\t\t\t\"error-message\": \"Impossible de charger l’image.\",\n\t\t\t\"retry-label\": \"Réessayer\",\n\t\t\t\"position-message\": \"{current} sur {total}\",\n\t\t\t\"status-message\": \"{position} — {message}\",\n\t\t\t\"image-label\": \"image\",\n\t\t\t\"unnamed-label\": \"Agrandir l’image\"\n\t\t}\n\t</script>\n\t<img-enlarge id=\"flat-first\" name=\"velo\">\n\t\t<a href=\"../examples/assets/bicycle.svg\">\n\t\t\t<img\n\t\t\t\tsrc=\"../examples/assets/bicycle.svg\"\n\t\t\t\twidth=\"640\"\n\t\t\t\theight=\"360\"\n\t\t\t\talt=\"Un vélo rouge avec un panier.\"\n\t\t\t/>\n\t\t</a>\n\t</img-enlarge>\n\t<img-enlarge name=\"velo\">\n\t\t<a href=\"../examples/assets/bicycle-basket.svg\">\n\t\t\t<img\n\t\t\t\tsrc=\"../examples/assets/bicycle-basket.svg\"\n\t\t\t\twidth=\"360\"\n\t\t\t\theight=\"360\"\n\t\t\t\talt=\"Un panier au-dessus de la roue avant.\"\n\t\t\t/>\n\t\t</a>\n\t</img-enlarge>\n</div>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		}
+	],
+	"assets": [
+		{
+			"file": "media/mountains.svg",
+			"output": "examples/assets/mountains.svg"
+		},
+		{
+			"file": "media/mountains-large.svg",
+			"output": "examples/assets/mountains-large.svg"
+		},
+		{
+			"file": "media/bicycle.svg",
+			"output": "examples/assets/bicycle.svg"
+		},
+		{
+			"file": "media/bicycle-basket.svg",
+			"output": "examples/assets/bicycle-basket.svg"
+		},
+		{
+			"file": "media/bicycle-wheel.svg",
+			"output": "examples/assets/bicycle-wheel.svg"
+		}
+	]
+}

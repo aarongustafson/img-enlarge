@@ -131,11 +131,11 @@ const files = new Map(
 			'demo/labels-flat.html',
 			'demo/styles.css',
 			'demo/demo-shell.css',
-			'demo/mountains.svg',
-			'demo/mountains-large.svg',
-			'demo/bicycle.svg',
-			'demo/bicycle-basket.svg',
-			'demo/bicycle-wheel.svg',
+			'examples/assets/mountains.svg',
+			'examples/assets/mountains-large.svg',
+			'examples/assets/bicycle.svg',
+			'examples/assets/bicycle-basket.svg',
+			'examples/assets/bicycle-wheel.svg',
 		].map(async (path) => [
 			`/${path}`,
 			await readFile(new URL(`../../${path}`, import.meta.url), 'utf8'),
@@ -152,12 +152,12 @@ files.set(
 <div class="demo collection-thumbnails">
   <img-enlarge id="mountains" name="landscapes-and-bikes">
     <figure>
-      <a href="./mountains-large.svg"><img src="./mountains.svg" width="800" height="400" alt="A trail between two green mountains beneath a golden sun."></a>
+      <a href="../examples/assets/mountains-large.svg"><img src="../examples/assets/mountains.svg" width="800" height="400" alt="A trail between two green mountains beneath a golden sun."></a>
       <figcaption>A trail through the mountains.</figcaption>
     </figure>
   </img-enlarge>
   <img-enlarge id="bicycle" name="landscapes-and-bikes" caption="A bicycle ready for an afternoon ride.">
-    <img src="./bicycle.svg" width="640" height="360" alt="A red bicycle with a basket beside a pale stone path.">
+    <img src="../examples/assets/bicycle.svg" width="640" height="360" alt="A red bicycle with a basket beside a pale stone path.">
   </img-enlarge>
 </div>
 </main>`,
@@ -171,7 +171,7 @@ async function addFailureFixture(page) {
 		element.setAttribute('force', '');
 		element.setAttribute('src', './missing-image.svg');
 		element.innerHTML =
-			'<img src="./mountains.svg" width="800" height="400" alt="A trail through green mountains.">';
+			'<img src="../examples/assets/mountains.svg" width="800" height="400" alt="A trail through green mountains.">';
 		document.querySelector('main').append(element);
 	});
 	await expect(page.locator('#failure .img-enlarge-trigger')).toBeVisible();
@@ -218,7 +218,7 @@ test.describe('multi-image wrappers', () => {
 				gallery.setAttribute('force', '');
 				gallery.setAttribute('controls', controls);
 				gallery.innerHTML =
-					'<figure><img src="/demo/mountains.svg" alt="Mountains" style="width:160px"><figcaption>Mountain view</figcaption></figure><figure><picture><source srcset="/demo/bicycle.svg" type="image/svg+xml"><img src="/demo/bicycle.svg" alt="Bicycle" style="width:160px"></picture><figcaption>Bicycle view</figcaption></figure>';
+					'<figure><img src="/examples/assets/mountains.svg" alt="Mountains" style="width:160px"><figcaption>Mountain view</figcaption></figure><figure><picture><source srcset="/examples/assets/bicycle.svg" type="image/svg+xml"><img src="/examples/assets/bicycle.svg" alt="Bicycle" style="width:160px"></picture><figcaption>Bicycle view</figcaption></figure>';
 				document.body.append(gallery);
 			}, controls);
 			const gallery = page.locator('#wrapper-gallery');
@@ -257,7 +257,7 @@ test.describe('multi-image wrappers', () => {
 			const gallery = document.createElement('img-enlarge');
 			gallery.id = 'sized-gallery';
 			gallery.innerHTML =
-				'<img src="/demo/mountains.svg" alt="Small" style="width:160px"><img src="/demo/bicycle.svg" alt="Large" style="width:1600px">';
+				'<img src="/examples/assets/mountains.svg" alt="Small" style="width:160px"><img src="/examples/assets/bicycle.svg" alt="Large" style="width:1600px">';
 			document.body.append(gallery);
 		});
 		const gallery = page.locator('#sized-gallery');
@@ -288,7 +288,7 @@ test('uses authored accessible names in default and translated opener templates'
 		gallery.id = 'named-images';
 		gallery.setAttribute('force', '');
 		gallery.innerHTML =
-			'<span id="image-label" hidden>Mountain <strong>trail</strong></span><img src="/demo/mountains.svg" aria-labelledby="missing image-label" aria-label="Ignored" alt="Ignored" style="width:160px"><img src="/demo/bicycle.svg" aria-label="City bicycle" alt="Ignored" style="width:160px"><img src="/demo/bicycle.svg" alt="Basket" style="width:160px"><img src="/demo/bicycle.svg" title="Rear wheel" style="width:160px"><img src="/demo/bicycle.svg" alt="" title="Ignored" style="width:160px">';
+			'<span id="image-label" hidden>Mountain <strong>trail</strong></span><img src="/examples/assets/mountains.svg" aria-labelledby="missing image-label" aria-label="Ignored" alt="Ignored" style="width:160px"><img src="/examples/assets/bicycle.svg" aria-label="City bicycle" alt="Ignored" style="width:160px"><img src="/examples/assets/bicycle.svg" alt="Basket" style="width:160px"><img src="/examples/assets/bicycle.svg" title="Rear wheel" style="width:160px"><img src="/examples/assets/bicycle.svg" alt="" title="Ignored" style="width:160px">';
 		document.body.append(gallery);
 	});
 	const gallery = page.locator('#named-images');
@@ -341,7 +341,7 @@ test('preserves line breaks, title fallbacks, and ancestor-hidden label content'
 			'visible-label',
 		]) {
 			const image = document.createElement('img');
-			image.src = '/demo/mountains.svg';
+			image.src = '/examples/assets/mountains.svg';
 			image.alt = 'Ignored';
 			image.style.width = '160px';
 			image.setAttribute('aria-labelledby', label);
@@ -381,7 +381,7 @@ test('includes hidden label content through a shadow-tree slot ancestor', async 
 		element.id = 'slotted-image';
 		element.setAttribute('force', '');
 		element.innerHTML =
-			'<img src="/demo/mountains.svg" alt="Ignored" aria-labelledby="slotted-label" style="width:160px">';
+			'<img src="/examples/assets/mountains.svg" alt="Ignored" aria-labelledby="slotted-label" style="width:160px">';
 		document.body.append(element);
 	});
 	await expect(
@@ -414,7 +414,7 @@ test('uses shadow content, assigned slots, and slot fallback text in referenced 
 			host.attachShadow({ mode: 'open' }).innerHTML = shadow;
 			gallery.append(host);
 			const image = document.createElement('img');
-			image.src = '/demo/mountains.svg';
+			image.src = '/examples/assets/mountains.svg';
 			image.alt = 'Ignored';
 			image.style.width = '160px';
 			image.setAttribute('aria-labelledby', host.id);
@@ -456,7 +456,7 @@ test('uses referenced button-input values before title fallbacks', async ({
 			'aria-button-name',
 		]) {
 			const image = document.createElement('img');
-			image.src = '/demo/mountains.svg';
+			image.src = '/examples/assets/mountains.svg';
 			image.alt = 'Ignored';
 			image.style.width = '160px';
 			image.setAttribute('aria-labelledby', label);
@@ -506,7 +506,7 @@ test('uses current embedded textbox values and preserves directly named block bo
 			'inline-label',
 		]) {
 			const image = document.createElement('img');
-			image.src = '/demo/mountains.svg';
+			image.src = '/examples/assets/mountains.svg';
 			image.alt = 'Ignored';
 			image.style.width = '160px';
 			image.setAttribute('aria-labelledby', label);
@@ -877,7 +877,7 @@ test('generated image requests retain no-referrer and anonymous CORS policies be
 		route.fulfill({
 			contentType: 'image/svg+xml',
 			headers: { 'access-control-allow-origin': '*' },
-			body: files.get('/demo/mountains-large.svg'),
+			body: files.get('/examples/assets/mountains-large.svg'),
 		}),
 	);
 	await serve(page, 'buttons');
@@ -1187,7 +1187,7 @@ test('reports a later responsive resource failure and retries after a successful
 	await page.route('http://enlarge.test/later-missing.svg', (route) =>
 		route.fulfill({
 			contentType: 'image/svg+xml',
-			body: files.get('/demo/mountains-large.svg'),
+			body: files.get('/examples/assets/mountains-large.svg'),
 		}),
 	);
 	await page.getByRole('button', { name: 'Try again' }).focus();
@@ -1201,7 +1201,8 @@ test('reports a later responsive resource failure and retries after a successful
 test('uses an image link ahead of an exhausted srcset without preloading or changing navigation', async ({
 	page,
 }) => {
-	const linkedURL = 'http://enlarge.test/demo/mountains-large.svg?linked=1';
+	const linkedURL =
+		'http://enlarge.test/examples/assets/mountains-large.svg?linked=1';
 	const requests = [];
 	page.on('request', (request) => requests.push(request.url()));
 	await responsiveFixture(page, '/responsive-400.svg 400w');
@@ -1209,7 +1210,7 @@ test('uses an image link ahead of an exhausted srcset without preloading or chan
 	await element.evaluate((node) => {
 		const image = node.querySelector('img');
 		const link = document.createElement('a');
-		link.href = '/demo/mountains-large.svg?linked=1';
+		link.href = '/examples/assets/mountains-large.svg?linked=1';
 		node.prepend(link);
 		link.append(image);
 		node.refresh();
@@ -1664,7 +1665,7 @@ test('preserves image links, demonstrates explicit JavaScript collection control
 	await serve(page);
 	await expect(page.locator('#mountains a')).toHaveAttribute(
 		'href',
-		'./mountains-large.svg',
+		'../examples/assets/mountains-large.svg',
 	);
 	await page.locator('#grouped .img-enlarge-trigger').click();
 	await expect(page.locator('dialog')).toHaveAttribute(
@@ -1736,7 +1737,7 @@ test('keeps the original linked image usable without JavaScript', async ({
 		await expect(page.locator('img-enlarge button')).toHaveCount(0);
 		await page.locator('#mountains a').click();
 		await expect(page).toHaveURL(
-			'http://enlarge.test/demo/mountains-large.svg',
+			'http://enlarge.test/examples/assets/mountains-large.svg',
 		);
 	} finally {
 		await context.close();
@@ -1857,7 +1858,7 @@ test('loads only visited enlarged images and keeps pending loads dismissible', a
 	await page.route('http://enlarge.test/enlarged-*.svg', (route) =>
 		route.fulfill({
 			contentType: 'image/svg+xml',
-			body: files.get('/demo/bicycle.svg'),
+			body: files.get('/examples/assets/bicycle.svg'),
 		}),
 	);
 	await page
@@ -1886,7 +1887,7 @@ test('loads only visited enlarged images and keeps pending loads dismissible', a
 		await pending;
 		await route.fulfill({
 			contentType: 'image/svg+xml',
-			body: files.get('/demo/bicycle.svg'),
+			body: files.get('/examples/assets/bicycle.svg'),
 		});
 	});
 	await page
@@ -2015,7 +2016,7 @@ test('suppresses equal-size enlargement, responds to image/container and viewpor
 		element.id = 'responsive';
 		element.setAttribute('force', '');
 		const image = document.createElement('img');
-		image.src = './mountains.svg';
+		image.src = '../examples/assets/mountains.svg';
 		image.alt = 'Responsive trail';
 		image.style.width = '120px';
 		image.style.height = 'auto';

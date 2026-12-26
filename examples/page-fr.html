@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{{title}}</title>
+		<link rel="stylesheet" href="./demo-shell.css" />
+		<link rel="stylesheet" href="./styles.css" />
+	</head>
+	<body data-demo-page="full" data-syntax-theme="github">
+		<a class="skip-link" href="#main">Aller aux exemples</a>
+		<header>
+			<p class="eyebrow">{{eyebrow}}</p>
+			<h1>&lt;img-enlarge&gt;</h1>
+			<p class="lede">{{introduction}}</p>
+			<nav aria-label="Ressources du composant">
+				<a
+					href="https://github.com/aarongustafson/img-enlarge/blob/main/README.md"
+					>Lire le README</a
+				>
+				<a href="https://github.com/aarongustafson/img-enlarge"
+					>Voir sur GitHub</a
+				>
+				<a href="./index.html">Tous les exemples</a>
+				<a href="./esm.html">Exemple esm.sh</a>
+				<a href="./unpkg.html">Exemple unpkg</a>
+			</nav>
+			<div
+				id="demo-tabs-controls"
+				class="demo-tabs-controls"
+				hidden=""
+				data-code-label="Code"
+				data-live-label="Exemple interactif"
+				data-on-label="Activés"
+				data-off-label="Désactivés"
+			>
+				<button
+					type="button"
+					aria-pressed="false"
+					aria-label="Utiliser des onglets pour les exemples"
+				>
+					Utiliser des onglets pour les exemples
+					<span data-tabs-state="" aria-hidden="true"
+						>Désactivés</span
+					>
+				</button>
+				<p>
+					Votre choix est conservé pour les autres démonstrations de
+					ce site qui proposent des onglets.
+				</p>
+			</div>
+			<p
+				id="demo-tabs-status"
+				class="enhancement-status"
+				role="status"
+				hidden=""
+				data-load-failure-message="Les onglets n’ont pas pu se charger. Le code et les exemples restent disponibles ensemble."
+				data-preference-failure-message="Votre navigateur n’a pas pu lire ou enregistrer votre préférence. Votre choix reste appliqué sur cette page."
+			></p>
+		</header>
+		<main id="main" tabindex="-1">
+			<p
+				id="microlighter-status"
+				data-loading-message="Chargement de la coloration du code et des boutons de copie."
+				data-failure-message="MicroLighter n’a pas pu se charger. Le code reste lisible et sélectionnable ; le composant se charge indépendamment."
+				data-theme-failure-message="La coloration du code et les boutons de copie sont disponibles, mais le thème n’a pas pu se charger. Le composant se charge indépendamment."
+				class="enhancement-status"
+				role="status"
+				hidden=""
+			></p>
+			{{content}}
+		</main>
+		<footer>
+			<p lang="en">
+				Made with ❤️ by
+				<a href="https://aarongustafson.com">Aaron Gustafson</a>. View
+				the source on
+				<a href="https://github.com/aarongustafson/img-enlarge"
+					>GitHub</a
+				>.
+			</p>
+		</footer>
+
+		{{registration}} {{behavior}}
+		<script type="module" src="./code-examples.js"></script>
+	</body>
+</html>

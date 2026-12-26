@@ -28,13 +28,16 @@
 				<a href="https://github.com/aarongustafson/img-enlarge"
 					>View on GitHub</a
 				>
+
+				<a href="./index.html">All examples</a>
 				<a href="./esm.html">esm.sh example</a>
 				<a href="./unpkg.html">unpkg example</a>
+				<a href="./labels-flat.html">Single-language labels</a>
 			</nav>
 			<div
 				id="demo-tabs-controls"
 				class="demo-tabs-controls"
-				hidden
+				hidden=""
 				data-code-label="Code"
 				data-live-label="Live example"
 				data-on-label="On"
@@ -46,7 +49,7 @@
 					aria-label="Use tabs for examples"
 				>
 					Use tabs for examples
-					<span data-tabs-state aria-hidden="true">Off</span>
+					<span data-tabs-state="" aria-hidden="true">Off</span>
 				</button>
 				<p>
 					Your choice is saved for other component demos on this site
@@ -57,7 +60,7 @@
 				id="demo-tabs-status"
 				class="enhancement-status"
 				role="status"
-				hidden
+				hidden=""
 				data-load-failure-message="Demo tabs could not load. Code and live examples remain available together."
 				data-preference-failure-message="Your browser could not save or read the tabs preference. Your choice still applies on this page."
 			></p>
@@ -70,7 +73,7 @@
 				data-theme-failure-message="Code highlighting and Copy controls are available, but the syntax theme could not load. The component loads independently."
 				class="enhancement-status"
 				role="status"
-				hidden
+				hidden=""
 			></p>
 
 			<section class="demo-section" id="basic-example">
@@ -88,6 +91,7 @@
 					too. The examples below show how to choose a different
 					enlargement, add captions, and connect images in a gallery.
 				</p>
+
 				<div class="code-demo-pair">
 					<tabbed-interface data-demo-tabs presentation="linear">
 						<h3 data-demo-tab="code" hidden>Code</h3>
@@ -98,20 +102,25 @@
 							data-label="HTML"
 						>
 							<pre
-								aria-label="Start with one image code 1"
 								tabindex="0"
-							><code><mark>&lt;script type="module" src="../define.js"&gt;&lt;/script&gt;</mark>
+								aria-label="Start with one image code 1"
+								data-language="html"
+							><code><mark>&lt;script type=&quot;module&quot; src=&quot;../define.js&quot;&gt;&lt;/script&gt;</mark>
 
-<mark>&lt;img-enlarge&gt;</mark>
-  &lt;img src="./mountains.svg"
-    alt="A trail between two green mountains beneath a golden sun."&gt;
+<mark>&lt;img-enlarge id=&quot;basic-image&quot;&gt;</mark>
+  &lt;img
+    src=&quot;../examples/assets/mountains.svg&quot;
+    width=&quot;800&quot;
+    height=&quot;400&quot;
+    alt=&quot;A trail between two green mountains beneath a golden sun.&quot;
+  /&gt;
 <mark>&lt;/img-enlarge&gt;</mark></code></pre>
 						</micro-lighter>
 						<h3 data-demo-tab="live" hidden>Live example</h3>
 						<div class="demo" data-demo-label="Live example">
 							<img-enlarge id="basic-image">
 								<img
-									src="./mountains.svg"
+									src="../examples/assets/mountains.svg"
 									width="800"
 									height="400"
 									alt="A trail between two green mountains beneath a golden sun."
@@ -127,6 +136,7 @@
 					Add <code>force</code> to show the Enlarge button even when
 					the image can’t appear larger in the viewer.
 				</p>
+
 				<div class="code-demo-pair">
 					<tabbed-interface data-demo-tabs presentation="linear">
 						<h3 data-demo-tab="code" hidden>Code</h3>
@@ -137,18 +147,23 @@
 							data-label="HTML"
 						>
 							<pre
-								aria-label="Force enlargement code"
 								tabindex="0"
-							><code><mark>&lt;img-enlarge force&gt;</mark>
-  &lt;img src="./mountains.svg"
-    alt="A trail between two green mountains beneath a golden sun."&gt;
+								aria-label="Force enlargement code"
+								data-language="html"
+							><code><mark>&lt;img-enlarge id=&quot;forced-image&quot; force=&quot;&quot;&gt;</mark>
+  &lt;img
+    src=&quot;../examples/assets/mountains.svg&quot;
+    width=&quot;800&quot;
+    height=&quot;400&quot;
+    alt=&quot;A trail between two green mountains beneath a golden sun.&quot;
+  /&gt;
 <mark>&lt;/img-enlarge&gt;</mark></code></pre>
 						</micro-lighter>
 						<h3 data-demo-tab="live" hidden>Live example</h3>
 						<div class="demo" data-demo-label="Live example">
-							<img-enlarge id="forced-image" force>
+							<img-enlarge id="forced-image" force="">
 								<img
-									src="./mountains.svg"
+									src="../examples/assets/mountains.svg"
 									width="800"
 									height="400"
 									alt="A trail between two green mountains beneath a golden sun."
@@ -165,16 +180,24 @@
 					link to a larger file, let the browser choose from
 					responsive images, or supply a separate enlargement.
 				</p>
-				<section id="linked-image-example">
+				<p>
+					See the
+					<a href="../README.md#behavior"
+						>README’s image-source guide</a
+					>
+					for source priorities and less common configurations.
+				</p>
+				<section class="demo-section" id="linked-image-example">
 					<h3>Use an existing image link</h3>
 					<p>
 						Link the image to a larger file. The Enlarge button uses
 						that file, while clicking the thumbnail still follows
 						the link.
 					</p>
+
 					<div class="code-demo-pair">
 						<tabbed-interface data-demo-tabs presentation="linear">
-							<h3 data-demo-tab="code" hidden>Code</h3>
+							<h4 data-demo-tab="code" hidden>Code</h4>
 							<micro-lighter
 								class="code-panel"
 								language="html"
@@ -182,20 +205,26 @@
 								data-label="HTML"
 							>
 								<pre
-									aria-label="Choose the enlarged image code 4"
 									tabindex="0"
-								><code><mark>&lt;img-enlarge&gt;</mark>
-  &lt;a <mark>href="./mountains-large.svg"</mark>&gt;
-    &lt;img src="./mountains.svg" alt="A trail between green mountains."&gt;
-  &lt;/a&gt;
+									aria-label="Choose the enlarged image code 4"
+									data-language="html"
+								><code><mark>&lt;img-enlarge id=&quot;linked-source&quot;&gt;</mark>
+  &lt;a href=&quot;../examples/assets/mountains-large.svg&quot;
+    &gt;&lt;img
+      src=&quot;../examples/assets/mountains.svg&quot;
+      width=&quot;800&quot;
+      height=&quot;400&quot;
+      alt=&quot;A trail between green mountains.&quot;
+  /&gt;&lt;/a&gt;
 <mark>&lt;/img-enlarge&gt;</mark></code></pre>
 							</micro-lighter>
-							<h3 data-demo-tab="live" hidden>Live example</h3>
+							<h4 data-demo-tab="live" hidden>Live example</h4>
 							<div class="demo" data-demo-label="Live example">
 								<img-enlarge id="linked-source">
-									<a href="./mountains-large.svg"
+									<a
+										href="../examples/assets/mountains-large.svg"
 										><img
-											src="./mountains.svg"
+											src="../examples/assets/mountains.svg"
 											width="800"
 											height="400"
 											alt="A trail between green mountains."
@@ -205,16 +234,17 @@
 						</tabbed-interface>
 					</div>
 				</section>
-				<section id="responsive-image-example">
+				<section class="demo-section" id="responsive-image-example">
 					<h3>Let the browser choose the larger image</h3>
 					<p>
 						Keep <code>srcset</code> and <code>sizes</code> on the
 						image and let the browser choose a larger candidate for
 						the viewer.
 					</p>
+
 					<div class="code-demo-pair">
 						<tabbed-interface data-demo-tabs presentation="linear">
-							<h3 data-demo-tab="code" hidden>Code</h3>
+							<h4 data-demo-tab="code" hidden>Code</h4>
 							<micro-lighter
 								class="code-panel"
 								language="html"
@@ -222,15 +252,21 @@
 								data-label="HTML"
 							>
 								<pre
-									aria-label="Choose the enlarged image code 5"
 									tabindex="0"
-								><code><mark>&lt;img-enlarge class="responsive-thumbnail"&gt;</mark>
-  &lt;img src="./mountains.svg?responsive=small"
-    <mark>srcset="./mountains.svg?responsive=small 800w,
-      ./mountains-large.svg?responsive=large 1200w"
-    sizes="192px"</mark>
-    width="800" height="400"
-    alt="A trail between green mountains."&gt;
+									aria-label="Choose the enlarged image code 5"
+									data-language="html"
+								><code><mark>&lt;img-enlarge id=&quot;responsive-source&quot; class=&quot;responsive-thumbnail&quot;&gt;</mark>
+  &lt;img
+    src=&quot;../examples/assets/mountains.svg?responsive=small&quot;
+    srcset=&quot;
+      ../examples/assets/mountains.svg?responsive=small        800w,
+      ../examples/assets/mountains-large.svg?responsive=large 1200w
+    &quot;
+    sizes=&quot;192px&quot;
+    width=&quot;800&quot;
+    height=&quot;400&quot;
+    alt=&quot;A trail between green mountains.&quot;
+  /&gt;
 <mark>&lt;/img-enlarge&gt;</mark>
 
 &lt;style&gt;
@@ -239,17 +275,17 @@
 }</mark>
 &lt;/style&gt;</code></pre>
 							</micro-lighter>
-							<h3 data-demo-tab="live" hidden>Live example</h3>
+							<h4 data-demo-tab="live" hidden>Live example</h4>
 							<div class="demo" data-demo-label="Live example">
 								<img-enlarge
 									id="responsive-source"
 									class="responsive-thumbnail"
 								>
 									<img
-										src="./mountains.svg?responsive=small"
+										src="../examples/assets/mountains.svg?responsive=small"
 										srcset="
-											./mountains.svg?responsive=small        800w,
-											./mountains-large.svg?responsive=large 1200w
+											../examples/assets/mountains.svg?responsive=small        800w,
+											../examples/assets/mountains-large.svg?responsive=large 1200w
 										"
 										sizes="192px"
 										width="800"
@@ -261,17 +297,18 @@
 						</tabbed-interface>
 					</div>
 				</section>
-				<section id="picture-example">
-					<h3>Use the <code>&lt;picture&gt;</code> element</h3>
+				<section class="demo-section" id="picture-example">
+					<h3>Use the &lt;picture&gt; element</h3>
 					<p>
 						A <code>picture</code> can use different images at
 						different window widths. Resize the window to try this
 						example. The enlargement uses the responsive source
 						chosen for that image.
 					</p>
+
 					<div class="code-demo-pair">
 						<tabbed-interface data-demo-tabs presentation="linear">
-							<h3 data-demo-tab="code" hidden>Code</h3>
+							<h4 data-demo-tab="code" hidden>Code</h4>
 							<micro-lighter
 								class="code-panel"
 								language="html"
@@ -279,15 +316,25 @@
 								data-label="HTML"
 							>
 								<pre
-									aria-label="Choose the enlarged image code 6"
 									tabindex="0"
-								><code><mark>&lt;img-enlarge class="responsive-thumbnail"&gt;</mark>
+									aria-label="Choose the enlarged image code 6"
+									data-language="html"
+								><code><mark>&lt;img-enlarge id=&quot;picture-source&quot; class=&quot;responsive-thumbnail&quot;&gt;</mark>
   &lt;picture&gt;
-    &lt;source media="(min-width: 40rem)"
-      <mark>srcset="./mountains.svg?picture=small 800w,
-        ./mountains-large.svg?picture=large 1200w" sizes="192px"</mark>&gt;
-    &lt;img src="./mountains.svg" width="800" height="400"
-      alt="A trail between green mountains."&gt;
+    &lt;source
+      media=&quot;(min-width: 40rem)&quot;
+      srcset=&quot;
+        ../examples/assets/mountains.svg?picture=small        800w,
+        ../examples/assets/mountains-large.svg?picture=large 1200w
+      &quot;
+      sizes=&quot;192px&quot;
+    /&gt;
+    &lt;img
+      src=&quot;../examples/assets/mountains.svg&quot;
+      width=&quot;800&quot;
+      height=&quot;400&quot;
+      alt=&quot;A trail between green mountains.&quot;
+    /&gt;
   &lt;/picture&gt;
 <mark>&lt;/img-enlarge&gt;</mark>
 
@@ -297,7 +344,7 @@
 }</mark>
 &lt;/style&gt;</code></pre>
 							</micro-lighter>
-							<h3 data-demo-tab="live" hidden>Live example</h3>
+							<h4 data-demo-tab="live" hidden>Live example</h4>
 							<div class="demo" data-demo-label="Live example">
 								<img-enlarge
 									id="picture-source"
@@ -307,13 +354,13 @@
 										<source
 											media="(min-width: 40rem)"
 											srcset="
-												./mountains.svg?picture=small        800w,
-												./mountains-large.svg?picture=large 1200w
+												../examples/assets/mountains.svg?picture=small        800w,
+												../examples/assets/mountains-large.svg?picture=large 1200w
 											"
 											sizes="192px"
 										/>
 										<img
-											src="./mountains.svg"
+											src="../examples/assets/mountains.svg"
 											width="800"
 											height="400"
 											alt="A trail between green mountains."
@@ -324,16 +371,17 @@
 						</tabbed-interface>
 					</div>
 				</section>
-				<section id="explicit-source-example">
+				<section class="demo-section" id="explicit-source-example">
 					<h3>Enlarge a specific image</h3>
 					<p>
 						Set <code>src</code> on the component when you want a
 						different enlarged image without adding a link. It takes
 						priority over the image’s link and responsive sources.
 					</p>
+
 					<div class="code-demo-pair">
 						<tabbed-interface data-demo-tabs presentation="linear">
-							<h3 data-demo-tab="code" hidden>Code</h3>
+							<h4 data-demo-tab="code" hidden>Code</h4>
 							<micro-lighter
 								class="code-panel"
 								language="html"
@@ -341,20 +389,26 @@
 								data-label="HTML"
 							>
 								<pre
-									aria-label="Choose the enlarged image code 7"
 									tabindex="0"
-								><code><mark>&lt;img-enlarge src="./mountains-large.svg"&gt;</mark>
-  &lt;img src="./mountains.svg" alt="A trail between green mountains."&gt;
+									aria-label="Choose the enlarged image code 7"
+									data-language="html"
+								><code><mark>&lt;img-enlarge id=&quot;explicit-source&quot; src=&quot;../examples/assets/mountains-large.svg&quot;&gt;</mark>
+  &lt;img
+    src=&quot;../examples/assets/mountains.svg&quot;
+    width=&quot;800&quot;
+    height=&quot;400&quot;
+    alt=&quot;A trail between green mountains.&quot;
+  /&gt;
 <mark>&lt;/img-enlarge&gt;</mark></code></pre>
 							</micro-lighter>
-							<h3 data-demo-tab="live" hidden>Live example</h3>
+							<h4 data-demo-tab="live" hidden>Live example</h4>
 							<div class="demo" data-demo-label="Live example">
 								<img-enlarge
 									id="explicit-source"
-									src="./mountains-large.svg"
+									src="../examples/assets/mountains-large.svg"
 								>
 									<img
-										src="./mountains.svg"
+										src="../examples/assets/mountains.svg"
 										width="800"
 										height="400"
 										alt="A trail between green mountains."
@@ -364,7 +418,7 @@
 						</tabbed-interface>
 					</div>
 				</section>
-				<section id="viewer-srcset-example">
+				<section class="demo-section" id="viewer-srcset-example">
 					<h3>Declare several enlargement options</h3>
 					<p>
 						Use <code>srcset</code> on the component to give the
@@ -372,9 +426,10 @@
 						keeps its separate <code>srcset</code> and
 						<code>sizes</code>.
 					</p>
+
 					<div class="code-demo-pair">
 						<tabbed-interface data-demo-tabs presentation="linear">
-							<h3 data-demo-tab="code" hidden>Code</h3>
+							<h4 data-demo-tab="code" hidden>Code</h4>
 							<micro-lighter
 								class="code-panel"
 								language="html"
@@ -382,15 +437,23 @@
 								data-label="HTML"
 							>
 								<pre
-									aria-label="Choose the enlarged image code 8"
 									tabindex="0"
-								><code><mark>&lt;img-enlarge class="responsive-thumbnail" src="./mountains-large.svg"
-  srcset="./mountains.svg?viewer=small 800w,
-    ./mountains-large.svg?viewer=large 1200w"&gt;</mark>
-  &lt;img src="./mountains.svg?thumbnail=small"
-    srcset="./mountains.svg?thumbnail=small 800w"
-    sizes="192px" width="800" height="400"
-    alt="A trail between green mountains."&gt;
+									aria-label="Choose the enlarged image code 8"
+									data-language="html"
+								><code><mark>&lt;img-enlarge
+  id=&quot;explicit-responsive-source&quot;
+  class=&quot;responsive-thumbnail&quot;
+  src=&quot;../examples/assets/mountains-large.svg&quot;
+  srcset=&quot;../examples/assets/mountains.svg?viewer=small 800w, ../examples/assets/mountains-large.svg?viewer=large 1200w&quot;
+&gt;</mark>
+  &lt;img
+    src=&quot;../examples/assets/mountains.svg?thumbnail=small&quot;
+    srcset=&quot;../examples/assets/mountains.svg?thumbnail=small 800w&quot;
+    sizes=&quot;192px&quot;
+    width=&quot;800&quot;
+    height=&quot;400&quot;
+    alt=&quot;A trail between green mountains.&quot;
+  /&gt;
 <mark>&lt;/img-enlarge&gt;</mark>
 
 &lt;style&gt;
@@ -399,18 +462,18 @@
 }</mark>
 &lt;/style&gt;</code></pre>
 							</micro-lighter>
-							<h3 data-demo-tab="live" hidden>Live example</h3>
+							<h4 data-demo-tab="live" hidden>Live example</h4>
 							<div class="demo" data-demo-label="Live example">
 								<img-enlarge
 									id="explicit-responsive-source"
 									class="responsive-thumbnail"
-									src="./mountains-large.svg"
-									srcset="./mountains.svg?viewer=small 800w, ./mountains-large.svg?viewer=large 1200w"
+									src="../examples/assets/mountains-large.svg"
+									srcset="../examples/assets/mountains.svg?viewer=small 800w, ../examples/assets/mountains-large.svg?viewer=large 1200w"
 								>
 									<img
-										src="./mountains.svg?thumbnail=small"
+										src="../examples/assets/mountains.svg?thumbnail=small"
 										srcset="
-											./mountains.svg?thumbnail=small 800w
+											../examples/assets/mountains.svg?thumbnail=small 800w
 										"
 										sizes="192px"
 										width="800"
@@ -422,13 +485,6 @@
 						</tabbed-interface>
 					</div>
 				</section>
-				<p>
-					See the
-					<a href="../README.md#behavior"
-						>README’s image-source guide</a
-					>
-					for source priorities and less common configurations.
-				</p>
 			</section>
 			<section class="demo-section" id="attributes-example">
 				<h2>Captions</h2>
@@ -440,6 +496,7 @@
 					place; an empty <code>caption=""</code> leaves the viewer
 					caption out.
 				</p>
+
 				<div class="code-demo-pair">
 					<tabbed-interface data-demo-tabs presentation="linear">
 						<h3 data-demo-tab="code" hidden>Code</h3>
@@ -450,11 +507,20 @@
 							data-label="HTML"
 						>
 							<pre
-								aria-label="Override the enlarged image caption code"
 								tabindex="0"
-							><code><mark>&lt;img-enlarge caption="An afternoon on the mountain trail."&gt;</mark>
+								aria-label="Override the enlarged image caption code"
+								data-language="html"
+							><code><mark>&lt;img-enlarge
+  id=&quot;caption-override&quot;
+  caption=&quot;An afternoon on the mountain trail.&quot;
+&gt;</mark>
   &lt;figure&gt;
-    &lt;img src="./mountains.svg" alt="A trail between green mountains."&gt;
+    &lt;img
+      src=&quot;../examples/assets/mountains.svg&quot;
+      width=&quot;800&quot;
+      height=&quot;400&quot;
+      alt=&quot;A trail between green mountains.&quot;
+    /&gt;
     &lt;figcaption&gt;A view from the trail.&lt;/figcaption&gt;
   &lt;/figure&gt;
 <mark>&lt;/img-enlarge&gt;</mark></code></pre>
@@ -467,7 +533,7 @@
 							>
 								<figure>
 									<img
-										src="./mountains.svg"
+										src="../examples/assets/mountains.svg"
 										width="800"
 										height="400"
 										alt="A trail between green mountains."
@@ -497,15 +563,16 @@
 					rewritten or translated label. Leave it out for a fixed
 					label, as in the first example.
 				</p>
-				<section id="rewrite-labels-example">
+				<section class="demo-section" id="rewrite-labels-example">
 					<h3>Rewrite a label</h3>
 					<p>
 						Set <code>open-label</code> and <code>close-label</code>
 						to use your application’s wording for the two buttons.
 					</p>
+
 					<div class="code-demo-pair">
 						<tabbed-interface data-demo-tabs presentation="linear">
-							<h3 data-demo-tab="code" hidden>Code</h3>
+							<h4 data-demo-tab="code" hidden>Code</h4>
 							<micro-lighter
 								class="code-panel"
 								language="html"
@@ -513,14 +580,23 @@
 								data-label="HTML"
 							>
 								<pre
-									aria-label="Rewrite the control labels code"
 									tabindex="0"
-								><code><mark>&lt;img-enlarge open-label="View the trail photo"
-  close-label="Back to the page"&gt;</mark>
-  &lt;img src="./mountains.svg" alt="A trail between green mountains."&gt;
+									aria-label="Rewrite the control labels code"
+									data-language="html"
+								><code><mark>&lt;img-enlarge
+  id=&quot;rewritten-labels&quot;
+  open-label=&quot;View the trail photo&quot;
+  close-label=&quot;Back to the page&quot;
+&gt;</mark>
+  &lt;img
+    src=&quot;../examples/assets/mountains.svg&quot;
+    width=&quot;800&quot;
+    height=&quot;400&quot;
+    alt=&quot;A trail between green mountains.&quot;
+  /&gt;
 <mark>&lt;/img-enlarge&gt;</mark></code></pre>
 							</micro-lighter>
-							<h3 data-demo-tab="live" hidden>Live example</h3>
+							<h4 data-demo-tab="live" hidden>Live example</h4>
 							<div class="demo" data-demo-label="Live example">
 								<img-enlarge
 									id="rewritten-labels"
@@ -528,7 +604,7 @@
 									close-label="Back to the page"
 								>
 									<img
-										src="./mountains.svg"
+										src="../examples/assets/mountains.svg"
 										width="800"
 										height="400"
 										alt="A trail between green mountains."
@@ -538,7 +614,7 @@
 						</tabbed-interface>
 					</div>
 				</section>
-				<section id="translate-labels-example">
+				<section class="demo-section" id="translate-labels-example">
 					<h3>Translate the labels</h3>
 					<p>
 						You can also translate every control and status message
@@ -551,14 +627,13 @@
 						image overrides that shared Enlarge label with
 						<code>open-label="Agrandir le paysage"</code>.
 					</p>
-					<p>
-						For a page in one language, review the
-						<a href="./labels-flat.html">single-language example</a
-						>.
-					</p>
+					<!-- Keep the link label intact in Storybook's Markdown renderer. -->
+					<!-- prettier-ignore -->
+					<p>For a page in one language, review the <a href="https://aarongustafson.github.io/img-enlarge/demo/labels-flat.html">single-language example</a>.</p>
+
 					<div class="code-demo-pair">
 						<tabbed-interface data-demo-tabs presentation="linear">
-							<h3 data-demo-tab="code" hidden>Code</h3>
+							<h4 data-demo-tab="code" hidden>Code</h4>
 							<micro-lighter
 								class="code-panel"
 								language="html"
@@ -566,93 +641,114 @@
 								data-label="HTML"
 							>
 								<pre
+									tabindex="0"
+									aria-label="Code : traduire les commandes"
 									lang="fr-CA"
 									data-language="html"
-									aria-label="Code : traduire les commandes"
-									tabindex="0"
-								><code><mark>&lt;script type="application/json" data-img-enlarge-config="french"&gt;
-{
-  "fr": {
-    "open-label": "Agrandir l’image : {name}",
-    "dialog-label": "Images agrandies",
-    "close-label": "Fermer",
-    "previous-label": "Image précédente",
-    "next-label": "Image suivante",
-    "loading-message": "Chargement de l’image",
-    "error-message": "Impossible de charger l’image.",
-    "retry-label": "Réessayer",
-    "position-message": "{current} sur {total}",
-"status-message": "{position} — {message}",
-"image-label": "image",
-"unnamed-label": "Agrandir l’image"
-  },
-  "fr-CA": { "open-label": "Agrandir la photo : {name}" }
-}
-&lt;/script&gt;</mark>
-
-  <mark>&lt;img-enlarge name="french" open-label="Agrandir le paysage"
-    caption="Un sentier entre les montagnes."&gt;</mark>
-    &lt;img src="./mountains.svg" alt="Un sentier entre deux montagnes vertes."&gt;
-  <mark>&lt;/img-enlarge&gt;</mark>
-  <mark>&lt;img-enlarge name="french" caption="Un vélo pour la promenade."&gt;</mark>
-    &lt;img src="./bicycle.svg" alt="Un vélo rouge avec un panier."&gt;
-  <mark>&lt;/img-enlarge&gt;</mark></code></pre>
+								><code>&lt;script type=&quot;application/json&quot; data-img-enlarge-config=&quot;french&quot;&gt;
+  {
+    &quot;fr&quot;: {
+      &quot;open-label&quot;: &quot;Agrandir l’image : {name}&quot;,
+      &quot;dialog-label&quot;: &quot;Images agrandies&quot;,
+      &quot;close-label&quot;: &quot;Fermer&quot;,
+      &quot;previous-label&quot;: &quot;Image précédente&quot;,
+      &quot;next-label&quot;: &quot;Image suivante&quot;,
+      &quot;loading-message&quot;: &quot;Chargement de l’image&quot;,
+      &quot;error-message&quot;: &quot;Impossible de charger l’image.&quot;,
+      &quot;retry-label&quot;: &quot;Réessayer&quot;,
+      &quot;position-message&quot;: &quot;{current} sur {total}&quot;,
+      &quot;status-message&quot;: &quot;{position} — {message}&quot;,
+      &quot;image-label&quot;: &quot;image&quot;,
+      &quot;unnamed-label&quot;: &quot;Agrandir l’image&quot;
+    },
+    &quot;fr-CA&quot;: {
+      &quot;open-label&quot;: &quot;Agrandir la photo : {name}&quot;
+    }
+  }
+&lt;/script&gt;
+<mark>&lt;img-enlarge
+  id=&quot;localized&quot;
+  name=&quot;french&quot;
+  open-label=&quot;Agrandir le paysage&quot;
+  caption=&quot;Un sentier entre les montagnes.&quot;
+&gt;</mark>
+  &lt;img
+    src=&quot;../examples/assets/mountains.svg&quot;
+    width=&quot;800&quot;
+    height=&quot;400&quot;
+    alt=&quot;Un sentier entre deux montagnes vertes.&quot;
+  /&gt;
+<mark>&lt;/img-enlarge&gt;</mark>
+<mark>&lt;img-enlarge
+  id=&quot;localized-detail&quot;
+  name=&quot;french&quot;
+  caption=&quot;Un vélo pour la promenade.&quot;
+&gt;</mark>
+  &lt;img
+    src=&quot;../examples/assets/bicycle.svg&quot;
+    width=&quot;640&quot;
+    height=&quot;360&quot;
+    alt=&quot;Un vélo rouge avec un panier.&quot;
+  /&gt;
+<mark>&lt;/img-enlarge&gt;</mark></code></pre>
 							</micro-lighter>
-							<h3 data-demo-tab="live" hidden>Live example</h3>
+							<h4 data-demo-tab="live" hidden>Live example</h4>
 							<div
-								class="demo collection-thumbnails"
+								class="demo"
 								data-demo-label="Live example"
 								lang="fr-CA"
 							>
-								<script
-									type="application/json"
-									data-img-enlarge-config="french"
-								>
-									{
-										"fr": {
-											"open-label": "Agrandir l’image : {name}",
-											"dialog-label": "Images agrandies",
-											"close-label": "Fermer",
-											"previous-label": "Image précédente",
-											"next-label": "Image suivante",
-											"loading-message": "Chargement de l’image",
-											"error-message": "Impossible de charger l’image.",
-											"retry-label": "Réessayer",
-											"position-message": "{current} sur {total}",
-											"status-message": "{position} — {message}",
-											"image-label": "image",
-											"unnamed-label": "Agrandir l’image"
-										},
-										"fr-CA": {
-											"open-label": "Agrandir la photo : {name}"
+								<div class="collection-thumbnails">
+									<script
+										type="application/json"
+										data-img-enlarge-config="french"
+									>
+										{
+											"fr": {
+												"open-label": "Agrandir l’image : {name}",
+												"dialog-label": "Images agrandies",
+												"close-label": "Fermer",
+												"previous-label": "Image précédente",
+												"next-label": "Image suivante",
+												"loading-message": "Chargement de l’image",
+												"error-message": "Impossible de charger l’image.",
+												"retry-label": "Réessayer",
+												"position-message": "{current} sur {total}",
+												"status-message": "{position} — {message}",
+												"image-label": "image",
+												"unnamed-label": "Agrandir l’image"
+											},
+											"fr-CA": {
+												"open-label": "Agrandir la photo : {name}"
+											}
 										}
-									}
-								</script>
-								<img-enlarge
-									id="localized"
-									name="french"
-									open-label="Agrandir le paysage"
-									caption="Un sentier entre les montagnes."
-								>
-									<img
-										src="./mountains.svg"
-										width="800"
-										height="400"
-										alt="Un sentier entre deux montagnes vertes."
-									/>
-								</img-enlarge>
-								<img-enlarge
-									id="localized-detail"
-									name="french"
-									caption="Un vélo pour la promenade."
-								>
-									<img
-										src="./bicycle.svg"
-										width="640"
-										height="360"
-										alt="Un vélo rouge avec un panier."
-									/>
-								</img-enlarge>
+									</script>
+									<img-enlarge
+										id="localized"
+										name="french"
+										open-label="Agrandir le paysage"
+										caption="Un sentier entre les montagnes."
+									>
+										<img
+											src="../examples/assets/mountains.svg"
+											width="800"
+											height="400"
+											alt="Un sentier entre deux montagnes vertes."
+										/>
+									</img-enlarge>
+									<img-enlarge
+										id="localized-detail"
+										name="french"
+										caption="Un vélo pour la promenade."
+									>
+										<img
+											src="../examples/assets/bicycle.svg"
+											width="640"
+											height="360"
+											alt="Un vélo rouge avec un panier."
+										/>
+									</img-enlarge>
+								</div>
 							</div>
 						</tabbed-interface>
 					</div>
@@ -663,9 +759,10 @@
 				<p>
 					A gallery lets you browse several images in one viewer. Use
 					one wrapper for a set of images, or connect separate
-					wrappers with a shared <code>name</code>.
+					wrappers with a shared
+					<code>name</code>.
 				</p>
-				<section id="unnamed-gallery-example">
+				<section class="demo-section" id="unnamed-gallery-example">
 					<h3>Simple gallery</h3>
 					<p>
 						Put several images inside one
@@ -678,9 +775,10 @@
 						browse. Open either photo to start there; use Close or
 						<kbd>Escape</kbd> to return to its Enlarge button.
 					</p>
+
 					<div class="code-demo-pair">
 						<tabbed-interface data-demo-tabs presentation="linear">
-							<h3 data-demo-tab="code" hidden>Code</h3>
+							<h4 data-demo-tab="code" hidden>Code</h4>
 							<micro-lighter
 								class="code-panel"
 								language="html"
@@ -688,33 +786,45 @@
 								data-label="HTML"
 							>
 								<pre
-									aria-label="Photos from an afternoon ride code"
 									tabindex="0"
-								><code><mark>&lt;img-enlarge force open-label="Enlarge ride photo: {name}"&gt;</mark>
+									aria-label="Photos from an afternoon ride code"
+									data-language="html"
+								><code><mark>&lt;img-enlarge force=&quot;&quot; open-label=&quot;Enlarge ride photo: {name}&quot;&gt;</mark>
   &lt;figure&gt;
-    &lt;img src="./bicycle.svg" width="192" height="108"
-      alt="A red bicycle with a basket beside a pale stone path."&gt;
+    &lt;img
+      src=&quot;../examples/assets/bicycle.svg&quot;
+      width=&quot;192&quot;
+      height=&quot;108&quot;
+      alt=&quot;A red bicycle with a basket beside a pale stone path.&quot;
+    /&gt;
     &lt;figcaption&gt;The bicycle, ready for the ride.&lt;/figcaption&gt;
   &lt;/figure&gt;
   &lt;figure&gt;
     &lt;picture&gt;
-      &lt;source media="(min-width: 40rem)" srcset="./mountains-large.svg"&gt;
-      &lt;img src="./mountains.svg" width="192" height="96"
-        alt="A trail between two green mountains beneath a golden sun."&gt;
+      &lt;source
+        media=&quot;(min-width: 40rem)&quot;
+        srcset=&quot;../examples/assets/mountains-large.svg&quot;
+      /&gt;
+      &lt;img
+        src=&quot;../examples/assets/mountains.svg&quot;
+        width=&quot;192&quot;
+        height=&quot;96&quot;
+        alt=&quot;A trail between two green mountains beneath a golden sun.&quot;
+      /&gt;
     &lt;/picture&gt;
     &lt;figcaption&gt;The trail at the end of the afternoon.&lt;/figcaption&gt;
   &lt;/figure&gt;
 <mark>&lt;/img-enlarge&gt;</mark></code></pre>
 							</micro-lighter>
-							<h3 data-demo-tab="live" hidden>Live example</h3>
+							<h4 data-demo-tab="live" hidden>Live example</h4>
 							<div class="demo" data-demo-label="Live example">
 								<img-enlarge
-									force
+									force=""
 									open-label="Enlarge ride photo: {name}"
 								>
 									<figure>
 										<img
-											src="./bicycle.svg"
+											src="../examples/assets/bicycle.svg"
 											width="192"
 											height="108"
 											alt="A red bicycle with a basket beside a pale stone path."
@@ -727,10 +837,12 @@
 										<picture>
 											<source
 												media="(min-width: 40rem)"
-												srcset="./mountains-large.svg"
+												srcset="
+													../examples/assets/mountains-large.svg
+												"
 											/>
 											<img
-												src="./mountains.svg"
+												src="../examples/assets/mountains.svg"
 												width="192"
 												height="96"
 												alt="A trail between two green mountains beneath a golden sun."
@@ -746,7 +858,7 @@
 						</tabbed-interface>
 					</div>
 				</section>
-				<section id="product-example">
+				<section class="demo-section" id="product-example">
 					<h3>Named gallery</h3>
 					<p>
 						Give separate <code>&lt;img-enlarge&gt;</code> elements
@@ -757,9 +869,10 @@
 						no Enlarge button. A wrapper without a
 						<code>name</code> stays in its own gallery.
 					</p>
+
 					<div class="code-demo-pair">
 						<tabbed-interface data-demo-tabs presentation="linear">
-							<h3 data-demo-tab="code" hidden>Code</h3>
+							<h4 data-demo-tab="code" hidden>Code</h4>
 							<micro-lighter
 								class="code-panel"
 								language="html"
@@ -767,33 +880,54 @@
 								data-label="HTML"
 							>
 								<pre
-									aria-label="A product image gallery code 10"
 									tabindex="0"
-								><code>&lt;div class="product-gallery"&gt;
-  <mark>&lt;img-enlarge name="city-bike"
-    caption="The city bicycle, ready for an afternoon ride."
-    open-label="Enlarge the city bicycle"&gt;</mark>
-    &lt;a href="./bicycle.svg"&gt;
-      &lt;img src="./bicycle.svg" alt="A red city bicycle with a basket."&gt;
-    &lt;/a&gt;
+									aria-label="A product image gallery code 10"
+									data-language="html"
+								><code>&lt;div class=&quot;product-gallery&quot;&gt;
+  <mark>&lt;img-enlarge
+    id=&quot;product-main&quot;
+    class=&quot;product-primary&quot;
+    name=&quot;city-bike&quot;
+    caption=&quot;The city bicycle, ready for an afternoon ride.&quot;
+    open-label=&quot;Enlarge the city bicycle&quot;
+  &gt;</mark>
+    &lt;a href=&quot;../examples/assets/bicycle.svg&quot;
+      &gt;&lt;img
+        src=&quot;../examples/assets/bicycle.svg&quot;
+        width=&quot;640&quot;
+        height=&quot;360&quot;
+        alt=&quot;A red city bicycle with a basket.&quot;
+    /&gt;&lt;/a&gt;
   <mark>&lt;/img-enlarge&gt;</mark>
-  <mark>&lt;img-enlarge name="city-bike"
-    caption="The front basket has room for a small bag."
-    open-label="Enlarge the front basket"&gt;</mark>
-    &lt;a href="./bicycle-basket.svg"&gt;
-      &lt;img src="./bicycle-basket.svg" alt="A woven basket above the front wheel."&gt;
-    &lt;/a&gt;
+  <mark>&lt;img-enlarge
+    name=&quot;city-bike&quot;
+    caption=&quot;The front basket has room for a small bag.&quot;
+    open-label=&quot;Enlarge the front basket&quot;
+  &gt;</mark>
+    &lt;a href=&quot;../examples/assets/bicycle-basket.svg&quot;
+      &gt;&lt;img
+        src=&quot;../examples/assets/bicycle-basket.svg&quot;
+        width=&quot;360&quot;
+        height=&quot;360&quot;
+        alt=&quot;A woven basket above the front wheel.&quot;
+    /&gt;&lt;/a&gt;
   <mark>&lt;/img-enlarge&gt;</mark>
-  <mark>&lt;img-enlarge name="city-bike"
-    caption="The rear wheel and red frame."
-    open-label="Enlarge the rear wheel"&gt;</mark>
-    &lt;a href="./bicycle-wheel.svg"&gt;
-      &lt;img src="./bicycle-wheel.svg" alt="The bicycle’s rear wheel and frame."&gt;
-    &lt;/a&gt;
+  <mark>&lt;img-enlarge
+    name=&quot;city-bike&quot;
+    caption=&quot;The rear wheel and red frame.&quot;
+    open-label=&quot;Enlarge the rear wheel&quot;
+  &gt;</mark>
+    &lt;a href=&quot;../examples/assets/bicycle-wheel.svg&quot;
+      &gt;&lt;img
+        src=&quot;../examples/assets/bicycle-wheel.svg&quot;
+        width=&quot;360&quot;
+        height=&quot;360&quot;
+        alt=&quot;The bicycle’s rear wheel and frame.&quot;
+    /&gt;&lt;/a&gt;
   <mark>&lt;/img-enlarge&gt;</mark>
 &lt;/div&gt;</code></pre>
 							</micro-lighter>
-							<h3 data-demo-tab="live" hidden>Live example</h3>
+							<h4 data-demo-tab="live" hidden>Live example</h4>
 							<div class="demo" data-demo-label="Live example">
 								<article class="product-card">
 									<h4>Everyday city bicycle</h4>
@@ -809,9 +943,10 @@
 											caption="The city bicycle, ready for an afternoon ride."
 											open-label="Enlarge the city bicycle"
 										>
-											<a href="./bicycle.svg"
+											<a
+												href="../examples/assets/bicycle.svg"
 												><img
-													src="./bicycle.svg"
+													src="../examples/assets/bicycle.svg"
 													width="640"
 													height="360"
 													alt="A red city bicycle with a basket."
@@ -822,9 +957,10 @@
 											caption="The front basket has room for a small bag."
 											open-label="Enlarge the front basket"
 										>
-											<a href="./bicycle-basket.svg"
+											<a
+												href="../examples/assets/bicycle-basket.svg"
 												><img
-													src="./bicycle-basket.svg"
+													src="../examples/assets/bicycle-basket.svg"
 													width="360"
 													height="360"
 													alt="A woven basket above the front wheel."
@@ -835,9 +971,10 @@
 											caption="The rear wheel and red frame."
 											open-label="Enlarge the rear wheel"
 										>
-											<a href="./bicycle-wheel.svg"
+											<a
+												href="../examples/assets/bicycle-wheel.svg"
 												><img
-													src="./bicycle-wheel.svg"
+													src="../examples/assets/bicycle-wheel.svg"
 													width="360"
 													height="360"
 													alt="The bicycle’s rear wheel and frame."
@@ -849,7 +986,7 @@
 						</tabbed-interface>
 					</div>
 				</section>
-				<section id="javascript-controls-example">
+				<section class="demo-section" id="javascript-controls-example">
 					<h3>HTML navigation buttons</h3>
 					<p>
 						Set <code>controls="buttons"</code> to use HTML
@@ -857,9 +994,10 @@
 						component uses native CSS scroll buttons where supported
 						and HTML buttons elsewhere.
 					</p>
+
 					<div class="code-demo-pair">
 						<tabbed-interface data-demo-tabs presentation="linear">
-							<h3 data-demo-tab="code" hidden>Code</h3>
+							<h4 data-demo-tab="code" hidden>Code</h4>
 							<micro-lighter
 								class="code-panel"
 								language="html"
@@ -867,40 +1005,53 @@
 								data-label="HTML"
 							>
 								<pre
-									aria-label="Use HTML navigation buttons code 11"
 									tabindex="0"
-								><code><mark>&lt;img-enlarge name="details" controls="buttons"&gt;</mark>
-  &lt;img src="./bicycle.svg" alt="A red bicycle with a basket."&gt;
+									aria-label="Use HTML navigation buttons code 11"
+									data-language="html"
+								><code><mark>&lt;img-enlarge id=&quot;grouped&quot; name=&quot;details&quot; controls=&quot;buttons&quot;&gt;</mark>
+  &lt;img
+    src=&quot;../examples/assets/bicycle.svg&quot;
+    width=&quot;640&quot;
+    height=&quot;360&quot;
+    alt=&quot;A red bicycle with a basket.&quot;
+  /&gt;
 <mark>&lt;/img-enlarge&gt;</mark>
-<mark>&lt;img-enlarge name="details" controls="buttons"&gt;</mark>
-  &lt;img src="./bicycle-basket.svg" alt="A woven basket above the front wheel."&gt;
+<mark>&lt;img-enlarge name=&quot;details&quot; controls=&quot;buttons&quot;&gt;</mark>
+  &lt;img
+    src=&quot;../examples/assets/bicycle-basket.svg&quot;
+    width=&quot;360&quot;
+    height=&quot;360&quot;
+    alt=&quot;A woven basket above the front wheel.&quot;
+  /&gt;
 <mark>&lt;/img-enlarge&gt;</mark></code></pre>
 							</micro-lighter>
-							<h3 data-demo-tab="live" hidden>Live example</h3>
-							<div
-								class="demo collection-thumbnails"
-								data-demo-label="Live example"
-							>
-								<img-enlarge
-									id="grouped"
-									name="details"
-									controls="buttons"
-								>
-									<img
-										src="./bicycle.svg"
-										width="640"
-										height="360"
-										alt="A red bicycle with a basket."
-									/>
-								</img-enlarge>
-								<img-enlarge name="details" controls="buttons">
-									<img
-										src="./bicycle-basket.svg"
-										width="360"
-										height="360"
-										alt="A woven basket above the front wheel."
-									/>
-								</img-enlarge>
+							<h4 data-demo-tab="live" hidden>Live example</h4>
+							<div class="demo" data-demo-label="Live example">
+								<div class="collection-thumbnails">
+									<img-enlarge
+										id="grouped"
+										name="details"
+										controls="buttons"
+									>
+										<img
+											src="../examples/assets/bicycle.svg"
+											width="640"
+											height="360"
+											alt="A red bicycle with a basket."
+										/>
+									</img-enlarge>
+									<img-enlarge
+										name="details"
+										controls="buttons"
+									>
+										<img
+											src="../examples/assets/bicycle-basket.svg"
+											width="360"
+											height="360"
+											alt="A woven basket above the front wheel."
+										/>
+									</img-enlarge>
+								</div>
 							</div>
 						</tabbed-interface>
 					</div>
@@ -914,16 +1065,17 @@
 					<a href="../README.md#styling">README</a> lists the styling
 					hooks.
 				</p>
-				<section id="styling-example">
+				<section class="demo-section" id="styling-example">
 					<h3>Basic styling</h3>
 					<p>
 						Use a <code>class</code> on the component to style one
 						viewer. Here, the caption sits beside the image on wide
 						screens and below it on narrow screens.
 					</p>
+
 					<div class="code-demo-pair">
 						<tabbed-interface data-demo-tabs presentation="linear">
-							<h3 data-demo-tab="code" hidden>Code</h3>
+							<h4 data-demo-tab="code" hidden>Code</h4>
 							<micro-lighter
 								class="code-panel"
 								language="html"
@@ -931,11 +1083,21 @@
 								data-label="HTML"
 							>
 								<pre
-									aria-label="Put the caption beside the image code 9"
 									tabindex="0"
-								><code><mark>&lt;img-enlarge class="editorial" force
-  caption="An afternoon on the mountain trail."&gt;</mark>
-  &lt;img src="./mountains.svg" alt="A trail through green mountains."&gt;
+									aria-label="Put the caption beside the image code 9"
+									data-language="html"
+								><code><mark>&lt;img-enlarge
+  id=&quot;styled&quot;
+  class=&quot;editorial&quot;
+  force=&quot;&quot;
+  caption=&quot;An afternoon on the mountain trail.&quot;
+&gt;</mark>
+  &lt;img
+    src=&quot;../examples/assets/mountains.svg&quot;
+    width=&quot;800&quot;
+    height=&quot;400&quot;
+    alt=&quot;A trail through green mountains.&quot;
+  /&gt;
 <mark>&lt;/img-enlarge&gt;</mark>
 
 &lt;style&gt;
@@ -951,21 +1113,25 @@
   text-align: start;
 }
 @media (max-width: 40rem) {
-  .editorial { --img-enlarge-dialog-padding: 3.5rem; }
-  .editorial .img-enlarge-slide { grid-template-columns: minmax(0, 1fr); }
+  .editorial {
+    --img-enlarge-dialog-padding: 3.5rem;
+  }
+  .editorial .img-enlarge-slide {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }</mark>
 &lt;/style&gt;</code></pre>
 							</micro-lighter>
-							<h3 data-demo-tab="live" hidden>Live example</h3>
+							<h4 data-demo-tab="live" hidden>Live example</h4>
 							<div class="demo" data-demo-label="Live example">
 								<img-enlarge
 									id="styled"
 									class="editorial"
-									force
+									force=""
 									caption="An afternoon on the mountain trail."
 								>
 									<img
-										src="./mountains.svg"
+										src="../examples/assets/mountains.svg"
 										width="800"
 										height="400"
 										alt="A trail through green mountains."
@@ -975,8 +1141,7 @@
 						</tabbed-interface>
 					</div>
 				</section>
-
-				<section id="gallery-styling-example">
+				<section class="demo-section" id="gallery-styling-example">
 					<h3>Gallery styling</h3>
 					<p>
 						This gallery fades the overlay in and out and animates
@@ -985,9 +1150,10 @@
 						indicators. Motion is disabled when you prefer reduced
 						motion.
 					</p>
+
 					<div class="code-demo-pair">
 						<tabbed-interface data-demo-tabs presentation="linear">
-							<h3 data-demo-tab="code" hidden>Code</h3>
+							<h4 data-demo-tab="code" hidden>Code</h4>
 							<micro-lighter
 								class="code-panel"
 								language="html"
@@ -995,15 +1161,30 @@
 								data-label="HTML"
 							>
 								<pre
-									aria-label="Gallery styling code"
 									tabindex="0"
-								><code><mark>&lt;img-enlarge class="animated-gallery gallery-thumbnails" force&gt;</mark>
+									aria-label="Gallery styling code"
+									data-language="html"
+								><code><mark>&lt;img-enlarge
+  id=&quot;styled-gallery&quot;
+  class=&quot;animated-gallery gallery-thumbnails&quot;
+  force=&quot;&quot;
+&gt;</mark>
   &lt;figure&gt;
-    &lt;img src="./bicycle.svg" alt="A red bicycle with a basket."&gt;
+    &lt;img
+      src=&quot;../examples/assets/bicycle.svg&quot;
+      width=&quot;640&quot;
+      height=&quot;360&quot;
+      alt=&quot;A red bicycle with a basket.&quot;
+    /&gt;
     &lt;figcaption&gt;The bicycle, ready for a ride.&lt;/figcaption&gt;
   &lt;/figure&gt;
   &lt;figure&gt;
-    &lt;img src="./bicycle-basket.svg" alt="A woven basket above the front wheel."&gt;
+    &lt;img
+      src=&quot;../examples/assets/bicycle-basket.svg&quot;
+      width=&quot;360&quot;
+      height=&quot;360&quot;
+      alt=&quot;A woven basket above the front wheel.&quot;
+    /&gt;
     &lt;figcaption&gt;The basket has room for a small bag.&lt;/figcaption&gt;
   &lt;/figure&gt;
 <mark>&lt;/img-enlarge&gt;</mark>
@@ -1018,8 +1199,11 @@
   border: 0;
   opacity: 0;
   transform: translateY(0.75rem);
-  transition: opacity 220ms ease, transform 220ms ease,
-    display 220ms allow-discrete, overlay 220ms allow-discrete;
+  transition:
+    opacity 220ms ease,
+    transform 220ms ease,
+    display 220ms allow-discrete,
+    overlay 220ms allow-discrete;
 }
 .animated-gallery .img-enlarge-dialog[open] {
   opacity: 1;
@@ -1027,7 +1211,9 @@
 }
 .animated-gallery .img-enlarge-dialog::backdrop {
   opacity: 0;
-  transition: opacity 220ms ease, display 220ms allow-discrete,
+  transition:
+    opacity 220ms ease,
+    display 220ms allow-discrete,
     overlay 220ms allow-discrete;
 }
 .animated-gallery .img-enlarge-dialog[open]::backdrop {
@@ -1077,8 +1263,12 @@
   animation: gallery-image-in 220ms ease both;
 }
 @keyframes gallery-image-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .animated-gallery .img-enlarge-dialog,
@@ -1088,22 +1278,24 @@
   .animated-gallery .img-enlarge-track {
     scroll-behavior: auto;
   }
-  .animated-gallery .img-enlarge-slide[aria-hidden='false'] .img-enlarge-image {
+  .animated-gallery
+    .img-enlarge-slide[aria-hidden='false']
+    .img-enlarge-image {
     animation: none;
   }
 }</mark>
 &lt;/style&gt;</code></pre>
 							</micro-lighter>
-							<h3 data-demo-tab="live" hidden>Live example</h3>
+							<h4 data-demo-tab="live" hidden>Live example</h4>
 							<div class="demo" data-demo-label="Live example">
 								<img-enlarge
 									id="styled-gallery"
 									class="animated-gallery gallery-thumbnails"
-									force
+									force=""
 								>
 									<figure>
 										<img
-											src="./bicycle.svg"
+											src="../examples/assets/bicycle.svg"
 											width="640"
 											height="360"
 											alt="A red bicycle with a basket."
@@ -1114,7 +1306,7 @@
 									</figure>
 									<figure>
 										<img
-											src="./bicycle-basket.svg"
+											src="../examples/assets/bicycle-basket.svg"
 											width="360"
 											height="360"
 											alt="A woven basket above the front wheel."
@@ -1128,16 +1320,17 @@
 						</tabbed-interface>
 					</div>
 				</section>
-				<section id="hide-disabled-example">
+				<section class="demo-section" id="hide-disabled-example">
 					<h3>Hide disabled navigation arrows</h3>
 					<p>
 						Set <code>--disabled-button-visibility: hidden</code> to
 						hide the unavailable arrow at either end of the
 						collection.
 					</p>
+
 					<div class="code-demo-pair">
 						<tabbed-interface data-demo-tabs presentation="linear">
-							<h3 data-demo-tab="code" hidden>Code</h3>
+							<h4 data-demo-tab="code" hidden>Code</h4>
 							<micro-lighter
 								class="code-panel"
 								language="html"
@@ -1145,13 +1338,28 @@
 								data-label="HTML"
 							>
 								<pre
-									aria-label="Hide disabled navigation arrows code 12"
 									tabindex="0"
-								><code><mark>&lt;img-enlarge class="hide-disabled" name="quiet-arrows"&gt;</mark>
-  &lt;img src="./mountains.svg" alt="A trail between green mountains."&gt;
+									aria-label="Hide disabled navigation arrows code 12"
+									data-language="html"
+								><code><mark>&lt;img-enlarge
+  id=&quot;hide-disabled-first&quot;
+  class=&quot;hide-disabled&quot;
+  name=&quot;quiet-arrows&quot;
+&gt;</mark>
+  &lt;img
+    src=&quot;../examples/assets/mountains.svg&quot;
+    width=&quot;800&quot;
+    height=&quot;400&quot;
+    alt=&quot;A trail between green mountains.&quot;
+  /&gt;
 <mark>&lt;/img-enlarge&gt;</mark>
-<mark>&lt;img-enlarge class="hide-disabled" name="quiet-arrows"&gt;</mark>
-  &lt;img src="./bicycle.svg" alt="A red bicycle with a basket."&gt;
+<mark>&lt;img-enlarge class=&quot;hide-disabled&quot; name=&quot;quiet-arrows&quot;&gt;</mark>
+  &lt;img
+    src=&quot;../examples/assets/bicycle.svg&quot;
+    width=&quot;640&quot;
+    height=&quot;360&quot;
+    alt=&quot;A red bicycle with a basket.&quot;
+  /&gt;
 <mark>&lt;/img-enlarge&gt;</mark>
 
 &lt;style&gt;
@@ -1160,34 +1368,33 @@
 }</mark>
 &lt;/style&gt;</code></pre>
 							</micro-lighter>
-							<h3 data-demo-tab="live" hidden>Live example</h3>
-							<div
-								class="demo collection-thumbnails"
-								data-demo-label="Live example"
-							>
-								<img-enlarge
-									id="hide-disabled-first"
-									class="hide-disabled"
-									name="quiet-arrows"
-								>
-									<img
-										src="./mountains.svg"
-										width="800"
-										height="400"
-										alt="A trail between green mountains."
-									/>
-								</img-enlarge>
-								<img-enlarge
-									class="hide-disabled"
-									name="quiet-arrows"
-								>
-									<img
-										src="./bicycle.svg"
-										width="640"
-										height="360"
-										alt="A red bicycle with a basket."
-									/>
-								</img-enlarge>
+							<h4 data-demo-tab="live" hidden>Live example</h4>
+							<div class="demo" data-demo-label="Live example">
+								<div class="collection-thumbnails">
+									<img-enlarge
+										id="hide-disabled-first"
+										class="hide-disabled"
+										name="quiet-arrows"
+									>
+										<img
+											src="../examples/assets/mountains.svg"
+											width="800"
+											height="400"
+											alt="A trail between green mountains."
+										/>
+									</img-enlarge>
+									<img-enlarge
+										class="hide-disabled"
+										name="quiet-arrows"
+									>
+										<img
+											src="../examples/assets/bicycle.svg"
+											width="640"
+											height="360"
+											alt="A red bicycle with a basket."
+										/>
+									</img-enlarge>
+								</div>
 							</div>
 						</tabbed-interface>
 					</div>
@@ -1204,7 +1411,9 @@
 				>.
 			</p>
 		</footer>
+
 		<script type="module" src="../define.js"></script>
+
 		<script type="module" src="./code-examples.js"></script>
 	</body>
 </html>

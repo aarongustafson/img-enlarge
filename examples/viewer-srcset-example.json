@@ -1,0 +1,19 @@
+{
+	"id": "viewer-srcset-example",
+	"title": "Declare several enlargement options",
+	"description": "viewer-srcset-example/description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Choose the enlarged image code 8",
+		"live": "Live example"
+	},
+	"live": {
+		"html": "viewer-srcset-example/live.html",
+		"styles": ["viewer-srcset-example/styles.css"]
+	},
+	"sources": [
+		{ "file": "viewer-srcset-example/live.html", "language": "html" },
+		{ "file": "viewer-srcset-example/styles.css", "language": "css" }
+	]
+}

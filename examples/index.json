@@ -1,0 +1,119 @@
+{
+	"schemaVersion": 1,
+	"repository": "aarongustafson/img-enlarge",
+	"component": {
+		"package": "@aarongustafson/img-enlarge",
+		"tagName": "img-enlarge",
+		"registrationExport": "./define.js"
+	},
+	"publicFiles": [
+		"index.js",
+		"define.js",
+		"img-enlarge.js",
+		"img-enlarge-styles.js",
+		"custom-elements.json"
+	],
+	"styles": ["styles.css"],
+	"assets": [
+		{
+			"file": "media/mountains.svg",
+			"output": "examples/assets/mountains.svg"
+		},
+		{
+			"file": "media/mountains-large.svg",
+			"output": "examples/assets/mountains-large.svg"
+		},
+		{
+			"file": "media/bicycle.svg",
+			"output": "examples/assets/bicycle.svg"
+		},
+		{
+			"file": "media/bicycle-basket.svg",
+			"output": "examples/assets/bicycle-basket.svg"
+		},
+		{
+			"file": "media/bicycle-wheel.svg",
+			"output": "examples/assets/bicycle-wheel.svg"
+		}
+	],
+	"pages": [
+		{
+			"output": "demo/index.html",
+			"title": "<img-enlarge> demo",
+			"eyebrow": "Web component / Examples",
+			"introduction": "index-introduction.html",
+			"registration": "index/registration.html",
+			"sections": [
+				{ "example": "basic-example.json" },
+				{ "example": "force-example.json" },
+				{
+					"id": "responsive-sources-example",
+					"title": "Alternate enlarged versions",
+					"description": "responsive-sources-example.html",
+					"examples": [
+						"linked-image-example.json",
+						"responsive-image-example.json",
+						"picture-example.json",
+						"explicit-source-example.json",
+						"viewer-srcset-example.json"
+					]
+				},
+				{ "example": "attributes-example.json" },
+				{
+					"id": "localization-example",
+					"title": "Rewrite or translate the labels",
+					"description": "localization-example.html",
+					"examples": [
+						"rewrite-labels-example.json",
+						"translate-labels-example.json"
+					]
+				},
+				{
+					"id": "gallery-examples",
+					"title": "Galleries",
+					"description": "gallery-examples.html",
+					"examples": [
+						"unnamed-gallery-example.json",
+						"product-example.json",
+						"javascript-controls-example.json"
+					]
+				},
+				{
+					"id": "styling-examples",
+					"title": "Styling",
+					"description": "styling-examples.html",
+					"examples": [
+						"styling-example.json",
+						"gallery-styling-example.json",
+						"hide-disabled-example.json"
+					]
+				}
+			]
+		},
+		{
+			"output": "demo/esm.html",
+			"title": "img-enlarge via esm.sh",
+			"eyebrow": "Web component / esm",
+			"introduction": "esm-introduction.html",
+			"registration": "esm/registration.html",
+			"sections": [{ "example": "manual-registration.json" }]
+		},
+		{
+			"output": "demo/unpkg.html",
+			"title": "<img-enlarge> via unpkg",
+			"eyebrow": "Web component / unpkg",
+			"introduction": "unpkg-introduction.html",
+			"registration": "unpkg/registration.html",
+			"sections": [{ "example": "automatic-registration.json" }]
+		},
+		{
+			"output": "demo/labels-flat.html",
+			"title": "<img-enlarge> — une seule langue",
+			"eyebrow": "Composant web / Français",
+			"introduction": "labels-flat-introduction.html",
+			"registration": "index/registration.html",
+			"sections": [{ "example": "shared-labels-example.json" }],
+			"shell": "page-fr.html"
+		}
+	]
+}

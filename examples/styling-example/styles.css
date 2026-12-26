@@ -1,0 +1,19 @@
+.editorial {
+	--img-enlarge-dialog-padding: 4rem;
+	--img-enlarge-caption-gap: 1.5rem;
+}
+.editorial .img-enlarge-slide {
+	display: grid;
+	grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+	gap: 1.5rem;
+	align-items: center;
+	text-align: start;
+}
+@media (max-width: 40rem) {
+	.editorial {
+		--img-enlarge-dialog-padding: 3.5rem;
+	}
+	.editorial .img-enlarge-slide {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}

@@ -4,6 +4,7 @@ import {
 	mkdir,
 	writeFile,
 	copyFile,
+	cp,
 	symlink,
 	readdir,
 	rm,
@@ -103,13 +104,18 @@ it('identifies lang as a native string attribute in the manifest', async () => {
 it('retains the versioned demo updater and release staging/push hooks without running a release', async () => {
 	const pkg = JSON.parse(await readFile('package.json', 'utf8'));
 	expect(pkg.scripts.version).toBe(
-		'node scripts/update-demo-versions.js && git add demo/esm.html',
+		'node scripts/update-demo-versions.js && npm run examples:build -- --stage && git add examples/esm/registration.html',
 	);
 	expect(pkg.scripts.postversion).toBe('git push --follow-tags');
 	fixture = resolve(`.test-version-${randomUUID()}`);
 	await mkdir(fixture);
 	await mkdir(join(fixture, 'scripts'));
 	await mkdir(join(fixture, 'demo'));
+	await cp('examples', join(fixture, 'examples'), { recursive: true });
+	await symlink(resolve('node_modules'), join(fixture, 'node_modules'));
+	const index = JSON.parse(await readFile('examples/index.json', 'utf8'));
+	for (const file of index.publicFiles)
+		await copyFile(file, join(fixture, file));
 	await writeFile(
 		join(fixture, 'package.json'),
 		JSON.stringify({ name: pkg.name, version: '9.8.7' }),
@@ -118,7 +124,10 @@ it('retains the versioned demo updater and release staging/push hooks without ru
 		'scripts/update-demo-versions.js',
 		join(fixture, 'scripts/update-demo-versions.mjs'),
 	);
-	await copyFile('demo/esm.html', join(fixture, 'demo/esm.html'));
+	await copyFile(
+		'scripts/build-examples.js',
+		join(fixture, 'scripts/build-examples.mjs'),
+	);
 	execFileSync(process.execPath, [
 		join(fixture, 'scripts/update-demo-versions.mjs'),
 	]);
@@ -130,17 +139,26 @@ it('retains the versioned demo updater and release staging/push hooks without ru
 		execFileSync(process.execPath, [
 			join(fixture, 'scripts/update-demo-versions.mjs'),
 		]);
+		const registration = await readFile(
+			join(fixture, 'examples/esm/registration.html'),
+			'utf8',
+		);
+		expect(registration.split(`${pkg.name}@${version}/`)).toHaveLength(2);
+		execFileSync(process.execPath, [
+			join(fixture, 'scripts/build-examples.mjs'),
+		]);
 		const demo = await readFile(join(fixture, 'demo/esm.html'), 'utf8');
 		expect(demo.split(`${pkg.name}@${version}/`)).toHaveLength(3);
+		const catalog = JSON.parse(
+			await readFile(join(fixture, 'examples/catalog.json'), 'utf8'),
+		);
+		expect(catalog.component.version).toBe(version);
 	}
 });
 
 it('builds a self-contained Pages artifact without uploading development files', async () => {
 	const workflow = await readFile('.github/workflows/pages.yml', 'utf8');
-	const build = workflow.match(
-		/- name: Build Pages\s+run: \|\n([\s\S]+?)\n\s+- name: Setup Pages/,
-	)?.[1];
-	expect(build).toBeTruthy();
+	expect(workflow).toContain('run: npm run pages:build');
 	fixture = resolve(`.test-pages-${randomUUID()}`);
 	await mkdir(fixture);
 	await mkdir(join(fixture, 'demo'));
@@ -152,25 +170,28 @@ it('builds a self-contained Pages artifact without uploading development files',
 		'define.js',
 		'index.js',
 		'package.json',
+		'custom-elements.json',
 	]) {
 		await copyFile(file, join(fixture, file));
 	}
-	for (const file of ['index.html', 'esm.html', 'unpkg.html'])
-		await copyFile(`demo/${file}`, join(fixture, 'demo', file));
+	for (const folder of ['demo', 'examples', 'scripts'])
+		await cp(folder, join(fixture, folder), { recursive: true });
 	await symlink(resolve('node_modules'), join(fixture, 'node_modules'));
 	await writeFile(
 		join(fixture, 'development-only.txt'),
 		'Not for deployment',
 	);
-	execFileSync('bash', ['-e', '-c', build], {
+	execFileSync('npm', ['run', 'pages:build'], {
 		cwd: fixture,
 		encoding: 'utf8',
 	});
 	expect((await readdir(join(fixture, '_site'))).sort()).toEqual([
 		'LICENSE',
 		'README.md',
+		'custom-elements.json',
 		'define.js',
 		'demo',
+		'examples',
 		'img-enlarge-styles.js',
 		'img-enlarge.js',
 		'index.html',
