@@ -61,13 +61,18 @@ it('keeps manifest configuration and published entry points aligned', async () =
 			.sort(),
 	).toEqual(['close', 'next', 'open', 'previous', 'refresh']);
 	const pkg = JSON.parse(await readFile('package.json', 'utf8'));
-	const packed = JSON.parse(
+	const packResult = JSON.parse(
 		execFileSync(
 			'npm',
 			['pack', '--dry-run', '--json', '--ignore-scripts'],
 			{ encoding: 'utf8' },
 		),
-	)[0];
+	);
+	const packages = Array.isArray(packResult)
+		? packResult
+		: Object.values(packResult);
+	expect(packages).toHaveLength(1);
+	const [packed] = packages;
 	const files = packed.files.map(({ path }) => path);
 	for (const file of [
 		'img-enlarge-styles.js',
