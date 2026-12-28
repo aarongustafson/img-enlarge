@@ -423,6 +423,9 @@ doesn’t establish assistive-technology compatibility; test your supported comb
 
 ## Development
 
+Follow [the development setup](CONTRIBUTING.md#development-setup) for the
+required Node.js/npm versions and a clean dependency install.
+
 Edit the examples in [`examples/`](examples/README.md), then run
 `npm run examples:build` to regenerate the four demo pages and the published
 `examples/catalog.json`. The catalog includes the 16 inline examples for
@@ -444,7 +447,6 @@ Failed tests retain traces in `test-results/`, uploaded as
 network data, so review their contents before sharing.
 
 ```sh
-npm ci
 npm run test:run
 npm run test:types
 npm run test:browser
