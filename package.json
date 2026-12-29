@@ -58,7 +58,7 @@
 	"engines": {
 		"node": ">=22.0.0"
 	},
-	"packageManager": "npm@11.15.0",
+	"packageManager": "npm@12.2.3",
 	"scripts": {
 		"test": "vitest",
 		"test:ui": "vitest --ui",
@@ -91,10 +91,12 @@
 		"eslint-config-prettier": "^10.1.8",
 		"happy-dom": "^21.0.4",
 		"marked": "18.1.0",
+		"microlighter": "2.2.0",
 		"prettier": "^3.9.9",
 		"typescript": "^7.0.2",
+		"unbash": "^6.0.6",
 		"vitest": "^5.0.5",
-		"microlighter": "2.2.0"
+		"yaml": "^2.9.1"
 	},
 	"publishConfig": {
 		"access": "public"
@@ -102,5 +104,9 @@
 	"funding": {
 		"type": "github",
 		"url": "https://github.com/sponsors/aarongustafson"
+	},
+	"allowScripts": {
+		"fsevents": false,
+		"unrs-resolver": false
 	}
 }
