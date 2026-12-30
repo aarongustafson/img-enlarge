@@ -5,7 +5,7 @@
 		"package": "@aarongustafson/img-enlarge",
 		"tagName": "img-enlarge",
 		"registrationExport": "./define.js",
-		"version": "1.3.1"
+		"version": "1.4.0"
 	},
 	"styles": ":is(.demo, .component-story) img:not(.img-enlarge-image) {\n\tdisplay: block;\n\tmax-inline-size: 100%;\n\tblock-size: auto;\n}\n\n:is(.demo, .component-story) figure:not(.img-enlarge-slide) {\n\tmargin: 0 0 0.75rem;\n}\n\n.collection-thumbnails {\n\tdisplay: grid;\n\tgrid-template-columns: repeat(2, minmax(0, 1fr));\n\tgap: 1rem;\n}\n\n.collection-thumbnails > img-enlarge {\n\tinline-size: 100%;\n\tmin-inline-size: 0;\n}\n\n.product-card > h4:first-child {\n\tmargin-block-start: 0;\n}\n\n.product-gallery {\n\tdisplay: grid;\n\tgrid-template-columns: repeat(2, minmax(0, 1fr));\n\tgap: 0.75rem;\n\tmargin-block: 1rem;\n}\n\n.product-primary {\n\tgrid-column: 1 / -1;\n}\n\n.product-gallery img:not(.img-enlarge-image) {\n\tinline-size: 100%;\n\taspect-ratio: 1;\n\tobject-fit: contain;\n\tborder: 1px solid ButtonBorder;\n\tbox-sizing: border-box;\n}\n",
 	"publicFiles": [
@@ -476,8 +476,8 @@
 				{
 					"file": "esm/registration.html",
 					"language": "html",
-					"code": "<script type=\"module\">\n  import { ImgEnlargeElement } from 'https://esm.sh/@aarongustafson/img-enlarge@1.3.1/img-enlarge.js?bundle&target=es2022';\n\n  if (!customElements.get('img-enlarge')) {\n    customElements.define('img-enlarge', ImgEnlargeElement);\n  }\n</script>",
-					"marked": "<mark>&lt;script type=&quot;module&quot;&gt;\n  import { ImgEnlargeElement } from 'https://esm.sh/@aarongustafson/img-enlarge@1.3.1/img-enlarge.js?bundle&amp;target=es2022';\n\n  if (!customElements.get('img-enlarge')) {\n    customElements.define('img-enlarge', ImgEnlargeElement);\n  }\n&lt;/script&gt;</mark>"
+					"code": "<script type=\"module\">\n  import { ImgEnlargeElement } from 'https://esm.sh/@aarongustafson/img-enlarge@1.4.0/img-enlarge.js?bundle&target=es2022';\n\n  if (!customElements.get('img-enlarge')) {\n    customElements.define('img-enlarge', ImgEnlargeElement);\n  }\n</script>",
+					"marked": "<mark>&lt;script type=&quot;module&quot;&gt;\n  import { ImgEnlargeElement } from 'https://esm.sh/@aarongustafson/img-enlarge@1.4.0/img-enlarge.js?bundle&amp;target=es2022';\n\n  if (!customElements.get('img-enlarge')) {\n    customElements.define('img-enlarge', ImgEnlargeElement);\n  }\n&lt;/script&gt;</mark>"
 				},
 				{
 					"file": "manual-registration/live.html",
